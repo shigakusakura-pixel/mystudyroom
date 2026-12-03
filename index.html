@@ -107,14 +107,16 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .message-title { font-weight: 700; color: var(--gold); }
 .contact-info { font-size: 0.75rem; color: var(--accent-green); font-weight: 500; }
 .message-content { color: #004098; font-weight: 600; line-height: 1.6; padding: 15px; font-size: 0.9em; background-color: #f9f9f9; border-radius: 8px; width: 100%; }
-.notice-details > summary { cursor: pointer; padding: 5px 0; color: var(--navy); font-weight: 700; }
+.notice-details > summary, .notice-heading { color: #237d73; }
+.notice-details > summary { cursor: pointer; padding: 5px 0; font-weight: 700; }
+.notice-count { color: #aa261d; }
 .notice-details[data-unread="true"] > summary { margin: -4px -6px; padding: 8px 10px; border-left: 3px solid #2963b1; border-radius: 6px; background: #e8f1ff; }
 .notice-unread { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: #2963b1; color: #fff; font-size: .8rem; font-weight: 900; }
 .notice-unread[hidden] { display: none; }
-.notice-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin-top: 4px; color: var(--text); }
+.notice-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin-top: 4px; }
 .notice-meta { display: block; margin-top: 4px; color: #52637a; font-size: .8rem; font-weight: 700; }
 .notice-details[open] :is(.notice-preview, .notice-preview-meta) { display: none; }
-.notice-heading { display: block; margin-top: 8px; color: #237d73; }
+.notice-heading { display: block; margin-top: 8px; }
 .notice-row { border-bottom: 1px solid #e2e6ee; padding: 12px 0; }
 .notice-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .notice-row > div { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -678,13 +680,16 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       unread.className = 'notice-unread';
       unread.textContent = `新着 ${unreadCount}件`;
       unread.hidden = unreadCount === 0;
+      const count = document.createElement('span');
+      count.className = 'notice-count';
+      count.textContent = `（${msgs.length}件）`;
       const preview = document.createElement('span');
       preview.className = 'notice-preview';
       preview.textContent = String(recentMsgs[0].message || '').trim() || '添付ファイルが届いています。';
       const attachment = document.createElement('span');
       attachment.className = 'notice-meta notice-preview-meta';
       attachment.textContent = 'PDF添付あり';
-      summary.append(unread, `お知らせを読む（${msgs.length}件）`, preview);
+      summary.append(unread, 'お知らせを読む', count, preview);
       const hasPdf = msg => typeof msg.pdfUrl === 'string' && msg.pdfUrl.startsWith('https://');
       if (hasPdf(recentMsgs[0])) summary.append(attachment);
       details.append(summary);
