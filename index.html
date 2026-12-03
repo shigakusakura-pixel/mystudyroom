@@ -72,10 +72,10 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 
 #logout-btn { position: absolute; top: 15px; right: 15px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; z-index: 10; display: none; }
 #logout-btn:hover { background: rgba(255, 255, 255, 0.4); }
-.header-brand { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2.5vw, 22px); }
-.header-logo { display: block; flex-shrink: 0; width: clamp(42px, 11vw, 84px); height: auto; border-radius: 16%; background: #fff; }
-.header .school-name { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 5.8vw, 3.2rem); line-height: 1.15; font-weight: 900; background: linear-gradient(135deg, #d4ad3e, #f0d060, #d4ad3e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.header .room-name { font-family: 'Playfair Display', serif; font-size: clamp(.9rem, 3.65vw, 1.5rem); color: #ffffff; letter-spacing: 0.22em; margin-top: 4px; }
+.header-brand { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 3.8vw, 38px); }
+.header-logo { display: block; flex-shrink: 0; width: clamp(48px, 11vw, 84px); height: auto; filter: drop-shadow(0 2px 3px rgba(16, 36, 64, .55)); }
+.header .school-name { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 5.8vw, 3.2rem); line-height: 1.27; padding-bottom: .1em; font-weight: 900; background: linear-gradient(135deg, #d4ad3e, #f0d060, #d4ad3e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.header .room-name { font-family: 'Playfair Display', serif; font-size: clamp(.9rem, 3.65vw, 1.5rem); color: #ffffff; letter-spacing: 0.1em; }
 @media (min-width: 768px) {
   .header-brand::after { content: ''; flex: 0 0 84px; }
 }
@@ -184,7 +184,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     <div class="header-top">
       <button id="logout-btn">ログアウト</button>
       <div class="header-brand">
-        <img class="header-logo" src="./shigaku-header-logo.png" alt="" width="1080" height="1080">
+        <img class="header-logo" src="./shigaku-header-logo.png?v=2" alt="" width="99" height="86">
         <div>
           <div class="school-name">Shigaku Seminar</div>
           <div class="room-name">My Study Room</div>
