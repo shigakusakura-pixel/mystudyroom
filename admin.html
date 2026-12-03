@@ -443,6 +443,33 @@
     return id;
   }
 
+  function groupWorksheetHistory(records) {
+    const groups = new Map();
+    const result = [];
+    for (const record of records) {
+      if (record.source !== 'shigaku-grammar-worksheet' || !record.worksheetDay || !record.questionId) {
+        result.push(record);
+        continue;
+      }
+
+      const key = JSON.stringify([record.studentId, record.worksheetDay, record.questionId]);
+      let group = groups.get(key);
+      if (!group) {
+        group = { record, actions: new Set() };
+        groups.set(key, group);
+      }
+      if (record.timestampMs > group.record.timestampMs) group.record = record;
+      group.actions.add(record.action);
+    }
+
+    for (const { record, actions } of groups.values()) {
+      const pdfActions = ['PDFを開いた', 'PDF保存を選択'].filter(action => actions.has(action));
+      const status = pdfActions.length ? pdfActions.join('・') : '閲覧';
+      result.push({ ...record, unit: `${record.unit}（${status}）` });
+    }
+    return result;
+  }
+
   let currentModalStudentId = ""; 
   let allRecentRecords = []; 
   let messageDeletionInProgress = false;
@@ -1089,8 +1116,7 @@ async function fetchFromFirebaseAndAggregate() {
     const querySnapshot = await getDocsFromServerWithRetry(q, "学習状況");
 
 
-    allRecentRecords = [];
-
+    const records = [];
     const studentMap = {};
 
 
@@ -1187,7 +1213,7 @@ async function fetchFromFirebaseAndAggregate() {
       // 履歴保存
       // ======================================
 
-      allRecentRecords.push({
+      records.push({
 
         uid: data.uid || null,
         studentId: sId,
@@ -1207,10 +1233,17 @@ async function fetchFromFirebaseAndAggregate() {
         duration:
           data.duration,
 
+        source: data.source,
+        worksheetDay: data.worksheetDay,
+        questionId: data.questionId,
+        action: data.action,
         timestampMs:
           timestampMs
       });
+    });
 
+    allRecentRecords = groupWorksheetHistory(records);
+    for (const { studentId: sId, subject: subjectName, timestampMs } of allRecentRecords) {
 
       // ======================================
       // 30日間
@@ -1253,9 +1286,6 @@ async function fetchFromFirebaseAndAggregate() {
       // 教科別集計
       // ======================================
 
-      const subjectName =
-        data.subject || 'その他/不明';
-
       if (
         !studentMap[sId]
           .subjects[subjectName]
@@ -1269,7 +1299,7 @@ async function fetchFromFirebaseAndAggregate() {
       studentMap[sId]
         .subjects[subjectName]++;
 
-    });
+    }
 
 
     // ========================================

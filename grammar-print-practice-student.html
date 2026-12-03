@@ -38,12 +38,57 @@
     try {
       const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
       const { getAuth, onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
-      const auth = getAuth(initializeApp({
+      const app = initializeApp({
         apiKey: 'AIzaSyBQjnlOfeVvWQJHDxGE9cq-jGsYF3uo0PY',
         authDomain: 'mystudy-portal.firebaseapp.com',
         projectId: 'mystudy-portal',
         appId: '1:62253255474:web:817a3cbd1ab3ea63e7e52b',
-      }));
+      });
+      const auth = getAuth(app);
+      const japanDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', dateStyle: 'short' });
+      const saved = new Set();
+      const pending = new Set();
+      let firestore;
+
+      async function recordWorksheet(action) {
+        const user = auth.currentUser;
+        const studentId = user?.email?.trim().toLowerCase();
+        const unit = currentWorksheet?.dataset;
+        if (!studentId?.endsWith('@shigaku.local') || /^(teacher|guest|sky)@/.test(studentId) || !unit) return;
+
+        const worksheetDay = japanDay.format(new Date());
+        const documentId = `grammar_${user.uid}_${worksheetDay}_${unit.unitPrint}_${action}`;
+        if (saved.has(documentId) || pending.has(documentId)) return;
+        pending.add(documentId);
+        try {
+          firestore ??= import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
+          const { getFirestore, doc, setDoc, serverTimestamp } = await firestore;
+          if (auth.currentUser?.uid !== user.uid) return;
+          await setDoc(doc(getFirestore(app), 'learning_records', documentId), {
+            uid: user.uid,
+            studentId,
+            subject: '英語',
+            unit: `【文法プリント】中${unit.unitPrint[0]}・${unit.unitTitle}`,
+            questionId: unit.unitPrint,
+            action,
+            correct: 0,
+            total: 0,
+            timestamp: serverTimestamp(),
+            source: 'shigaku-grammar-worksheet',
+            worksheetDay,
+          });
+          saved.add(documentId);
+        } catch (error) {
+          firestore = undefined;
+          console.warn('文法プリントの学習履歴を保存できませんでした。', error.code || error.name);
+        } finally {
+          pending.delete(documentId);
+        }
+      }
+
+      window.addEventListener('hashchange', () => { void recordWorksheet('閲覧'); });
+      document.getElementById('print-pdf').addEventListener('click', () => { void recordWorksheet('PDFを開いた'); });
+      document.getElementById('save-pdf').addEventListener('click', () => { void recordWorksheet('PDF保存を選択'); });
       onAuthStateChanged(auth, user => {
         if (!user) {
           location.replace('./');
@@ -51,6 +96,7 @@
         }
         document.getElementById('portal-return').hidden = false;
         page.dataset.portalAuth = 'ready';
+        void recordWorksheet('閲覧');
       }, showError);
     } catch {
       showError();
