@@ -172,6 +172,41 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .nowrap { display: inline-block; white-space: nowrap; }
 .card-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #edf8f0; color: #2a9d5c; border: 1px solid #c4ebd0; flex-shrink: 0; }
 .card-arrow { color: var(--gold); font-size: 1.4rem; font-weight: 700; opacity: 0.6; flex-shrink: 0; }
+.paired-subjects { display: grid; gap: 24px 20px; grid-template-columns: minmax(0, 1fr); }
+.paired-subjects .section { gap: 12px; height: auto; min-width: 0; }
+.paired-subjects .section-label { margin-bottom: 0; }
+.paired-subjects .card-desc .nowrap { white-space: normal; }
+@media (min-width: 768px) {
+  .paired-subjects {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    row-gap: 12px;
+  }
+  .paired-subjects > .section { display: contents; }
+}
+.pdf-card { cursor: pointer; font: inherit; text-align: left; }
+.pdf-card .card-title, .pdf-card .card-desc { display: block; }
+.pdf-card .card-title { overflow-wrap: anywhere; }
+.pdf-card:disabled { cursor: progress; }
+#entrance-math-dialog {
+  width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px);
+  margin: auto; padding: 20px; border: 1px solid var(--border); border-radius: 16px;
+  color: var(--text); background: var(--white); box-shadow: 0 12px 36px var(--card-shadow);
+}
+#entrance-math-dialog::backdrop { background: rgba(26,46,74,.45); }
+#entrance-math-dialog h2 { color: var(--navy); font-size: 1.15rem; line-height: 1.5; }
+#entrance-math-pdf-status { margin-top: 10px; font-size: .9rem; }
+#entrance-math-pdf-status:empty { display: none; }
+.entrance-math-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.entrance-math-actions[hidden] { display: none; }
+#entrance-math-dialog :is(a,button) {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 8px 12px; border: 1px solid #cedced; border-radius: 8px; color: var(--navy);
+  background: #eff5fc; font: inherit; font-weight: 700; text-align: center; text-decoration: none;
+}
+#entrance-math-dialog #entrance-math-open { background: #2963b1; color: #fff; }
 .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); width: 100%; }
 .footer p { font-size: 0.78rem; color: var(--sub); }
 .footer .gold { color: var(--gold); font-weight: 700; }
@@ -293,48 +328,58 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     </a>
   </div>
 
-  <!-- 数学（右側の2枚分の高さに合わせて自動伸長） -->
-  <div class="section" style="display: flex; flex-direction: column;">
-    <div class="section-label">Mathematics — 数学</div>
-    <a class="card" href="https://shigakusakura-pixel.github.io/sugaku/" target="_blank" style="flex: 1; display: flex; align-items: center;">
-      <div class="card-icon">📐</div>
-      <div class="card-body">
-        <div class="card-title">中学数学 一問一答</div>
-        <div class="card-title-en">Junior High — Mathematics</div>
-        <div class="card-desc"><span class="nowrap">計算・図形・関数・データ｜</span><span class="nowrap">単元数32 全500問</span></div>
-      </div>
-      <span class="card-badge badge-ready">● Ready</span>
-      <div class="card-arrow">›</div>
-    </a>
-  </div>
+  <div class="paired-subjects">
+    <div class="section">
+      <div class="section-label">Mathematics — 数学</div>
+      <a class="card" href="https://shigakusakura-pixel.github.io/sugaku/" target="_blank">
+        <div class="card-icon">📐</div>
+        <div class="card-body">
+          <div class="card-title">中学数学 一問一答</div>
+          <div class="card-title-en">Junior High — Mathematics</div>
+          <div class="card-desc"><span class="nowrap">計算・図形・関数・データ｜</span><span class="nowrap">単元数32 全500問</span></div>
+        </div>
+        <span class="card-badge badge-ready">● Ready</span>
+        <div class="card-arrow">›</div>
+      </a>
+      <button type="button" class="card pdf-card" id="entrance-math-pdf" aria-haspopup="dialog" aria-controls="entrance-math-dialog">
+        <span class="card-icon" aria-hidden="true">📄</span>
+        <span class="card-body">
+          <span class="card-title">高校入試数学 計算・小問集合完全攻略</span>
+          <span class="card-desc">中3・問題編 全340問</span>
+        </span>
+        <span class="card-badge">PDF</span>
+        <span class="card-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
 
-  <!-- 社会（一問一答 ＋ 社会クエスト） -->
-  <div class="section">
-    <div class="section-label">Social Studies — 社会</div>
-    <!-- 社会 一問一答 -->
-    <a class="card" href="https://shigakusakura-pixel.github.io/syakai/" target="_blank" style="margin-bottom: 12px;">
-      <div class="card-icon">📚</div>
-      <div class="card-body">
-        <div class="card-title">中学社会 一問一答</div>
-        <div class="card-title-en">Junior High — Social Studies</div>
-        <div class="card-desc"><span class="nowrap">地理・歴史・公民｜</span><span class="nowrap">穴埋めチャレンジ 全520問</span></div>
-      </div>
-      <span class="card-badge badge-ready">● Ready</span>
-      <div class="card-arrow">›</div>
-    </a>
+    <!-- 社会（一問一答 ＋ 社会クエスト） -->
+    <div class="section">
+      <div class="section-label">Social Studies — 社会</div>
+      <!-- 社会 一問一答 -->
+      <a class="card" href="https://shigakusakura-pixel.github.io/syakai/" target="_blank">
+        <div class="card-icon">📚</div>
+        <div class="card-body">
+          <div class="card-title">中学社会 一問一答</div>
+          <div class="card-title-en">Junior High — Social Studies</div>
+          <div class="card-desc"><span class="nowrap">地理・歴史・公民｜</span><span class="nowrap">穴埋めチャレンジ 全520問</span></div>
+        </div>
+        <span class="card-badge badge-ready">● Ready</span>
+        <div class="card-arrow">›</div>
+      </a>
 
-    <!-- 社会クエスト（枠線なし・高さ統一・改行防止） -->
-   <!-- 社会クエスト（折り返し完全防止版） -->
-    <a id="social-quest-link" class="card" href="https://shigaku-social-quest.web.app/" target="_blank">
-      <div class="card-icon">⚔️</div>
-      <div class="card-body">
-        <div class="card-title">社会クエスト</div>
-        <div class="card-title-en">Junior High — Social Quest</div>
-        <div class="card-desc"><span class="nowrap">地理・歴史・公民 4択＆対戦モード｜</span><span class="nowrap" style="color: #B45309; font-weight: bold; background: #FEF3C7; padding: 1px 6px; border-radius: 4px;">全69単元 1050問</span></div>
-      </div>
-      <span class="card-badge badge-ready">● Ready</span>
-      <div class="card-arrow">›</div>
-    </a>
+      <!-- 社会クエスト（枠線なし・高さ統一・改行防止） -->
+     <!-- 社会クエスト（折り返し完全防止版） -->
+      <a id="social-quest-link" class="card" href="https://shigaku-social-quest.web.app/" target="_blank">
+        <div class="card-icon">⚔️</div>
+        <div class="card-body">
+          <div class="card-title">社会クエスト</div>
+          <div class="card-title-en">Junior High — Social Quest</div>
+          <div class="card-desc"><span class="nowrap">地理・歴史・公民 4択＆対戦モード｜</span><span class="nowrap" style="color: #B45309; font-weight: bold; background: #FEF3C7; padding: 1px 6px; border-radius: 4px;">全69単元 1050問</span></div>
+        </div>
+        <span class="card-badge badge-ready">● Ready</span>
+        <div class="card-arrow">›</div>
+      </a>
+    </div>
   </div>
 
   <div class="section">
@@ -369,6 +414,18 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     <div class="footer"><p>© <span class="gold">Shigaku Seminar</span> — All Rights Reserved</p><p style="margin-top:4px;">志学ゼミナール｜My Study Room</p></div>
   </div>
 </div>
+
+<dialog id="entrance-math-dialog" aria-labelledby="entrance-math-title">
+  <h2 id="entrance-math-title">高校入試数学 計算・小問集合完全攻略</h2>
+  <p id="entrance-math-pdf-status" role="status"></p>
+  <div class="entrance-math-actions" id="entrance-math-actions" hidden>
+    <a id="entrance-math-open" target="_blank" rel="noopener">PDFを開く</a>
+    <a id="entrance-math-save" download="高校入試数学_全340問_問題編.pdf">PDFを保存</a>
+  </div>
+  <form class="entrance-math-actions" method="dialog">
+    <button type="submit">閉じる</button>
+  </form>
+</dialog>
 
 <script type="module">
   import { STUDENT_RECORDS } from "./student-roster.js";
@@ -414,6 +471,50 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 
   let currentStudentId = "";
   const socialQuestLink = document.getElementById('social-quest-link');
+
+  const entranceMathPdf = document.getElementById('entrance-math-pdf');
+  const entranceMathDialog = document.getElementById('entrance-math-dialog');
+  const entranceMathPdfStatus = document.getElementById('entrance-math-pdf-status');
+  const entranceMathActions = document.getElementById('entrance-math-actions');
+  const entranceMathLinks = ['entrance-math-open', 'entrance-math-save'].map(id => document.getElementById(id));
+  let entranceMathUrl;
+  let entranceMathRequest;
+
+  entranceMathPdf.addEventListener('click', async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    if (!entranceMathDialog.open) entranceMathDialog.showModal();
+    if (entranceMathUrl || entranceMathRequest) return;
+
+    const request = getBlob(ref(storage, 'pdfs/high-school-entrance-math-340.pdf'), 15 * 1024 * 1024);
+    entranceMathRequest = request;
+    entranceMathPdfStatus.textContent = 'PDFを読み込み中…';
+    try {
+      const blob = await request;
+      if (entranceMathRequest !== request || auth.currentUser?.uid !== user.uid) return;
+      entranceMathUrl = URL.createObjectURL(blob);
+      for (const link of entranceMathLinks) link.href = entranceMathUrl;
+      entranceMathActions.hidden = false;
+      entranceMathPdfStatus.textContent = '';
+    } catch (error) {
+      if (entranceMathRequest !== request || auth.currentUser?.uid !== user.uid) return;
+      entranceMathPdfStatus.textContent = ['storage/object-not-found', 'storage/unauthorized'].includes(error.code)
+        ? 'このPDFは現在利用できません。先生にお知らせください。'
+        : 'PDFを取得できませんでした。閉じてからもう一度お試しください。';
+    } finally {
+      if (entranceMathRequest === request) entranceMathRequest = undefined;
+    }
+  });
+
+  function resetEntranceMathPdf() {
+    entranceMathRequest = undefined;
+    if (entranceMathUrl) URL.revokeObjectURL(entranceMathUrl);
+    entranceMathUrl = undefined;
+    for (const link of entranceMathLinks) link.removeAttribute('href');
+    entranceMathActions.hidden = true;
+    entranceMathPdfStatus.textContent = '';
+    if (entranceMathDialog.open) entranceMathDialog.close();
+  }
 
   const requestPanel = document.getElementById('print-request');
   const requestForm = document.getElementById('print-request-form');
@@ -766,6 +867,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     const loadingWrapper = document.getElementById('loading-wrapper');
     const loginWrapper = document.getElementById('login-wrapper');
     const portalContent = document.getElementById('portal-content');
+    resetEntranceMathPdf();
 
     if (loadingWrapper) loadingWrapper.style.display = 'none'; 
     requestPanel.hidden = !user?.email || !user.email.endsWith('@shigaku.local')
