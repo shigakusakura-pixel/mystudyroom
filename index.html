@@ -620,6 +620,10 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   const entranceMathTotal = document.getElementById('entrance-math-total');
   const entranceMathPrev = document.getElementById('entrance-math-prev');
   const entranceMathNext = document.getElementById('entrance-math-next');
+  const entranceMathWorksheetId = 'high-school-entrance-math-340';
+  const japanDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', dateStyle: 'short' });
+  const savedEntranceMathActivity = new Set();
+  const pendingEntranceMathActivity = new Set();
   const pdfJsBase = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/';
   const pdfJsBuild = pdfJsBase + 'legacy/build/';
   let entranceMathMedia;
@@ -630,13 +634,45 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   let entranceMathPageNumber = 1;
   let entranceMathPageWidth = 0;
 
+  async function recordEntranceMathActivity(action) {
+    const user = auth.currentUser;
+    const studentId = user?.email?.trim().toLowerCase();
+    if (!studentId?.endsWith('@shigaku.local') || /^(teacher|guest|sky)@/.test(studentId) ||
+        !Object.hasOwn(STUDENT_RECORDS, studentId)) return;
+
+    const worksheetDay = japanDay.format(new Date());
+    const documentId = `entrance_math_${user.uid}_${worksheetDay}_${action}`;
+    if (savedEntranceMathActivity.has(documentId) || pendingEntranceMathActivity.has(documentId)) return;
+    pendingEntranceMathActivity.add(documentId);
+    try {
+      await setDoc(doc(db, 'learning_records', documentId), {
+        uid: user.uid,
+        studentId,
+        subject: '数学',
+        unit: '【高校入試数学】計算・小問集合 完全攻略（問題編・全340問）',
+        questionId: entranceMathWorksheetId,
+        action,
+        correct: 0,
+        total: 0,
+        timestamp: serverTimestamp(),
+        source: 'shigaku-entrance-math-worksheet',
+        worksheetDay,
+      });
+      savedEntranceMathActivity.add(documentId);
+    } catch (error) {
+      console.warn('高校入試数学PDFの学習履歴を保存できませんでした。', error.code || error.name);
+    } finally {
+      pendingEntranceMathActivity.delete(documentId);
+    }
+  }
+
   entranceMathPdf.addEventListener('click', async () => {
     const user = auth.currentUser;
     if (!user) return;
     if (!entranceMathDialog.open) entranceMathDialog.showModal();
     if (entranceMathMedia || entranceMathRequest) return;
 
-    const request = getBlob(ref(storage, 'pdfs/high-school-entrance-math-340.pdf'), 15 * 1024 * 1024);
+    const request = getBlob(ref(storage, `pdfs/${entranceMathWorksheetId}.pdf`), 15 * 1024 * 1024);
     entranceMathRequest = request;
     entranceMathPdfStatus.textContent = 'PDFを読み込み中…';
     try {
@@ -654,6 +690,10 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     } finally {
       if (entranceMathRequest === request) entranceMathRequest = undefined;
     }
+  });
+
+  entranceMathSave.addEventListener('click', event => {
+    if (!event.defaultPrevented && entranceMathMedia) void recordEntranceMathActivity('PDF保存を選択');
   });
 
   entranceMathOpen.addEventListener('click', async () => {
@@ -721,6 +761,10 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       if (renderId !== entranceMathRenderId) return;
       entranceMathPage.replaceChildren(canvas);
       entranceMathPdfStatus.textContent = '';
+      if (!reading.hasDisplayedPage) {
+        reading.hasDisplayedPage = true;
+        void recordEntranceMathActivity('PDFを開いた');
+      }
     } catch (error) {
       if (renderId !== entranceMathRenderId) return;
       console.warn('高校入試数学PDFのページ表示に失敗しました', error);

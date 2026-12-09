@@ -447,12 +447,13 @@
     const groups = new Map();
     const result = [];
     for (const record of records) {
-      if (record.source !== 'shigaku-grammar-worksheet' || !record.worksheetDay || !record.questionId) {
+      const isWorksheet = record.source === 'shigaku-grammar-worksheet' || record.source === 'shigaku-entrance-math-worksheet';
+      if (!isWorksheet || !record.worksheetDay || !record.questionId) {
         result.push(record);
         continue;
       }
 
-      const key = JSON.stringify([record.studentId, record.worksheetDay, record.questionId]);
+      const key = JSON.stringify([record.studentId, record.source, record.worksheetDay, record.questionId]);
       let group = groups.get(key);
       if (!group) {
         group = { record, actions: new Set() };
