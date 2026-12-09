@@ -156,8 +156,8 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 #print-request-status:empty { display: none; }
 
 /* 高さ自動調整が効いたカードグリッド */
-.card-grid { display: grid; grid-template-columns: 1fr; gap: 24px 20px; animation: fadeUp 0.8s ease both; align-items: stretch; width: 100%; }
-@media (min-width: 768px) { .container { max-width: 880px; } .card-grid { grid-template-columns: repeat(2, 1fr); } }
+.card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 20px; animation: fadeUp 0.8s ease both; align-items: stretch; width: 100%; }
+@media (min-width: 768px) { .container { max-width: 880px; } .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* セクション・カード：常に幅100%になるよう固定 */
 .section { display: flex; flex-direction: column; height: 100%; width: 100%; }
@@ -172,6 +172,15 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .nowrap { display: inline-block; white-space: nowrap; }
 .card-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #edf8f0; color: #2a9d5c; border: 1px solid #c4ebd0; flex-shrink: 0; }
 .card-arrow { color: var(--gold); font-size: 1.4rem; font-weight: 700; opacity: 0.6; flex-shrink: 0; }
+@media (max-width: 1023px) {
+  .card .nowrap { max-width: 100%; white-space: normal; }
+}
+@media (max-width: 767px) {
+  .card { gap: 10px; padding: 16px 14px; }
+  .card-icon { width: 42px; height: 42px; font-size: 1.35rem; }
+  .card-badge { padding-inline: 7px; }
+  .card-body { overflow-wrap: anywhere; }
+}
 .paired-subjects { display: grid; gap: 24px 20px; grid-template-columns: minmax(0, 1fr); }
 .paired-subjects .section { gap: 12px; height: auto; min-width: 0; }
 .paired-subjects .section-label { margin-bottom: 0; }
