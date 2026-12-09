@@ -252,16 +252,17 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     border-radius: 8px; background: var(--navy); color: var(--white);
     font-size: .8rem; font-weight: 700; white-space: nowrap;
   }
-  .section[data-subject="english"] > .card {
-    grid-column: 1; display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto;
+  .section:not([data-subject="video"]) > .card {
+    display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto;
     grid-template-rows: repeat(2, 1fr);
     grid-template-areas: "icon body arrow" "badge body arrow";
     gap: 6px 10px; padding-inline: 14px;
   }
-  .section[data-subject="english"] .card-icon { grid-area: icon; align-self: end; justify-self: center; }
-  .section[data-subject="english"] .card-badge { grid-area: badge; align-self: start; justify-self: center; }
-  .section[data-subject="english"] .card-body { grid-area: body; align-self: start; }
-  .section[data-subject="english"] .card-arrow { grid-area: arrow; }
+  .section:not([data-subject="video"]) .card-icon { grid-area: icon; align-self: end; justify-self: center; }
+  .section:not([data-subject="video"]) .card-badge { grid-area: badge; align-self: start; justify-self: center; }
+  .section:not([data-subject="video"]) .card-body { grid-area: body; align-self: start; }
+  .section:not([data-subject="video"]) .card-arrow { grid-area: arrow; }
+  .section[data-subject="english"] > .card:first-of-type { grid-column: 1; }
   .section[data-subject="english"] > .card:last-child { grid-column: 2; }
   .paired-subjects > .section > .card:last-child { grid-row: paired-second; }
 }
