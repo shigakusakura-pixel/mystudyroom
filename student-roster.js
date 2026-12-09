@@ -22,6 +22,7 @@ export const STUDENT_RECORDS = {
   "student022@shigaku.local": { name: "佐伯 美咲", grade: "grade_1" },
   "student023@shigaku.local": { name: "今別府 瑚子", grade: "grade_3" },
   "student024@shigaku.local": { name: "佐藤 愛菜", grade: "grade_3" },
+  "student025@shigaku.local": { name: "山下 千陽", grade: "grade_1" },
   "teacher@shigaku.local": { name: "日野 妙三", grade: "all" },
   "sky@shigaku.local": { name: "Sky", grade: "all" },
   "guest": { name: "ゲストユーザー", grade: "all" }
