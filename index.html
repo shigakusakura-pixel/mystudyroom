@@ -155,13 +155,21 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 #print-request-status { margin: 0 16px 16px; }
 #print-request-status:empty { display: none; }
 
-/* 高さ自動調整が効いたカードグリッド */
-.card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 20px; animation: fadeUp 0.8s ease both; align-items: stretch; width: 100%; }
-@media (min-width: 768px) { .container { max-width: 880px; } .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* セクション・カード：常に幅100%になるよう固定 */
-.section { display: flex; flex-direction: column; height: 100%; width: 100%; }
-.section-label { font-size: 0.78rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; width: 100%; }
+/* 見出しは内容に合わせ、教材カードの行は最も高いカードにそろえる。 */
+.card-grid {
+  --card-row: minmax(min-content, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto var(--card-row)
+    repeat(3, auto var(--card-row) var(--card-row))
+    repeat(2, auto var(--card-row));
+  gap: 12px 20px; animation: fadeUp 0.8s ease both; width: 100%;
+}
+.card-grid .section, .paired-subjects { display: contents; }
+.section-label {
+  font-size: 0.78rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 700;
+  margin-top: 12px; display: flex; align-items: center; gap: 10px; min-width: 0;
+}
+.section[data-subject="video"] > .section-label { margin-top: 0; }
 .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
 .card { width: 100%; display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: 0 2px 12px var(--card-shadow); transition: transform 0.2s; flex: 1; }
 /* 同じ教科の教材には、共通の色で細い左ラインを付ける。 */
@@ -186,24 +194,39 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   .card .nowrap { max-width: 100%; white-space: normal; }
 }
 @media (max-width: 767px) {
-  .card { gap: 10px; padding: 16px 14px; }
-  .card-icon { width: 42px; height: 42px; font-size: 1.35rem; }
-  .card-badge { padding-inline: 7px; }
-  .card-body { overflow-wrap: anywhere; }
-}
-.paired-subjects { display: grid; gap: 24px 20px; grid-template-columns: minmax(0, 1fr); }
-.paired-subjects .section { gap: 12px; height: auto; min-width: 0; }
-.paired-subjects .section-label { margin-bottom: 0; }
-.paired-subjects .card-desc .nowrap { white-space: normal; }
-@media (min-width: 768px) {
-  .paired-subjects {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, auto);
-    grid-auto-flow: column;
-    row-gap: 12px;
+  .card {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-areas: "icon body arrow" "badge body arrow";
+    gap: 6px 10px; padding: 14px;
   }
-  .paired-subjects > .section { display: contents; }
+  .card-icon { grid-area: icon; align-self: end; justify-self: center; width: 42px; height: 42px; font-size: 1.35rem; }
+  .card-badge { grid-area: badge; align-self: start; justify-self: center; padding-inline: 7px; }
+  .card-body { grid-area: body; overflow-wrap: anywhere; }
+  .card-arrow { grid-area: arrow; }
+}
+@media (min-width: 768px) {
+  .container { max-width: 880px; }
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows:
+      [video-label] auto [video-card] var(--card-row)
+      [english-label] auto [english-cards] var(--card-row)
+      [paired-labels] auto [paired-first] var(--card-row) [paired-second] var(--card-row)
+      [last-labels] auto [last-cards] var(--card-row);
+  }
+  .section[data-subject="video"] { --columns: 1 / -1; --label-row: video-label; --first-row: video-card; }
+  .section[data-subject="english"] { --columns: 1 / -1; --label-row: english-label; --first-row: english-cards; }
+  .section[data-subject="math"] { --columns: 1; --label-row: paired-labels; --first-row: paired-first; }
+  .section[data-subject="social"] { --columns: 2; --label-row: paired-labels; --first-row: paired-first; }
+  .section[data-subject="science"] { --columns: 1; --label-row: last-labels; --first-row: last-cards; }
+  .section[data-subject="japanese"] { --columns: 2; --label-row: last-labels; --first-row: last-cards; }
+  .section > .section-label { grid-column: var(--columns); grid-row: var(--label-row); }
+  .section > .card { grid-column: var(--columns); grid-row: var(--first-row); }
+  .section[data-subject="english"] > .card { grid-column: 1; }
+  .section[data-subject="english"] > .card:last-child { grid-column: 2; }
+  .paired-subjects > .section > .card:last-child { grid-row: paired-second; }
 }
 .pdf-card { cursor: pointer; font: inherit; text-align: left; }
 .pdf-card .card-title, .pdf-card .card-desc { display: block; }
@@ -335,7 +358,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       <span class="card-badge badge-ready">● Ready</span>
       <div class="card-arrow">›</div>
     </a>
-    <a class="card" id="grammar-print-practice-link" href="./grammar-print-practice-student.html" style="margin-top: 12px;">
+    <a class="card" id="grammar-print-practice-link" href="./grammar-print-practice-student.html">
       <div class="card-icon" aria-hidden="true">📄</div>
       <div class="card-body">
         <div class="card-title"><span class="nowrap">中学英文法</span> <span class="nowrap">プリント演習</span></div>
