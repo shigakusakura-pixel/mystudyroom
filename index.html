@@ -164,6 +164,16 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .section-label { font-size: 0.78rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; width: 100%; }
 .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
 .card { width: 100%; display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: 0 2px 12px var(--card-shadow); transition: transform 0.2s; flex: 1; }
+/* 同じ教科の教材には、共通の色で細い左ラインを付ける。 */
+.section[data-subject="video"] { --subject-line: var(--navy); }
+.section[data-subject="english"] { --subject-line: #4b759a; }
+.section[data-subject="math"] { --subject-line: #46568d; }
+.section[data-subject="social"] { --subject-line: #b8942e; }
+.section[data-subject="science"] { --subject-line: #4d805f; }
+.section[data-subject="japanese"] { --subject-line: #88536b; }
+.section[data-subject] .card {
+  box-shadow: inset 3px 0 0 var(--subject-line), 0 2px 12px var(--card-shadow);
+}
 .card-icon { font-size: 1.8rem; width: 56px; height: 56px; border-radius: 14px; background: #faf6eb; border: 1px solid rgba(180,148,46,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .card-body { flex: 1; min-width: 0; }
 .card-title { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
@@ -299,7 +309,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       <p id="print-request-status" role="status"></p>
     </details>
 <div class="card-grid" id="learning-menu" tabindex="-1">
-  <div class="section">
+  <div class="section" data-subject="video">
     <div class="section-label">Online learning — 解説動画</div>
     <a id="learning-video-link" class="card" href="https://shigaku-mystudy.com/index.php" target="_blank" rel="opener">
       <div class="card-icon">🎞️</div>
@@ -313,7 +323,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     </a>
   </div> 
 
-  <div class="section">
+  <div class="section" data-subject="english">
     <div class="section-label">English — 英語</div>
     <a class="card" href="https://shigakusakura-pixel.github.io/tango/" target="_blank">
       <div class="card-icon">🌐</div>
@@ -338,7 +348,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   </div>
 
   <div class="paired-subjects">
-    <div class="section">
+    <div class="section" data-subject="math">
       <div class="section-label">Mathematics — 数学</div>
       <a class="card" href="https://shigakusakura-pixel.github.io/sugaku/" target="_blank">
         <div class="card-icon">📐</div>
@@ -362,7 +372,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     </div>
 
     <!-- 社会（一問一答 ＋ 社会クエスト） -->
-    <div class="section">
+    <div class="section" data-subject="social">
       <div class="section-label">Social Studies — 社会</div>
       <!-- 社会 一問一答 -->
       <a class="card" href="https://shigakusakura-pixel.github.io/syakai/" target="_blank">
@@ -391,7 +401,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     </div>
   </div>
 
-  <div class="section">
+  <div class="section" data-subject="science">
     <div class="section-label">Science — 理科</div>
     <a class="card" href="https://shigakusakura-pixel.github.io/rika/" target="_blank">
       <div class="card-icon">🔬</div>
@@ -405,7 +415,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     </a>
   </div>
 
-  <div class="section">
+  <div class="section" data-subject="japanese">
     <div class="section-label">Japanese — 国語</div>
     <a class="card" href="https://shigakusakura-pixel.github.io/kokugo/" target="_blank">
       <div class="card-icon">📖</div>
