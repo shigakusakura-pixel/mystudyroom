@@ -247,6 +247,25 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   background: #eff5fc; font: inherit; font-weight: 700; text-align: center; text-decoration: none;
 }
 #entrance-math-dialog #entrance-math-open { background: #2963b1; color: #fff; }
+#entrance-math-dialog :is(button,a):disabled { opacity: .55; cursor: default; }
+#entrance-math-dialog[data-reading] {
+  width: min(960px, calc(100% - 16px)); max-height: calc(100% - 16px);
+  max-height: calc(100dvh - 16px); padding: 12px;
+}
+.entrance-math-heading { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+#entrance-math-dialog[data-reading] .entrance-math-heading { position: sticky; top: 0; z-index: 1; background: var(--white); padding-bottom: 6px; }
+.entrance-math-heading h2 { flex: 1 1 260px; }
+#entrance-math-dialog #entrance-math-back { flex: 0 0 auto; cursor: pointer; }
+#entrance-math-dialog[data-reading] #entrance-math-open { display: none; }
+.entrance-math-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 10px 0; }
+#entrance-math-dialog .entrance-math-nav button { flex: 0 0 auto; cursor: pointer; }
+.entrance-math-nav label { display: inline-flex; gap: 6px; align-items: center; }
+.entrance-math-nav input {
+  width: 3.3em; min-height: 44px; padding: 4px;
+  border: 1px solid #cedced; border-radius: 8px; font: inherit; text-align: center;
+}
+#entrance-math-page { min-height: 100px; background: #edf2f7; text-align: center; }
+#entrance-math-page canvas { display: block; width: 100%; height: auto; margin: auto; background: #fff; }
 .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); width: 100%; }
 .footer p { font-size: 0.78rem; color: var(--sub); }
 .footer .gold { color: var(--gold); font-weight: 700; }
@@ -456,15 +475,25 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 </div>
 
 <dialog id="entrance-math-dialog" aria-labelledby="entrance-math-title">
-  <h2 id="entrance-math-title">高校入試数学 計算・小問集合完全攻略</h2>
+  <header class="entrance-math-heading">
+    <h2 id="entrance-math-title">高校入試数学 計算・小問集合完全攻略</h2>
+    <form method="dialog">
+      <button id="entrance-math-back" type="submit" autofocus>My スタに戻る</button>
+    </form>
+  </header>
   <p id="entrance-math-pdf-status" role="status"></p>
   <div class="entrance-math-actions" id="entrance-math-actions" hidden>
-    <a id="entrance-math-open" target="_blank" rel="noopener">PDFを開く</a>
+    <button id="entrance-math-open" type="button">PDFを開く</button>
     <a id="entrance-math-save" download="高校入試数学_全340問_問題編.pdf">PDFを保存</a>
   </div>
-  <form class="entrance-math-actions" method="dialog">
-    <button type="submit">閉じる</button>
-  </form>
+  <section id="entrance-math-reader" aria-label="問題編PDFの閲覧" hidden>
+    <nav class="entrance-math-nav" aria-label="PDFのページ移動">
+      <button id="entrance-math-prev" type="button">前のページ</button>
+      <label><input id="entrance-math-number" type="number" min="1" step="1" aria-label="ページ番号"> / <span id="entrance-math-total"></span></label>
+      <button id="entrance-math-next" type="button">次のページ</button>
+    </nav>
+    <div id="entrance-math-page" aria-busy="false"></div>
+  </section>
 </dialog>
 
 <script type="module">
@@ -516,15 +545,29 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   const entranceMathDialog = document.getElementById('entrance-math-dialog');
   const entranceMathPdfStatus = document.getElementById('entrance-math-pdf-status');
   const entranceMathActions = document.getElementById('entrance-math-actions');
-  const entranceMathLinks = ['entrance-math-open', 'entrance-math-save'].map(id => document.getElementById(id));
-  let entranceMathUrl;
+  const entranceMathOpen = document.getElementById('entrance-math-open');
+  const entranceMathSave = document.getElementById('entrance-math-save');
+  const entranceMathReader = document.getElementById('entrance-math-reader');
+  const entranceMathPage = document.getElementById('entrance-math-page');
+  const entranceMathNumber = document.getElementById('entrance-math-number');
+  const entranceMathTotal = document.getElementById('entrance-math-total');
+  const entranceMathPrev = document.getElementById('entrance-math-prev');
+  const entranceMathNext = document.getElementById('entrance-math-next');
+  const pdfJsBase = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/';
+  const pdfJsBuild = pdfJsBase + 'legacy/build/';
+  let entranceMathMedia;
   let entranceMathRequest;
+  let entranceMathReading;
+  let entranceMathRender;
+  let entranceMathRenderId = 0;
+  let entranceMathPageNumber = 1;
+  let entranceMathPageWidth = 0;
 
   entranceMathPdf.addEventListener('click', async () => {
     const user = auth.currentUser;
     if (!user) return;
     if (!entranceMathDialog.open) entranceMathDialog.showModal();
-    if (entranceMathUrl || entranceMathRequest) return;
+    if (entranceMathMedia || entranceMathRequest) return;
 
     const request = getBlob(ref(storage, 'pdfs/high-school-entrance-math-340.pdf'), 15 * 1024 * 1024);
     entranceMathRequest = request;
@@ -532,8 +575,8 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     try {
       const blob = await request;
       if (entranceMathRequest !== request || auth.currentUser?.uid !== user.uid) return;
-      entranceMathUrl = URL.createObjectURL(blob);
-      for (const link of entranceMathLinks) link.href = entranceMathUrl;
+      entranceMathMedia = { blob, url: URL.createObjectURL(blob) };
+      entranceMathSave.href = entranceMathMedia.url;
       entranceMathActions.hidden = false;
       entranceMathPdfStatus.textContent = '';
     } catch (error) {
@@ -546,11 +589,129 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     }
   });
 
+  entranceMathOpen.addEventListener('click', async () => {
+    if (!entranceMathMedia || entranceMathReading) return;
+    const reading = {};
+    entranceMathReading = reading;
+    entranceMathOpen.disabled = true;
+    entranceMathPdfStatus.textContent = 'PDF閲覧画面を準備しています…';
+    try {
+      const [pdfjs, data] = await Promise.all([
+        import(pdfJsBuild + 'pdf.min.mjs'),
+        entranceMathMedia.blob.arrayBuffer()
+      ]);
+      if (entranceMathReading !== reading) return;
+      pdfjs.GlobalWorkerOptions.workerSrc = pdfJsBuild + 'pdf.worker.min.mjs';
+      reading.loading = pdfjs.getDocument({
+        data: new Uint8Array(data),
+        cMapUrl: pdfJsBase + 'cmaps/',
+        standardFontDataUrl: pdfJsBase + 'standard_fonts/',
+        wasmUrl: pdfJsBase + 'wasm/',
+        isEvalSupported: false
+      });
+      reading.pdf = await reading.loading.promise;
+      if (entranceMathReading !== reading) return;
+      entranceMathDialog.dataset.reading = '';
+      entranceMathReader.hidden = false;
+      entranceMathNumber.max = String(reading.pdf.numPages);
+      entranceMathTotal.textContent = String(reading.pdf.numPages);
+      await renderEntranceMathPage(1);
+    } catch (error) {
+      if (entranceMathReading !== reading) return;
+      console.warn('高校入試数学PDFの閲覧準備に失敗しました', error);
+      closeEntranceMathReader();
+      entranceMathPdfStatus.textContent = 'PDFを表示できませんでした。もう一度「PDFを開く」をお試しください。';
+    }
+  });
+
+  async function renderEntranceMathPage(number) {
+    const reading = entranceMathReading;
+    if (!reading?.pdf) return;
+    entranceMathPageNumber = Math.min(reading.pdf.numPages, Math.max(1, number));
+    const pageNumber = entranceMathPageNumber;
+    const renderId = ++entranceMathRenderId;
+    entranceMathRender?.cancel();
+    entranceMathNumber.value = String(pageNumber);
+    entranceMathPrev.disabled = pageNumber === 1;
+    entranceMathNext.disabled = pageNumber === reading.pdf.numPages;
+    entranceMathPageWidth = entranceMathPage.clientWidth;
+    entranceMathPage.setAttribute('aria-busy', 'true');
+    entranceMathPdfStatus.textContent = `${pageNumber}ページ目を表示中…`;
+    try {
+      const page = await reading.pdf.getPage(pageNumber);
+      if (renderId !== entranceMathRenderId) return;
+      const width = page.getViewport({ scale: 1 }).width;
+      const displayWidth = Math.max(1, Math.min(entranceMathPageWidth, 820));
+      const viewport = page.getViewport({scale: displayWidth / width * Math.min(devicePixelRatio || 1, 2)});
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      canvas.style.maxWidth = `${displayWidth}px`;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `問題編PDF ${pageNumber}ページ目`);
+      entranceMathRender = page.render({ canvas, viewport });
+      await entranceMathRender.promise;
+      if (renderId !== entranceMathRenderId) return;
+      entranceMathPage.replaceChildren(canvas);
+      entranceMathPdfStatus.textContent = '';
+    } catch (error) {
+      if (renderId !== entranceMathRenderId) return;
+      console.warn('高校入試数学PDFのページ表示に失敗しました', error);
+      entranceMathPage.replaceChildren();
+      entranceMathPdfStatus.textContent = 'このページを表示できませんでした。ページ番号を選び直してください。';
+    } finally {
+      if (renderId === entranceMathRenderId) {
+        entranceMathRender = undefined;
+        entranceMathPage.setAttribute('aria-busy', 'false');
+      }
+    }
+  }
+
+  entranceMathPrev.addEventListener('click', () => { void renderEntranceMathPage(entranceMathPageNumber - 1); });
+  entranceMathNext.addEventListener('click', () => { void renderEntranceMathPage(entranceMathPageNumber + 1); });
+  function selectEntranceMathPage() {
+    const number = entranceMathNumber.valueAsNumber;
+    void renderEntranceMathPage(Number.isInteger(number) ? number : entranceMathPageNumber);
+  }
+  entranceMathNumber.addEventListener('change', selectEntranceMathPage);
+  entranceMathNumber.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      selectEntranceMathPage();
+    }
+  });
+  const entranceMathResize = new ResizeObserver(() => {
+    if (entranceMathReading?.pdf && entranceMathPage.clientWidth !== entranceMathPageWidth) {
+      void renderEntranceMathPage(entranceMathPageNumber);
+    }
+  });
+  entranceMathResize.observe(entranceMathPage);
+
+  function closeEntranceMathReader() {
+    const reading = entranceMathReading;
+    entranceMathReading = undefined;
+    entranceMathRenderId++;
+    entranceMathRender?.cancel();
+    entranceMathRender = undefined;
+    if (reading?.loading) void reading.loading.destroy().catch(() => {});
+    entranceMathReader.hidden = true;
+    entranceMathOpen.disabled = false;
+    entranceMathPage.replaceChildren();
+    entranceMathPage.setAttribute('aria-busy', 'false');
+    delete entranceMathDialog.dataset.reading;
+  }
+  entranceMathDialog.addEventListener('close', () => {
+    if (!entranceMathReading) return;
+    closeEntranceMathReader();
+    entranceMathPdfStatus.textContent = '';
+  });
+
   function resetEntranceMathPdf() {
     entranceMathRequest = undefined;
-    if (entranceMathUrl) URL.revokeObjectURL(entranceMathUrl);
-    entranceMathUrl = undefined;
-    for (const link of entranceMathLinks) link.removeAttribute('href');
+    closeEntranceMathReader();
+    if (entranceMathMedia) URL.revokeObjectURL(entranceMathMedia.url);
+    entranceMathMedia = undefined;
+    entranceMathSave.removeAttribute('href');
     entranceMathActions.hidden = true;
     entranceMathPdfStatus.textContent = '';
     if (entranceMathDialog.open) entranceMathDialog.close();
