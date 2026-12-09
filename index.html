@@ -216,12 +216,13 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   .card-title { font-size: 1.05rem; }
   .card-arrow { grid-area: arrow; }
 }
+.video-topics, .video-action { display: none; }
 @media (min-width: 768px) {
   .container { max-width: 880px; }
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows:
-      [video-label] auto [video-card] var(--card-row)
+      [video-label] auto [video-card] auto
       [english-label] auto [english-cards] var(--card-row)
       [paired-labels] auto [paired-first] var(--card-row) [paired-second] var(--card-row)
       [last-labels] auto [last-cards] var(--card-row);
@@ -234,7 +235,33 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   .section[data-subject="japanese"] { --columns: 2; --label-row: last-labels; --first-row: last-cards; }
   .section > .section-label { grid-column: var(--columns); grid-row: var(--label-row); }
   .section > .card { grid-column: var(--columns); grid-row: var(--first-row); }
-  .section[data-subject="english"] > .card { grid-column: 1; }
+  #learning-video-link { display: flex; gap: 12px; padding: 12px 16px; }
+  #learning-video-link .card-icon { align-self: center; width: 44px; height: 44px; font-size: 1.45rem; }
+  #learning-video-link .card-body {
+    display: grid; grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center; gap: 8px clamp(16px, 3vw, 36px);
+  }
+  #learning-video-link :is(.card-desc, .card-badge, .card-arrow) { display: none; }
+  .video-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+  .video-topics span {
+    padding: 2px 6px; border-radius: 4px; background: #f6f3eb; color: var(--sub);
+    font-size: .74rem; white-space: nowrap;
+  }
+  .video-action {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 6px 11px;
+    border-radius: 8px; background: var(--navy); color: var(--white);
+    font-size: .8rem; font-weight: 700; white-space: nowrap;
+  }
+  .section[data-subject="english"] > .card {
+    grid-column: 1; display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-areas: "icon body arrow" "badge body arrow";
+    gap: 6px 10px; padding-inline: 14px;
+  }
+  .section[data-subject="english"] .card-icon { grid-area: icon; align-self: end; justify-self: center; }
+  .section[data-subject="english"] .card-badge { grid-area: badge; align-self: start; justify-self: center; }
+  .section[data-subject="english"] .card-body { grid-area: body; align-self: start; }
+  .section[data-subject="english"] .card-arrow { grid-area: arrow; }
   .section[data-subject="english"] > .card:last-child { grid-column: 2; }
   .paired-subjects > .section > .card:last-child { grid-row: paired-second; }
 }
@@ -366,13 +393,19 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     <a id="learning-video-link" class="card" href="https://shigaku-mystudy.com/index.php" target="_blank" rel="opener">
       <div class="card-icon">🎞️</div>
       <div class="card-body">
-        <div class="card-title">学習解説動画</div>
-        <div class="card-title-en" lang="en">Shigaku Online Learning</div>
+        <div>
+          <div class="card-title">学習解説動画</div>
+          <div class="card-title-en" lang="en">Shigaku Online Learning</div>
+        </div>
         <div class="card-desc">
           <span class="card-line">英・数・社・理・国</span>
           <span class="card-line">解説動画で学ぼう！</span>
         </div>
+        <div class="video-topics">
+          <span>英語</span><span>数学</span><span>社会</span><span>理科</span><span>国語</span>
+        </div>
       </div>
+      <span class="video-action">▶ 解説動画を開く</span>
       <span class="card-badge badge-ready">● Ready</span>
       <div class="card-arrow">›</div>
     </a>
