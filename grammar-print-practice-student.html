@@ -54,7 +54,7 @@
         const user = auth.currentUser;
         const studentId = user?.email?.trim().toLowerCase();
         const unit = currentWorksheet?.dataset;
-        if (!studentId?.endsWith('@shigaku.local') || /^(teacher|guest|sky)@/.test(studentId) || !unit) return;
+        if (!studentId?.endsWith('@shigaku.local') || /^(guest|sky)@/.test(studentId) || !unit) return;
 
         const worksheetDay = japanDay.format(new Date());
         const documentId = `grammar_${user.uid}_${worksheetDay}_${unit.unitPrint}_${action}`;

@@ -637,7 +637,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   async function recordEntranceMathActivity(action) {
     const user = auth.currentUser;
     const studentId = user?.email?.trim().toLowerCase();
-    if (!studentId?.endsWith('@shigaku.local') || /^(teacher|guest|sky)@/.test(studentId) ||
+    if (!studentId?.endsWith('@shigaku.local') || /^(guest|sky)@/.test(studentId) ||
         !Object.hasOwn(STUDENT_RECORDS, studentId)) return;
 
     const worksheetDay = japanDay.format(new Date());
