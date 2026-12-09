@@ -187,7 +187,9 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .card-title { font-size: 1.15rem; line-height: 1.25; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
 .card-title-en { font-family: 'Playfair Display', serif; font-size: 0.8rem; line-height: 1.25; color: var(--gold); }
 .card-desc { font-size: 0.82rem; color: var(--sub); margin-top: 5px; line-height: 1.4; }
-.card .nowrap { white-space: normal; }
+.card-line { display: block; }
+.card-title, .card-title-en, .card-desc { text-wrap: pretty; }
+.card-count-highlight { color: #B45309; font-weight: 700; background: #FEF3C7; padding: 1px 6px; border-radius: 4px; }
 .card-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #edf8f0; color: #2a9d5c; border: 1px solid #c4ebd0; flex-shrink: 0; }
 .card-arrow { color: var(--gold); font-size: 1.4rem; font-weight: 700; opacity: 0.6; flex-shrink: 0; }
 @media (max-width: 1023px) {
@@ -355,8 +357,11 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       <div class="card-icon">🎞️</div>
       <div class="card-body">
         <div class="card-title">学習解説動画</div>
-        <div class="card-title-en">Shigaku Online Learning</div>
-        <div class="card-desc"><span class="nowrap">英･数･社･理･国｜</span><span class="nowrap">解説動画で学ぼう!</span></div>
+        <div class="card-title-en" lang="en">Shigaku Online Learning</div>
+        <div class="card-desc">
+          <span class="card-line">英・数・社・理・国</span>
+          <span class="card-line">解説動画で学ぼう！</span>
+        </div>
       </div>
       <span class="card-badge badge-ready">● Ready</span>
       <div class="card-arrow">›</div>
@@ -368,9 +373,12 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     <a class="card" href="https://shigakusakura-pixel.github.io/tango/" target="_blank">
       <div class="card-icon">🌐</div>
       <div class="card-body">
-        <div class="card-title">中学英単語＆英文法</div>
-        <div class="card-title-en">Junior High — Vocabulary ＆ Grammar</div>
-        <div class="card-desc"><span class="nowrap">New Horizon 教科書準拠 英単語</span> <span class="nowrap">英文法完全マスター/全45単元 480問</span></div>
+        <div class="card-title">中学英単語&amp;英文法</div>
+        <div class="card-title-en" lang="en">Junior High - Vocabulary &amp; Grammar</div>
+        <div class="card-desc">
+          <span class="card-line"><span lang="en">New Horizon</span> 教科書準拠 英単語</span>
+          <span class="card-line">英文法完全マスター 全45単元 480問</span>
+        </div>
       </div>
       <span class="card-badge badge-ready">● Ready</span>
       <div class="card-arrow">›</div>
@@ -378,9 +386,9 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     <a class="card" id="grammar-print-practice-link" href="./grammar-print-practice-student.html">
       <div class="card-icon" aria-hidden="true">📄</div>
       <div class="card-body">
-        <div class="card-title"><span class="nowrap">中学英文法</span> <span class="nowrap">プリント演習</span></div>
-        <div class="card-title-en" lang="en">Grammar Worksheets</div>
-        <div class="card-desc">中1〜中3・全84単元の問題プリント</div>
+        <div class="card-title">中学英文法 プリント演習</div>
+        <div class="card-title-en"><span lang="en">Grammar Worksheets</span> 中1～中3</div>
+        <div class="card-desc">全84単元 問題プリント</div>
       </div>
       <span class="card-badge">PDF</span>
       <div class="card-arrow" aria-hidden="true">›</div>
@@ -394,8 +402,11 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
         <div class="card-icon">📐</div>
         <div class="card-body">
           <div class="card-title">中学数学 一問一答</div>
-          <div class="card-title-en">Junior High — Mathematics</div>
-          <div class="card-desc"><span class="nowrap">計算・図形・関数・データ｜</span><span class="nowrap">単元数32 全500問</span></div>
+          <div class="card-title-en" lang="en">Junior High - Mathematics</div>
+          <div class="card-desc">
+            <span class="card-line">計算・図形・関数・データ</span>
+            <span class="card-line">単元数32 全500問</span>
+          </div>
         </div>
         <span class="card-badge badge-ready">● Ready</span>
         <div class="card-arrow">›</div>
@@ -403,7 +414,10 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       <button type="button" class="card pdf-card" id="entrance-math-pdf" aria-haspopup="dialog" aria-controls="entrance-math-dialog">
         <span class="card-icon" aria-hidden="true">📄</span>
         <span class="card-body">
-          <span class="card-title">高校入試数学 計算・小問集合完全攻略</span>
+          <span class="card-title">
+            <span class="card-line">高校入試数学 計算</span>
+            <span class="card-line">小問集合 完全攻略</span>
+          </span>
           <span class="card-desc">中3・問題編 全340問</span>
         </span>
         <span class="card-badge">PDF</span>
@@ -419,8 +433,11 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
         <div class="card-icon">📚</div>
         <div class="card-body">
           <div class="card-title">中学社会 一問一答</div>
-          <div class="card-title-en">Junior High — Social Studies</div>
-          <div class="card-desc"><span class="nowrap">地理・歴史・公民｜</span><span class="nowrap">穴埋めチャレンジ 全520問</span></div>
+          <div class="card-title-en" lang="en">Junior High - Social Studies</div>
+          <div class="card-desc">
+            <span class="card-line">地理・歴史・公民</span>
+            <span class="card-line">穴埋めチャレンジ 全520問</span>
+          </div>
         </div>
         <span class="card-badge badge-ready">● Ready</span>
         <div class="card-arrow">›</div>
@@ -432,8 +449,11 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
         <div class="card-icon">⚔️</div>
         <div class="card-body">
           <div class="card-title">社会クエスト</div>
-          <div class="card-title-en">Junior High — Social Quest</div>
-          <div class="card-desc"><span class="nowrap">地理・歴史・公民 4択＆対戦モード｜</span><span class="nowrap" style="color: #B45309; font-weight: bold; background: #FEF3C7; padding: 1px 6px; border-radius: 4px;">全69単元 1050問</span></div>
+          <div class="card-title-en" lang="en">Junior High - Social Quest</div>
+          <div class="card-desc">
+            <span class="card-line">地理・歴史・公民4択＆対戦モード</span>
+            <span class="card-line"><span class="card-count-highlight">全69単元 1050問</span></span>
+          </div>
         </div>
         <span class="card-badge badge-ready">● Ready</span>
         <div class="card-arrow">›</div>
@@ -447,8 +467,11 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       <div class="card-icon">🔬</div>
       <div class="card-body">
         <div class="card-title">中学理科 一問一答</div>
-        <div class="card-title-en">Junior High — Science</div>
-        <div class="card-desc"><span class="nowrap">物理・化学・生物・地学｜</span><span class="nowrap">穴埋めチャレンジ 全530問</span></div>
+        <div class="card-title-en" lang="en">Junior High - Science</div>
+        <div class="card-desc">
+          <span class="card-line">物理・化学・生物・地学</span>
+          <span class="card-line">穴埋めチャレンジ 全530問</span>
+        </div>
       </div>
       <span class="card-badge badge-ready">● Ready</span>
       <div class="card-arrow">›</div>
@@ -461,8 +484,8 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       <div class="card-icon">📖</div>
       <div class="card-body">
         <div class="card-title">中学国語 一問一答</div>
-        <div class="card-title-en">Junior High — Japanese</div>
-        <div class="card-desc"><span class="nowrap">国文法・</span><span class="nowrap">古典・漢文 全120問</span></div>
+        <div class="card-title-en" lang="en">Junior High - Japanese</div>
+        <div class="card-desc">国文法・古典・漢文 全120問</div>
       </div>
       <span class="card-badge badge-ready">● Ready</span>
       <div class="card-arrow">›</div>
