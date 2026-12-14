@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; script-src 'sha256-MlbK9/lAatuLBb8JJxlbe5VgBzglGjm+rn9SUqTlslQ='; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244f80"><title>志学ゼミナール 学習管理システム Ver.2.0</title><link rel="icon" type="image/png" href="./desk-icon.png"><link rel="apple-touch-icon" href="./desk-icon.png"><style>*{box-sizing:border-box} :root{--nav:#244f80;--ink:#152e48;--mut:#586e82;--edge:#dce5ee;--green:#067e76;--blue:#316dcb;--tint:#e3f6f2;--bg:#f3f6fa;--side:258px}body{margin:0;color:var(--ink);background:var(--bg);font:13pt/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #cfdae5;border-radius:9px;font-size:calc(.94rem + 1pt);font-weight:600;line-height:1.45;padding:10px 16px;white-space:nowrap;transition:background .15s}button:hover,.btn:hover{background:#edf3f7}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #95d7d4;outline-offset:1px}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#006961}.small{font-size:calc(.88rem + 1pt);padding:7px 12px}.icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.plain,.link{background:none;border:none;padding:6px;color:var(--mut)}.link{color:var(--green)}.danger,.bad{color:#b43d36}.good{color:#2266bb;font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:calc(1.72rem + 1pt);letter-spacing:.025em;line-height:1.35}h2{font-size:calc(1.15rem + 1pt);line-height:1.55}h3{font-size:calc(1rem + 1pt)}.muted,small{color:var(--mut);font-size:calc(.88rem + 1pt);font-weight:400}.row,.between,.tools,.brand,.head,.navitem,.stat,.title{display:flex;align-items:center;gap:12px}.between,.head,.title{justify-content:space-between}.wrap,.tools{flex-wrap:wrap}.tools{gap:10px}.stack{display:grid;gap:18px;min-width:0}.fill{flex:1;min-width:0}.right{text-align:right}.center{text-align:center}.loading{padding:18vh 24px;text-align:center}.nav{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--nav);color:white;padding:27px 16px 20px;z-index:6;overflow:auto}.brand{padding:0 6px 31px;gap:10px}.brand .schoolMark{width:54px;height:54px;display:block;flex:none;border-radius:13px;object-fit:contain;background:white}.brand>div{min-width:0}.brand b{line-height:1.45}.nav .brand{padding-left:4px;padding-right:3px}.nav .brand small{margin-top:3px}.nav .brand .schoolMark{box-shadow:0 1px 3px #0a223540}.brand b{font-size:calc(1.02rem + 1pt);letter-spacing:.03em}.brand small{font-size:calc(.8rem + 1pt);color:#dfedff;display:block;letter-spacing:.06em}.navitem{width:100%;justify-content:start;background:none;color:#f2f7ff;border:0;font-size:calc(1rem + 1pt);padding:13px 15px;font-weight:500;gap:14px;margin-bottom:5px}.navitem:hover,.navitem.add:hover{background:#2d608f;color:white}.navitem.selected{background:#336897;color:white;font-weight:700;box-shadow:inset 4px 0 #7ce8d7}.selected .icon{color:#a6f4e7}.nav hr{margin:14px 9px 20px;border:0;border-top:1px solid #53769b}.navitem.add{margin:8px 0;border:1px dashed #99b7d7;color:#edf5fd;justify-content:center;font-size:calc(.92rem + 1pt)}.spacer{flex:1;min-height:20px}.version{padding:14px 12px 0;color:#d4e5fa;border-top:1px solid #53769b;font-size:calc(.8rem + 1pt);display:flex;justify-content:space-between;align-items:center}.main{margin-left:var(--side)}.top{height:64px;background:white;border-bottom:1px solid var(--edge);padding:0 3.1vw;display:flex;align-items:center;justify-content:space-between;color:#4d647b;font-size:calc(.92rem + 1pt)}.top .row{gap:8px}.status{color:#14776e;font-size:calc(.87rem + 1pt)}.mainbox{padding:30px 3.1vw 50px;max-width:1580px;margin:auto}.head{margin:0 0 24px;gap:14px;flex-wrap:wrap}.head p{padding-top:5px}.card,.stat,.paper{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 4px #15365704;min-width:0}.card{padding:22px 24px}.grid{display:grid;gap:20px;min-width:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}.stat{padding:20px 22px;gap:15px}.badgeIcon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:var(--tint);color:var(--green)}.badgeIcon .icon{width:25px;height:25px}.blue{background:#e7f0ff;color:#2f68bc}.orange{background:#fff1e0;color:#ad600e}.purple{background:#f2eafb;color:#7749a2}.stat label{font-size:calc(.9rem + 1pt);color:var(--mut);font-weight:500}.num{line-height:1.25;font-size:calc(2rem + 1pt);font-weight:700;letter-spacing:-.02em}.num span{font-size:calc(.96rem + 1pt);font-weight:500;margin-left:6px;letter-spacing:0}.title{margin-bottom:17px;gap:10px;flex-wrap:wrap}.title h2{display:flex;align-items:center;gap:8px}.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:calc(.84rem + 1pt);font-weight:600;white-space:nowrap}.teal{color:#09756e;background:#e2f6f2}.gray{color:#526b80;background:#eef3f8}.dist{height:142px;display:flex;align-items:stretch;gap:10px;margin:25px 0 9px;border-bottom:1px solid #dbe5ee;background:repeating-linear-gradient(to top,transparent,transparent 34px,#e5ecf3 34px,#e5ecf3 35px)}.bar{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px;flex:1}.bar i{width:64%;max-width:54px;border-radius:5px 5px 0 0;background:#5e90db}.bar b{font-size:calc(.875rem + 1pt)}.axis{display:flex;text-align:center;color:var(--mut);font-size:calc(.83rem + 1pt);gap:10px}.axis span{flex:1;white-space:nowrap}.ringbox{display:flex;align-items:center;justify-content:space-evenly;min-height:200px;gap:18px}.ring{width:47%;max-width:174px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.ring>div{border-radius:50%;background:white;width:74%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column}.legend{min-width:111px;display:grid;gap:12px}.dot{border-radius:3px;width:11px;height:11px;display:inline-block;margin-right:7px}.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:calc(.94rem + 1pt)}th,td{border-bottom:1px solid #e6ecf2;padding:13px 12px}th{background:#f4f7fa;color:#4c6176;font-weight:600;font-size:calc(.87rem + 1pt)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfd}td button{font-size:calc(.91rem + 1pt)}td .link{padding:1px 0}.seg{display:inline-flex;padding:4px;background:#e9eff5;border-radius:10px;gap:3px}.seg button{border:none;padding:6px 13px;background:none;color:#53697e;font-size:calc(.88rem + 1pt)}.seg button.on{background:white;color:var(--green);box-shadow:0 1px 3px #1232}.empty{padding:34px 12px;text-align:center;color:var(--mut)}.line{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}.field{display:grid;align-content:start;gap:5px;font-size:calc(.9rem + 1pt);font-weight:600;min-width:0}.field>small{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd8e3;min-height:43px;border-radius:8px;background:white;padding:8px 11px;font-size:calc(1rem + 1pt);font-weight:400}select{appearance:none;-webkit-appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23415970' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center}input[type=checkbox]{min-height:0;width:18px;height:18px;accent-color:var(--green);vertical-align:middle}textarea{resize:vertical}.tools>input,.tools>select{width:auto;max-width:100%}.tools>.field{flex:1;min-width:135px}.tools>.wide{flex:2;min-width:185px}.filter{align-items:end;gap:16px}.note{padding:13px 16px;font-size:calc(.92rem + 1pt);background:#eff6ff;color:#365678;border-radius:9px;white-space:normal}.pillrow{display:flex;gap:8px;flex-wrap:wrap}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.scoregrid label{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--edge);padding:7px 0;font-size:calc(.94rem + 1pt)}.scoregrid input{width:108px;min-height:41px;text-align:right;padding:5px 9px}.scoregrid span{overflow-wrap:anywhere}dialog{color:var(--ink);padding:0;border:0;border-radius:16px;width:min(730px,94vw);max-height:91dvh;box-shadow:0 16px 90px #1028473a}dialog::backdrop{background:#0b203c70}dialog form{display:flex;flex-direction:column;max-height:91dvh}.modalhead,.foot{padding:17px 24px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--edge)}.foot{justify-content:end;border:0;border-top:1px solid var(--edge);flex-wrap:wrap}.content{padding:22px 24px;overflow-y:auto;min-height:0}.warn{white-space:normal;color:#ad332e;font-size:calc(.92rem + 1pt);flex:1;min-width:100px}#toast{position:fixed;bottom:24px;z-index:11;left:50%;transform:translateX(-50%);background:#12334c;color:white;border-radius:10px;padding:12px 22px;box-shadow:0 4px 20px #1233;max-width:92vw}#toast:empty,.mobile,.hidden,[hidden]{display:none!important}.bookrow{background:#f5f8fb;border-radius:12px;padding:14px}.bookrow .grid{gap:10px}.kiosk{max-width:690px;padding:4vh 18px;margin:auto}.kiosk .brand{color:var(--ink);background:var(--nav);color:white;border-radius:12px;padding:14px}.kiosk .brand small{display:none}.progress{height:7px;background:#edf1f5;border-radius:8px;overflow:hidden;min-width:85px}.progress div{height:100%;background:#15978a}.reportwrap{overflow:auto}.paper{max-width:210mm;margin:auto;padding:11mm 12mm;font:11.5pt/1.52 "Hiragino Kaku Gothic ProN",sans-serif;color:#173454}.paper h2{font:600 19pt "Hiragino Mincho ProN",serif;letter-spacing:.3em;text-align:center;border-bottom:2px solid #244769;padding-bottom:8px;margin-bottom:10px}.paper h3{background:#e8f1fa;padding:4px 9px;font-size:12pt;margin:11px 0 5px}.paper table{font-size:10pt;white-space:normal;table-layout:fixed}.paper th,.paper td{padding:3px 5px;font-size:10pt;overflow-wrap:anywhere}.paper .comment{white-space:pre-wrap;overflow-wrap:anywhere;min-height:2em}.paper footer{text-align:center;font-size:11pt;margin-top:12px;padding-top:4px;border-top:1px solid #a6b7cb}.paper .mini{font-size:10pt}.paper .grid{gap:12px}.paper .summary{padding:7px 0;border-bottom:1px solid #d1dce8}.paper .miniChart{width:100%;height:122px}.paper .detail td:nth-child(2){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; script-src 'sha256-yWQ61pF8edmOrRyExkziB+m+qeHSbvEMZSHzDVAFaFg='; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244f80"><title>志学ゼミナール 学習管理システム Ver.2.1</title><link rel="icon" type="image/png" href="./desk-icon.png"><link rel="apple-touch-icon" href="./desk-icon.png"><style>*{box-sizing:border-box} :root{--nav:#244f80;--ink:#152e48;--mut:#586e82;--edge:#dce5ee;--green:#067e76;--blue:#316dcb;--tint:#e3f6f2;--bg:#f3f6fa;--side:258px}body{margin:0;color:var(--ink);background:var(--bg);font:13pt/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #cfdae5;border-radius:9px;font-size:calc(.94rem + 1pt);font-weight:600;line-height:1.45;padding:10px 16px;white-space:nowrap;transition:background .15s}button:hover,.btn:hover{background:#edf3f7}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #95d7d4;outline-offset:1px}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#006961}.small{font-size:calc(.88rem + 1pt);padding:7px 12px}.icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.plain,.link{background:none;border:none;padding:6px;color:var(--mut)}.link{color:var(--green)}.danger,.bad{color:#b43d36}.good{color:#2266bb;font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:calc(1.72rem + 1pt);letter-spacing:.025em;line-height:1.35}h2{font-size:calc(1.15rem + 1pt);line-height:1.55}h3{font-size:calc(1rem + 1pt)}.muted,small{color:var(--mut);font-size:calc(.88rem + 1pt);font-weight:400}.row,.between,.tools,.brand,.head,.navitem,.stat,.title{display:flex;align-items:center;gap:12px}.between,.head,.title{justify-content:space-between}.wrap,.tools{flex-wrap:wrap}.tools{gap:10px}.stack{display:grid;gap:18px;min-width:0}.fill{flex:1;min-width:0}.right{text-align:right}.center{text-align:center}.loading{padding:18vh 24px;text-align:center}.nav{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--nav);color:white;padding:27px 16px 20px;z-index:6;overflow:auto}.brand{padding:0 6px 31px;gap:10px}.brand .schoolMark{width:54px;height:54px;display:block;flex:none;border-radius:13px;object-fit:contain;background:white}.brand>div{min-width:0}.brand b{line-height:1.45}.nav .brand{padding-left:4px;padding-right:3px}.nav .brand small{margin-top:3px}.nav .brand .schoolMark{box-shadow:0 1px 3px #0a223540}.brand b{font-size:calc(1.02rem + 1pt);letter-spacing:.03em}.brand small{font-size:calc(.8rem + 1pt);color:#dfedff;display:block;letter-spacing:.06em}.navitem{width:100%;justify-content:start;background:none;color:#f2f7ff;border:0;font-size:calc(1rem + 1pt);padding:13px 15px;font-weight:500;gap:14px;margin-bottom:5px}.navitem:hover,.navitem.add:hover{background:#2d608f;color:white}.navitem.selected{background:#336897;color:white;font-weight:700;box-shadow:inset 4px 0 #7ce8d7}.selected .icon{color:#a6f4e7}.nav hr{margin:14px 9px 20px;border:0;border-top:1px solid #53769b}.navitem.add{margin:8px 0;border:1px dashed #99b7d7;color:#edf5fd;justify-content:center;font-size:calc(.92rem + 1pt)}.spacer{flex:1;min-height:20px}.version{padding:14px 12px 0;color:#d4e5fa;border-top:1px solid #53769b;font-size:calc(.8rem + 1pt);display:flex;justify-content:space-between;align-items:center}.main{margin-left:var(--side)}.top{height:64px;background:white;border-bottom:1px solid var(--edge);padding:0 3.1vw;display:flex;align-items:center;justify-content:space-between;color:#4d647b;font-size:calc(.92rem + 1pt)}.top .row{gap:8px}.status{color:#14776e;font-size:calc(.87rem + 1pt)}.mainbox{padding:30px 3.1vw 50px;max-width:1580px;margin:auto}.head{margin:0 0 24px;gap:14px;flex-wrap:wrap}.head p{padding-top:5px}.card,.stat,.paper{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 4px #15365704;min-width:0}.card{padding:22px 24px}.grid{display:grid;gap:20px;min-width:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}.stat{padding:20px 22px;gap:15px}.badgeIcon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:var(--tint);color:var(--green)}.badgeIcon .icon{width:25px;height:25px}.blue{background:#e7f0ff;color:#2f68bc}.orange{background:#fff1e0;color:#ad600e}.purple{background:#f2eafb;color:#7749a2}.stat label{font-size:calc(.9rem + 1pt);color:var(--mut);font-weight:500}.num{line-height:1.25;font-size:calc(2rem + 1pt);font-weight:700;letter-spacing:-.02em}.num span{font-size:calc(.96rem + 1pt);font-weight:500;margin-left:6px;letter-spacing:0}.title{margin-bottom:17px;gap:10px;flex-wrap:wrap}.title h2{display:flex;align-items:center;gap:8px}.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:calc(.84rem + 1pt);font-weight:600;white-space:nowrap}.teal{color:#09756e;background:#e2f6f2}.gray{color:#526b80;background:#eef3f8}.dist{height:142px;display:flex;align-items:stretch;gap:10px;margin:25px 0 9px;border-bottom:1px solid #dbe5ee;background:repeating-linear-gradient(to top,transparent,transparent 34px,#e5ecf3 34px,#e5ecf3 35px)}.bar{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px;flex:1}.bar i{width:64%;max-width:54px;border-radius:5px 5px 0 0;background:#5e90db}.bar b{font-size:calc(.875rem + 1pt)}.axis{display:flex;text-align:center;color:var(--mut);font-size:calc(.83rem + 1pt);gap:10px}.axis span{flex:1;white-space:nowrap}.ringbox{display:flex;align-items:center;justify-content:space-evenly;min-height:200px;gap:18px}.ring{width:47%;max-width:174px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.ring>div{border-radius:50%;background:white;width:74%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column}.legend{min-width:111px;display:grid;gap:12px}.dot{border-radius:3px;width:11px;height:11px;display:inline-block;margin-right:7px}.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:calc(.94rem + 1pt)}th,td{border-bottom:1px solid #e6ecf2;padding:13px 12px}th{background:#f4f7fa;color:#4c6176;font-weight:600;font-size:calc(.87rem + 1pt)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfd}td button{font-size:calc(.91rem + 1pt)}td .link{padding:1px 0}.seg{display:inline-flex;padding:4px;background:#e9eff5;border-radius:10px;gap:3px}.seg button{border:none;padding:6px 13px;background:none;color:#53697e;font-size:calc(.88rem + 1pt)}.seg button.on{background:white;color:var(--green);box-shadow:0 1px 3px #1232}.empty{padding:34px 12px;text-align:center;color:var(--mut)}.line{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}.field{display:grid;align-content:start;gap:5px;font-size:calc(.9rem + 1pt);font-weight:600;min-width:0}.field>small{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd8e3;min-height:43px;border-radius:8px;background:white;padding:8px 11px;font-size:calc(1rem + 1pt);font-weight:400}select{appearance:none;-webkit-appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23415970' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center}input[type=checkbox]{min-height:0;width:18px;height:18px;accent-color:var(--green);vertical-align:middle}textarea{resize:vertical}.tools>input,.tools>select{width:auto;max-width:100%}.tools>.field{flex:1;min-width:135px}.tools>.wide{flex:2;min-width:185px}.filter{align-items:end;gap:16px}.note{padding:13px 16px;font-size:calc(.92rem + 1pt);background:#eff6ff;color:#365678;border-radius:9px;white-space:normal}.pillrow{display:flex;gap:8px;flex-wrap:wrap}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.scoregrid label{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--edge);padding:7px 0;font-size:calc(.94rem + 1pt)}.scoregrid input{width:108px;min-height:41px;text-align:right;padding:5px 9px}.scoregrid span{overflow-wrap:anywhere}dialog{color:var(--ink);padding:0;border:0;border-radius:16px;width:min(730px,94vw);max-height:91dvh;box-shadow:0 16px 90px #1028473a}dialog::backdrop{background:#0b203c70}dialog form{display:flex;flex-direction:column;max-height:91dvh}.modalhead,.foot{padding:17px 24px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--edge)}.foot{justify-content:end;border:0;border-top:1px solid var(--edge);flex-wrap:wrap}.content{padding:22px 24px;overflow-y:auto;min-height:0}.warn{white-space:normal;color:#ad332e;font-size:calc(.92rem + 1pt);flex:1;min-width:100px}#toast{position:fixed;bottom:24px;z-index:11;left:50%;transform:translateX(-50%);background:#12334c;color:white;border-radius:10px;padding:12px 22px;box-shadow:0 4px 20px #1233;max-width:92vw}#toast:empty,.mobile,.hidden,[hidden]{display:none!important}.bookrow{background:#f5f8fb;border-radius:12px;padding:14px}.bookrow .grid{gap:10px}.kiosk{max-width:690px;padding:4vh 18px;margin:auto}.kiosk .brand{color:var(--ink);background:var(--nav);color:white;border-radius:12px;padding:14px}.kiosk .brand small{display:none}.progress{height:7px;background:#edf1f5;border-radius:8px;overflow:hidden;min-width:85px}.progress div{height:100%;background:#15978a}.reportwrap{overflow:auto}.paper{max-width:210mm;margin:auto;padding:11mm 12mm;font:11.5pt/1.52 "Hiragino Kaku Gothic ProN",sans-serif;color:#173454}.paper h2{font:600 19pt "Hiragino Mincho ProN",serif;letter-spacing:.3em;text-align:center;border-bottom:2px solid #244769;padding-bottom:8px;margin-bottom:10px}.paper h3{background:#e8f1fa;padding:4px 9px;font-size:12pt;margin:11px 0 5px}.paper table{font-size:10pt;white-space:normal;table-layout:fixed}.paper th,.paper td{padding:3px 5px;font-size:10pt;overflow-wrap:anywhere}.paper .comment{white-space:pre-wrap;overflow-wrap:anywhere;min-height:2em}.paper footer{text-align:center;font-size:11pt;margin-top:12px;padding-top:4px;border-top:1px solid #a6b7cb}.paper .mini{font-size:10pt}.paper .grid{gap:12px}.paper .summary{padding:7px 0;border-bottom:1px solid #d1dce8}.paper .miniChart{width:100%;height:122px}.paper .detail td:nth-child(2){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 @media(max-width:1190px){:root{--side:246px}.nav{padding-left:10px;padding-right:10px}.brand b{font-size:calc(.97rem + 1pt)}.mainbox{padding:24px}.grid{gap:14px}.card,.stat{padding:18px}.stat{gap:11px}.charts{grid-template-columns:1.16fr 1fr}.ringbox{gap:10px}.badgeIcon{width:41px;height:41px}.num{font-size:calc(1.8rem + 1pt)}}
 @media(max-width:1000px){.nav{display:none}.nav.open{display:flex}.shade{position:fixed;inset:0;z-index:5;background:#132c4c66}.main{margin:0}.mobile{display:inline-flex!important}.top{height:56px}.mainbox{padding:20px}.charts{grid-template-columns:1.22fr 1fr}}
 @media(max-width:760px){.charts,.two{grid-template-columns:1fr}.top{padding:0 12px}.mainbox{padding:20px 13px}.head{margin-bottom:18px}h1{font-size:calc(1.45rem + 1pt)}.grid,.stack{gap:12px}.stat{flex-direction:column;align-items:start;padding:12px;gap:6px}.stat label{font-size:calc(.8rem + 1pt)}.stat .badgeIcon{width:34px;height:34px;border-radius:10px}.badgeIcon .icon{width:20px;height:20px}.num{font-size:calc(1.5rem + 1pt)}.num span{font-size:calc(.81rem + 1pt);margin-left:3px}.three{gap:7px}.card{padding:16px 14px}.row,.tools{gap:8px}.top .status{font-size:0;gap:2px}.scoregrid{grid-template-columns:1fr}.paper{min-width:684px}.content,.modalhead,.foot{padding:14px}.seg button{padding:6px 10px}.tools>input,.tools>select{max-width:100%}.axis{font-size:calc(.76rem + 1pt)}.legend{min-width:105px}.stat .muted{font-size:calc(.79rem + 1pt)}.stat label{display:block}.head .tools>button{font-size:calc(.9rem + 1pt);padding:10px 11px}.ringbox{min-height:178px}}
@@ -224,6 +224,41 @@ table:not(.detail) th.numeric{white-space:nowrap}
  .reportSet .paper .exerciseTable tr :is(td,th):nth-last-child(-n+2){width:15%}
  .exerciseTable thead{display:table-header-group}.exerciseTable tr{break-inside:avoid}
 }
+.sheetOpts{display:grid;gap:11px;border:1px solid #cbddec;padding:15px;border-radius:12px;background:#f4f9fe}
+.sheetOpts label{display:flex;align-items:center;gap:9px;cursor:pointer}
+.sheetOpts input[type=checkbox]{width:19px;height:19px;accent-color:#17699e;margin:0;flex-shrink:0}
+.sheetOpts #testOptions{display:grid;gap:11px}
+.sheetOpts [hidden],#sheetNotice[hidden]{display:none!important}
+.sheetOpts small{line-height:1.6}
+.bySheet .sheetCover .sheetSection{color:white;background:#235684;border:0;border-radius:6px;padding:8px 12px;font-size:1.05em;letter-spacing:.05em}
+.bySheet .sheetBlock{min-width:0;margin-bottom:20px}
+.bySheet .sheetBlock h3,.bySheet .resultsPage h2{overflow-wrap:anywhere}
+.bySheet .sheetBlock h3{margin-top:12px}
+.bySheet .sheetOverview .reportStats{margin:8px 0 12px}
+.bySheet .sheetBlock .reportfilters{margin-top:10px}
+.bySheet .sheetBlock .examOverview :is(th,td):first-child{width:15%}
+.bySheet .sheetBlock .examOverview :is(th,td):nth-child(2){width:13%}
+.bySheet .sheetBlock .examOverview td{font-variant-numeric:tabular-nums}
+.bySheet .paper .onlyPerson :is(th,td):nth-child(3){width:39%}
+@media screen and (max-width:760px){
+ .bySheet .sheetBlock .examOverview :is(th,td):nth-child(n){font-size:13px;padding:6px 2px}
+ .bySheet .sheetBlock .examOverview :is(th,td):nth-child(-n+2){width:14%}
+ .bySheet .sheetBlock .onlyPerson tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bySheet .paper .onlyPerson tr td:nth-child(2){grid-column:3}
+ .bySheet .paper .onlyPerson tr td:nth-child(3){width:auto}
+ .bySheet .sheetBlock .reportStats b{font-size:17px}
+}
+@media print{
+ .reportSet.bySheet .paper.sheetCover{break-inside:auto;page-break-inside:auto;overflow:visible}
+ .bySheet .sheetBlock,.bySheet .sheetOverview,.bySheet .commentBlock,.bySheet #studyReport,.bySheet .unitMeter,.bySheet .printCurve>.trendPlot{break-inside:avoid;page-break-inside:avoid}
+ .bySheet .sheetBlock{margin-bottom:8px}
+ .bySheet .sheetCover .sheetSection{break-after:avoid;page-break-after:avoid;padding:4px 8px}
+ .bySheet .paper h3,.bySheet .paper h2{break-after:avoid}
+ .bySheet .sheetOverview .reportStats{margin:4px 0}
+ .bySheet .sheetBlock .examOverview :is(th,td){padding:3px}
+ .bySheet .sheetCover .trendPlot svg{height:122px}
+ .bySheet .sheetCover .unitMeter{margin:4px 0}
+}
 </style></head><body><div id="root"><div class="loading">学習記録を読み込んでいます…</div></div><dialog id="dialog"></dialog><div id="toast" role="status"></div><script>'use strict'
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=$('#root'),dlg=$('#dialog')
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]))
@@ -272,7 +307,7 @@ function validate(d){
  if(d.students.some(s=>s.promotedTo!=null&&!Number.isInteger(s.promotedTo)||s.exitDate!=null&&!date(s.exitDate)||s.exitKind!=null&&!['卒業','退塾'].includes(s.exitKind)))return false
  const ss=new Set(d.students.map(s=>s.id)),sheets=new Map(d.sheets.map(s=>[s.id,s.kind]))
  return d.sheets.some(s=>s.kind==='test')&&d.sheets.some(s=>s.kind==='print')&&
- d.sheets.every(s=>['test','print'].includes(s.kind)&&str(s.name,60)&&(!s.grade||grades.includes(s.grade))&&typeof s.report==='boolean'&&Array.isArray(s.books)&&s.books.every(b=>subj.includes(b.subject)&&str(b.title)&&(b.book===undefined||str(b.book))))&&
+ d.sheets.every(s=>['test','print'].includes(s.kind)&&str(s.name,60)&&(!s.grade||grades.includes(s.grade))&&typeof s.report==='boolean'&&['studentEntry','showGraph','showClass','showDetail'].every(k=>s[k]===undefined||typeof s[k]==='boolean')&&Array.isArray(s.books)&&s.books.every(b=>subj.includes(b.subject)&&str(b.title)&&(b.book===undefined||str(b.book))))&&
  d.students.every(s=>str(s.name,60)&&grades.includes(s.grade)&&typeof s.active==='boolean'&&typeof s.note==='string'&&s.note.length<=500)&&
  d.tests.every(t=>sheets.get(t.sheet)==='test'&&date(t.date)&&str(t.name)&&subj.includes(t.subject)&&Number.isFinite(t.max)&&t.max>0&&t.max<=100000&&(!t.mode||['points','count'].includes(t.mode))&&
  (t.mode!=='count'||(Number.isInteger(t.max)&&Object.values(t.scores).every(Number.isInteger)))&&
@@ -379,7 +414,9 @@ async function api(a,check=false){
  const locking=a?.type==='lock',unlocking=a?.type==='unlock'
  if(locking){
   if(modeLock||!D||!validStaffPin(D.staffPin))throw Error('講師用の暗証番号を登録してください。')
-  if(rev!==vault.rev||!D.students.some(s=>s.id===a.sid&&eligible(s,source(printId))))throw Error('入力する生徒と対象学年を確認してください。')
+  const sheet=source(a.sheet||printId)
+  if(!permitsEntry(sheet)||sheet.kind==='test'&&!a.exam||sheet.kind==='print'&&a.exam)throw Error('シートの生徒入力設定を確認してください。')
+  if(rev!==vault.rev||!D.students.some(s=>s.id===a.sid&&eligible(s,sheet)))throw Error('入力する生徒と対象学年を確認してください。')
  }
  if(unlocking){
   if(!modeLock)throw Error(noAccess)
@@ -401,8 +438,12 @@ async function api(a,check=false){
  if(version!==serial||(!a&&!modeLock&&D&&(busy||dlg.open)))return {same:true}
  if(locking){
   if(modeLock||version!==serial||current.time!==serverTime||!validStaffPin(obj.staffPin))throw Error(conflict)
-  const group=kioskGroup(D,source(printId))
-  modeLock={sid:'',errors:0,waitUntil:0,base:printId,group,turn:''}
+  const base=obj.sheets.find(b=>b.id===(a.sheet||printId))
+  if(!permitsEntry(base))throw Error('このシートの生徒入力は許可されていません。')
+  const exam=base.kind==='test'?obj.tests.find(t=>t.id===a.exam&&t.sheet===base.id):null
+  if(base.kind==='test'&&!exam)throw Error('入力するテストを選択してください。')
+  const group=kioskGroup(obj,base)
+  modeLock={sid:'',errors:0,waitUntil:0,base:base.id,exam:exam?testSpec(exam):null,group,turn:''}
   accept(current)
   return kidStep('confirm',group.find(p=>p.id===a.sid))
  }
@@ -422,10 +463,11 @@ async function api(a,check=false){
   if(!selecting&&!modeLock.sid)return kidStep('choose')
   const member=modeLock.group.find(p=>p.id===(selecting?a.sid:modeLock.sid))
   const s=member&&obj.students.find(s=>s.active&&s.id===member.id&&s.name===member.name&&s.grade===member.grade)
-  const base=obj.sheets.find(b=>b.id===modeLock.base&&b.kind==='print')
+  const base=obj.sheets.find(b=>b.id===modeLock.base&&b.kind===(modeLock.exam?'test':'print')&&permitsEntry(b))
   if(!s||!base||!eligible(s,base))throw Error('名簿や対象学年が変更されています。先生にお知らせください。')
+  if(modeLock.exam)return testSession(a,obj,base,s,selecting)
   if(selecting){modeLock.sid=s.id;modeLock.turn=uid()}
-  const sheets=obj.sheets.filter(b=>b.kind==='print'&&s&&(!b.grade||s.grade===b.grade))
+  const sheets=obj.sheets.filter(b=>b.kind==='print'&&permitsEntry(b)&&eligible(s,b))
   if(a?.type==='submit'){
    if(!sheets.some(b=>b.id===a.sheet))throw Error('対象外のシートです。')
    if(obj.logs.some(l=>l.id===a.id))return {ok:true}
@@ -444,7 +486,7 @@ function leave(){rosterReady=false;familyDirectory=[];clearStudy();reportData=nu
  closeDlg();root.replaceChildren();location.reload()
 }
 function gate(title,html,handle,label,exit=true){
- root.innerHTML='<div class="gate"><div class="entry"><div class="cap">'+brand+'<div class="between"><h1>学習管理システム</h1><span>Ver.2.0</span></div></div><form autocomplete="off" id="cloudForm" class="stack"><h2>'+title+'</h2>'+html+'<div role="alert" class="warn"></div><button type="submit" class="primary">'+label+'</button>'+(exit?btn('ログアウト','logout','lock','plain'):'')+'</form></div></div>'
+ root.innerHTML='<div class="gate"><div class="entry"><div class="cap">'+brand+'<div class="between"><h1>学習管理システム</h1><span>Ver.2.1</span></div></div><form autocomplete="off" id="cloudForm" class="stack"><h2>'+title+'</h2>'+html+'<div role="alert" class="warn"></div><button type="submit" class="primary">'+label+'</button>'+(exit?btn('ログアウト','logout','lock','plain'):'')+'</form></div></div>'
  const f=$('#cloudForm');f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const b=f.querySelector('button[type=submit]');b.disabled=true
  try{await handle(f)}catch(er){f.querySelector('.warn').textContent=er.message}
  finally{b.disabled=false;busy=false}}
@@ -516,7 +558,7 @@ async function commit(mut,msg='保存しました',after){
 function render(){
  if(K)return kiosk();orderDesk()
  let navHtml=nav.map(([k,l],i)=>(i===1||k==='sheet'?'<hr>':'')+(k==='year'?btn('シートを追加','newSheet','plus','navitem add')+'<div class="spacer"></div>':'')+btn(l,'go',k,'navitem '+(page===k?'selected':''),k)).join('')
- root.innerHTML=`<div id="shade" data-a="menu"></div><aside class="nav">${brand}<nav>${navHtml}</nav><div class="version">${ic('lock')} 塾長専用 <span>Ver.2.0</span></div></aside><main class="main"><div class="top"><div class="row">${btn('メニュー','menu','menu','mobile plain small')}${ic('cal')} ${jp(today())}</div><div class="row"><span class="row status" id="sync">${ic('cloud')}クラウド保存済み</span>${btn('更新','sync','refresh','plain small')+btn('ログアウト','logout','lock','plain small')}</div></div><div class="mainbox" id="view"></div></main>`
+ root.innerHTML=`<div id="shade" data-a="menu"></div><aside class="nav">${brand}<nav>${navHtml}</nav><div class="version">${ic('lock')} 塾長専用 <span>Ver.2.1</span></div></aside><main class="main"><div class="top"><div class="row">${btn('メニュー','menu','menu','mobile plain small')}${ic('cal')} ${jp(today())}</div><div class="row"><span class="row status" id="sync">${ic('cloud')}クラウド保存済み</span>${btn('更新','sync','refresh','plain small')+btn('ログアウト','logout','lock','plain small')}</div></div><div class="mainbox" id="view"></div></main>`
  view()
 }
 function view(){if(!D)return;studyDraft=null;studyUnmatched='';reportEpoch++;if(page==='chart'&&!stu(sid))sid=D.students[0]?.id||'';$('#view').innerHTML=({home,users,test:tests,book:prints,study:studyPage,chart:individual,doc:report,receipts:tracking,sheet:sheetPage,year:yearly,settings})[page]();if(page==='study')loadStudies();if(page==='doc')recentPlot();if(page==='doc'||page==='receipts')refreshReports()}
@@ -848,7 +890,7 @@ const sheetPick=(kind,id)=>sel(kind+'Id',sheets(kind,id),'style="max-width:100%"
 function tests(){
  let b=source(testId),ts=sorted(D.tests.filter(t=>t.sheet===testId&&(!focusSubject||t.subject===focusSubject)))
  let list=D.students.filter(s=>eligible(s,b)||ts.some(t=>t.scores[s.id]!=null))
- return head('確認テスト',btn('テストを登録','newTest','plus','primary'))+`<div class="stack"><div class="tools">${sheetPick('test',testId)}${sel('focusSubject',opt('','全教科',focusSubject)+subOpts(focusSubject))}</div>${card('テスト一覧',testTable(ts),tag(ts.length+'回','gray'))}${card('生徒別の集計',`<p class="muted">換算平均は各回を100点満点に直した平均です。通算正答率は正解数がある回だけを集計します。</p>`+table(['氏名','受験','換算平均','通算正答率','正解 / 全問','得点合計¹','得点平均¹','得点率¹',...ts.map(t=>'<span class="testHead"><b>'+md(t.date)+'</b>'+esc(t.name)+'</span>')],list.map(s=>{let r=summary(ts,s.id),p=accuracy(ts,s.id),a=summary(ts.filter(t=>!countMode(t)),s.id);return [btn(s.name,'kid','','link',s.id),r.n+'回',r.pct,p.p,p.q?p.c+' / '+p.q:'—',a.n?a.tot+' / '+a.max:'—',a.avg,a.rate,...ts.map(t=>score(t.scores[s.id],t.max))]}))+'<small>¹ 得点で入力した回のみ。青字は満点、赤字は６割未満、横線は未入力・欠席です。</small>')}</div>`
+ return head('確認テスト',(permitsEntry(b)?btn('生徒入力','lockExam','lock'):'')+btn('テストを登録','newTest','plus','primary'))+`<div class="stack"><div class="tools">${sheetPick('test',testId)}${btn('シートの設定','editSheet','settings','small',testId)}${permitsEntry(b)?'':tag('講師入力のみ','gray')}${sel('focusSubject',opt('','全教科',focusSubject)+subOpts(focusSubject))}</div>${card('テスト一覧',testTable(ts),tag(ts.length+'回','gray'))}${card('生徒別の集計',`<p class="muted">換算平均は各回を100点満点に直した平均です。通算正答率は正解数がある回だけを集計します。</p>`+table(['氏名','受験','換算平均','通算正答率','正解 / 全問','得点合計¹','得点平均¹','得点率¹',...ts.map(t=>'<span class="testHead"><b>'+md(t.date)+'</b>'+esc(t.name)+'</span>')],list.map(s=>{let r=summary(ts,s.id),p=accuracy(ts,s.id),a=summary(ts.filter(t=>!countMode(t)),s.id);return [btn(s.name,'kid','','link',s.id),r.n+'回',r.pct,p.p,p.q?p.c+' / '+p.q:'—',a.n?a.tot+' / '+a.max:'—',a.avg,a.rate,...ts.map(t=>score(t.scores[s.id],t.max))]}))+'<small>¹ 得点で入力した回のみ。青字は満点、赤字は６割未満、横線は未入力・欠席です。</small>')}</div>`
 }
 function testForm(id){
  let t=D.tests.find(a=>a.id===id)||{id:uid(),mode:'count',sheet:testId,date:today(),subject:'数',scores:{},correct:{},max:''},mode=t.mode||'points'
@@ -883,7 +925,7 @@ function prints(){
  const b=source(printId),ls=sorted(D.logs.filter(l=>l.sheet===printId&&(!filterKid||l.sid===filterKid))),list=D.students.filter(s=>eligible(s,b)||ls.some(a=>a.sid===s.id))
  const prog=table(['氏名','演習枚数','実施済み単元','最終演習日','詳細'],list.filter(s=>!filterKid||s.id===filterKid).map(s=>{let a=ls.filter(l=>l.sid===s.id),items=flat(a),done=b.books.filter(x=>items.some(i=>sameUnit(i,x))).length
  return [btn(s.name,'kid','','link',s.id),items.length+'枚',`${done} / ${b.books.length} <div class="progress"><div style="width:${100*done/(b.books.length||1)}%"></div></div>`,fmt(a[0]?.date)||'—',btn('未実施を見る','undone','','small',s.id)]}))
- return head('プリント進捗',btn('生徒入力','lock','lock')+btn('演習を記録','newLog','plus','primary'))+`<div class="stack"><div class="tools sheetTools">${field('管理シート（演習プリント）',sheetPick('print',printId))}${btn('シートを追加','newPrint','plus','small')}${btn('教材・単元の設定','editSheet','settings','small',printId)}${sel('filterKid',opt('','生徒全員',filterKid)+people(filterKid,list))}</div>${card('',`<div class="title">${tabs([['history','演習履歴'],['progress','生徒別進捗']],logTab,'logTab')}<b>${ls.length}件 ・ ${flat(ls).length}枚</b></div>`+(logTab==='history'?logTable(ls):prog))}</div>`
+ return head('プリント進捗',(permitsEntry(b)?btn('生徒入力','lock','lock'):'')+btn('演習を記録','newLog','plus','primary'))+`<div class="stack"><div class="tools sheetTools">${field('管理シート（演習プリント）',sheetPick('print',printId))}${btn('シートを追加','newPrint','plus','small')}${btn('教材・単元の設定','editSheet','settings','small',printId)}${sel('filterKid',opt('','生徒全員',filterKid)+people(filterKid,list))}</div>${card('',`<div class="title">${tabs([['history','演習履歴'],['progress','生徒別進捗']],logTab,'logTab')}<b>${ls.length}件 ・ ${flat(ls).length}枚</b></div>`+(logTab==='history'?logTable(ls):prog))}</div>`
 }
 function undone(id){
  let s=stu(id),b=source(printId),items=flat(D.logs.filter(l=>l.sheet===printId&&l.sid===id)),left=b.books.filter(x=>!items.some(i=>sameUnit(i,x)))
@@ -993,7 +1035,7 @@ function pinField(name,label,setting=false){
 }
 function pinCard(){
  const set=!!D.staffPin
- return card('生徒入力の暗証番号','<div class="stack"><div>'+tag(set?'登録済み':'未登録',set?'teal':'orange')+'</div><p>「プリント進捗」の生徒入力から講師画面に戻るときに使います。全生徒共通で、同じ学習記録を開く別のMacでも使えます。</p><div class="tools">'+btn(set?'暗証番号を変更':'暗証番号を登録','pinEdit','lock','primary')+(set?btn('番号を忘れた場合','pinReset','','plain'):'')+'</div></div>')
+ return card('生徒入力の暗証番号','<div class="stack"><div>'+tag(set?'登録済み':'未登録',set?'teal':'orange')+'</div><p>「プリント進捗」「確認テスト」の生徒入力から講師画面に戻るときに使います。全生徒共通で、同じ学習記録を開く別のMacでも使えます。</p><div class="tools">'+btn(set?'暗証番号を変更':'暗証番号を登録','pinEdit','lock','primary')+(set?btn('番号を忘れた場合','pinReset','','plain'):'')+'</div></div>')
 }
 function pinForm(reset=false,startAfter=false){
  if(!D||modeLock)return
@@ -1010,11 +1052,94 @@ function pinForm(reset=false,startAfter=false){
   }else if(old&&!await checkStaffPin(v.old,old))throw Error('現在の暗証番号が違います。')
   const verifier=await makeStaffPin(v.pin)
   await commit(data=>{data.staffPin=verifier},'講師用の暗証番号を'+verb+'しました。')
-  if(startAfter)lockForm()
+  if(startAfter==='test')testLockForm();else if(startAfter)lockForm()
  },verb+'する')
+}
+function permitsEntry(b){return !!b&&(b.studentEntry??(b.kind==='print'))}
+function sheetOptions(b){
+ const check=(name,label,on)=>'<label><input type="checkbox" name="'+name+'" '+(on?'checked':'')+'> '+label+'</label>'
+ return '<section class="sheetOpts"><b>学習報告書</b>'+check('report','学習報告書に掲載する',b.report)+
+ '<div id="testOptions">'+check('showGraph','得点推移グラフを掲載する',b.showGraph!==false)+check('showClass','クラス平均を掲載する',b.showClass!==false)+'</div>'+
+ check('showDetail','個別の明細を掲載する',b.showDetail!==false)+
+ '<small>掲載する項目は次の公開・再公開からご家庭に反映されます。</small></section>'+
+ '<section class="sheetOpts">'+check('studentEntry','生徒自身による入力を許可する',permitsEntry(b))+'<small id="testPermission">講師が選んだ回だけ、未入力の生徒が１回ずつ入力できます。訂正は講師が行います。</small></section>'
+}
+function sheetSummary(b){
+ const labels=[]
+ if(b.kind==='test'&&b.showGraph!==false)labels.push('グラフ')
+ if(b.kind==='test'&&b.showClass!==false)labels.push('平均')
+ if(b.showDetail!==false)labels.push('明細')
+ return b.report?tag('掲載')+' <small>'+(labels.join('・')||'集計のみ')+'</small>':tag('非掲載','gray')
+}
+function testSpec(t){
+ return {id:t.id,date:t.date,subject:t.subject,name:t.name,max:t.max,count:countMode(t),questions:questions(t)||0}
+}
+function testLockForm(){
+ if(!D||modeLock)return
+ const b=source(testId)
+ if(!permitsEntry(b))return sheetForm(b.id)
+ const available=sorted(D.tests.filter(t=>t.sheet===testId&&(!focusSubject||t.subject===focusSubject)))
+ if(!available.length)return toast('対象のテストを先に登録してください。')
+ const list=kioskGroup(D,b)
+ if(!list.length)return toast('対象学年の生徒がいません。')
+ if(!D.staffPin)return pinForm(false,'test')
+ modal('確認テストの生徒入力',tag(b.name,'blue')+
+ field('入力するテスト',sel('exam',opt('','実施回を選択','')+available.map(t=>opt(t.id,fmt(t.date)+'　'+subject[t.subject]+'　'+t.name+'（'+t.max+unit(t)+'）','')).join(''),'required'))+
+ field('最初の生徒',sel('sid',opt('','生徒を選択','')+people('',list),'required'))+
+ '<div class="note">講師の立ち会いのもとで、ほかの管理画面を閉じてから生徒に渡してください。入力した結果はすぐに成績に反映され、訂正は講師だけが行えます。</div>',async v=>{
+  const r=await api({type:'lock',sheet:testId,exam:v.exam,sid:v.sid})
+  closeDlg();root.replaceChildren();outbox=[];clearTimeout(toastTimer);$('#toast').textContent='';load(r)
+ },'生徒入力を開始')
+}
+async function testSession(a,obj,base,s,selecting){
+ const t=obj.tests.find(t=>t.id===modeLock.exam.id&&t.sheet===base.id)
+ if(!t||JSON.stringify(testSpec(t))!==JSON.stringify(modeLock.exam))throw Error('テストの設定が変わりました。先生にお知らせください。')
+ const spec=modeLock.exam
+ if(selecting){modeLock.sid=s.id;modeLock.turn=uid()}
+ if(a?.type==='submit'){
+  if(a.sheet!==base.id||a.exam!==t.id||t.scores[s.id]!=null)throw Error('登録済みか、対象のテストが変わりました。先生にお知らせください。')
+  const score=a.score,correctCount=a.correct
+  if(typeof score!=='number'||!Number.isFinite(score)||score<0||score>t.max||(spec.count&&!Number.isInteger(score)))throw Error('入力値を確認してください。')
+  t.scores[s.id]=score
+  if(!spec.count&&correctCount!=null){
+   if(!spec.questions||!Number.isInteger(correctCount)||correctCount<0||correctCount>spec.questions)throw Error('正解数を確認してください。')
+   t.correct??={};t.correct[s.id]=correctCount
+  }
+  if(!validate(obj))throw Error('結果を保存できません。先生にお知らせください。')
+  await storeVault(await encryptData(obj,vault))
+  return {ok:true}
+ }
+ return {kiosk:true,step:t.scores[s.id]!=null?'already':'entry',grade:s.grade,name:s.name,sheetName:base.name,exam:spec,rev:vault.rev}
+}
+function testEntry(shell,next){
+ const t=K.exam,label=t.count?'正解数':'得点',suffix=t.count?'問':'点'
+ const summary=esc(K.sheetName)+'<br>'+esc(fmt(t.date))+'　'+esc(subject[t.subject])+'　'+esc(t.name)
+ const extra=!t.count&&t.questions?field('正解数（任意・全'+t.questions+'問）',inp('correct','','inputmode="numeric" min="0" max="'+t.questions+'" step="1"','number')):''
+ const title=esc(K.grade)+'　'+esc(K.name)+' さん'
+ if(K.step==='already')return shell(card(title,'<div class="stack"><p>'+summary+'</p><p>すでに記録されています。訂正は先生に申し出てください。</p>'+next+'</div>'))
+ shell(card(title,'<form id="kidTest" autocomplete="off" class="stack"><div class="note">'+summary+'</div>'+
+ field(label+'（全'+t.max+suffix+'）',inp('result','','required min="0" max="'+t.max+'" step="'+(t.count?'1':'0.01')+'" inputmode="'+(t.count?'numeric':'decimal')+'"','number'))+
+ extra+'<small>名前・テスト名と数字を確認してください。記録後の訂正は先生が行います。</small><button class="primary" type="submit">結果を記録する</button>'+next+'</form>'))
+ const form=$('#kidTest'),turn=modeLock.turn
+ form.oninput=()=>kidEdited=true
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(busy||form!==$('#kidTest')||turn!==modeLock?.turn||K?.step!=='entry')return
+  const value=form.elements.result.value,other=form.elements.correct?.value
+  if(!value||!form.reportValidity())return
+  if(!confirm(K.name+' さん\n'+t.name+'\n'+label+'　'+value+' / '+t.max+suffix+(other?'\n正解数　'+other+' / '+t.questions+'問':'')+'\nこの内容で記録しますか？'))return
+  busy=true
+  for(const c of form.elements)c.disabled=true
+  try{
+   await api({type:'submit',sheet:modeLock.base,turn,exam:t.id,score:Number(value),correct:other?Number(other):null})
+   K.step='saved';kiosk()
+  }catch(err){for(const c of form.elements)c.disabled=false;toast(err.message)}
+  finally{busy=false}
+ }
 }
 function lockForm(){
  if(!D||modeLock)return
+ if(!permitsEntry(source(printId)))return sheetForm(printId)
  const list=active().filter(s=>eligible(s,source(printId)))
  if(!list.length)return toast('入力できる生徒がいません。')
  if(!D.staffPin)return pinForm(false,true)
@@ -1046,7 +1171,7 @@ function changeKid(){
  if(K.step==='entry'&&kidEdited&&!confirm('まだ記録していない入力があります。入力内容を破棄して次の生徒に交代しますか？'))return
  modeLock.sid='';modeLock.turn=''
  clearTimeout(toastTimer);$('#toast').textContent=''
- printId=modeLock.base
+ if(!modeLock.exam)printId=modeLock.base
  load(kidStep('choose'))
 }
 function selectKid(id){
@@ -1088,9 +1213,10 @@ function kiosk(){
   return
  }
  if(K.step==='saved'){
-  shell(card('記録しました','<div class="stack"><p>交代するときは「次の生徒へ」を押してください。全員が終わったら先生に渡してください。</p><div class="kidButtons">'+btn('自分の分を続けて入力','moreKid')+next+'</div></div>'))
+  shell(card('記録しました','<div class="stack"><p>交代するときは「次の生徒へ」を押してください。全員が終わったら先生に渡してください。</p><div class="kidButtons">'+(modeLock.exam?'':btn('自分の分を続けて入力','moreKid'))+next+'</div></div>'))
   return
  }
+ if(modeLock.exam&&K.exam&&modeLock.sid)return testEntry(shell,next)
  if(K.step!=='entry'||!K.sheets?.length||!modeLock.sid)return
  printId=K.sheets.some(s=>s.id===printId)?printId:K.sheets[0].id
  const top='<div class="between kidTop"><h2>'+esc(K.grade)+'　'+esc(K.name)+' さん</h2>'+btn('次の生徒へ','nextKid','','small')+'</div>'
@@ -1114,7 +1240,7 @@ function kiosk(){
  }
 }
 function sheetPage(){
- return head('管理シート',btn('シートを追加','newSheet','plus','primary'),'学年や講習ごとにシートを分け、同じ名簿で管理できます。')+`<div class="stack">${['test','print'].map(kind=>card(kind==='test'?'確認テスト・得点管理':'演習プリント・進捗管理',table(['シート名','対象','記録数','報告書','操作'],D.sheets.filter(s=>s.kind===kind).map(s=>[btn(s.name,'openSheet','','link',s.id),s.grade||'全学年',(kind==='test'?D.tests:D.logs).filter(t=>t.sheet===s.id).length+(kind==='test'?'回':'件'),s.report?tag('掲載'):tag('非掲載','gray'),btn('設定','editSheet','settings','small',s.id)])))).join('')}</div>`
+ return head('管理シート',btn('シートを追加','newSheet','plus','primary'),'学年や講習ごとにシートを分け、同じ名簿で管理できます。')+`<div class="stack">${['test','print'].map(kind=>card(kind==='test'?'確認テスト・得点管理':'演習プリント・進捗管理',table(['シート名','対象','記録数','報告書','生徒入力','操作'],D.sheets.filter(s=>s.kind===kind).map(s=>[btn(s.name,'openSheet','','link',s.id),s.grade||'全学年',(kind==='test'?D.tests:D.logs).filter(t=>t.sheet===s.id).length+(kind==='test'?'回':'件'),sheetSummary(s),permitsEntry(s)?tag('許可','blue'):tag('不可','gray'),btn('設定','editSheet','settings','small',s.id)])))).join('')}</div>`
 }
 function groupEditor(g,index){
  const existing=!!g
@@ -1181,7 +1307,7 @@ function renameUnits(d,sheet,renamed){
 function sheetForm(id,quick=false){
  const template=quick?source(printId):null
  let b=source(id)||{id:uid(),kind:quick?'print':'test',grade:template?.grade??'中3',report:true,books:[]}
- modal(id?'管理シートの設定':quick?'演習プリントのシートを追加':'管理シートを追加',field('シート名',inp('name',b.name,'required maxlength="60" placeholder="例　冬期講習 確認テスト"'))+`<div class="grid two">${field('管理形式',sel('kind',opt('test','確認テスト（得点・正解数）',b.kind)+opt('print','プリント進捗',b.kind),id||quick?'disabled':''))}${field('対象学年',sel('grade',gradeOpts(b.grade)))}</div><label><input name="report" type="checkbox" ${b.report?'checked':''}> 学習報告書に掲載する</label><small id="sheetNotice">このシートは「演習プリント」に集計されます。クラス平均・得点推移を出す場合は「確認テスト」を使ってください。</small>${quick&&template.books.length?'<label><input type="checkbox" name="copyUnits"> 「'+esc(template.name)+'」の教材と単元をコピー（演習履歴は含みません）</label>':''}${drawCatalog(b)}`,v=>{
+ modal(id?'管理シートの設定':quick?'演習プリントのシートを追加':'管理シートを追加',field('シート名',inp('name',b.name,'required maxlength="60" placeholder="例　冬期講習 確認テスト"'))+`<div class="grid two">${field('管理形式',sel('kind',opt('test','確認テスト（得点・正解数）',b.kind)+opt('print','プリント進捗',b.kind),id||quick?'disabled':''))}${field('対象学年',sel('grade',gradeOpts(b.grade)))}</div>${sheetOptions(b)}<small id="sheetNotice">このシートは「演習プリント」に集計されます。クラス平均・得点推移を出す場合は「確認テスト」を使ってください。</small>${quick&&template.books.length?'<label><input type="checkbox" name="copyUnits"> 「'+esc(template.name)+'」の教材と単元をコピー（演習履歴は含みません）</label>':''}${drawCatalog(b)}`,v=>{
  const kind=v.kind||b.kind,name=v.name.trim()
  const {books,renamed}=kind==='test'?{books:[],renamed:new Map()}:readCatalog(b)
  if(quick&&v.copyUnits){
@@ -1189,11 +1315,17 @@ function sheetForm(id,quick=false){
   for(const item of template.books)if(!existing.has(unitKey(item)))books.push({subject:item.subject,book:bookName(item),title:item.title})
  }
  if(!name||D.sheets.some(s=>s.id!==id&&s.name===name))throw Error('別のシート名を入力してください。')
- let a={...b,name,kind,grade:v.grade,books,report:!!v.report}
+ let a={...b,name,kind,grade:v.grade,books,report:!!v.report,studentEntry:!!v.studentEntry,showGraph:!!v.showGraph,showClass:!!v.showClass,showDetail:!!v.showDetail}
  return commit(d=>{if(id){renameUnits(d,id,renamed);d.sheets[d.sheets.findIndex(s=>s.id===id)]=a}else d.sheets.push(a)},'シートを保存しました',()=>{if(!id)openSheet(a.id)})
  },'シートを保存',id&&D.sheets.filter(s=>s.kind===b.kind).length>1&&![...D.tests,...D.logs].some(t=>t.sheet===id)?btn('削除','deleteSheet','','plain danger',id):'')
  bindCatalog()
- const f=dlg.querySelector('form').elements;f.kind.onchange=()=>{$('#sheetNotice').hidden=$('#materials').hidden=f.kind.value!=='print'};f.kind.onchange()
+ const f=dlg.querySelector('form').elements
+ const update=()=>{
+  const test=f.kind.value==='test'
+  $('#sheetNotice').hidden=$('#materials').hidden=test
+  $('#testPermission').hidden=$('#testOptions').hidden=!test
+ }
+ f.kind.onchange=()=>{f.studentEntry.checked=f.kind.value==='print';update()};update()
 }
 function openSheet(id){if(source(id).kind==='test'){testId=id;focusSubject='';go('test')}else{printId=id;filterKid='';logTab='history';go('book')}}
 function filters(){return `<div class="card noPrint tools filter">${field('生徒',sel('sid',people(sid)),'wide')}${field('開始日',inp('start',start,'required','date'))}${field('終了日',inp('end',end,'required','date'))}${btn('全期間','allDates','','small')}</div>`}
@@ -1448,12 +1580,40 @@ function exercisePacket(items){
  }
  return {groups:groups.map(g=>({subject:g.subject,book:g.book,sheet:g.sheet,done:g.used.size,total:g.registered.size,count:g.count})),rows}
 }
-function familyPacket(){
- const s=stu(sid),{ts,ls}=results(true),a=accuracy(ts,sid),n=noteFind()||{},items=flat(ls)
- const rows=subjects.map(k=>{const set=ts.filter(t=>t.subject===k),r=summary(set,sid);return [subject[k],r.n,r.pct,r.cls,accuracy(set,sid).p]})
- const detail=ts.map(t=>[t.date,subject[t.subject],t.name,t.scores[sid]+'/'+t.max+unit(t),round(100*t.scores[sid]/t.max),rate(correct(t,sid),correct(t,sid)!=null?questions(t):0),round(mean(values(t))*100/t.max)])
+function testSection(b,ts){
+ const graph=b.showGraph!==false,compare=b.showClass!==false,details=b.showDetail!==false
+ const rows=subjects.map(k=>{
+  const set=ts.filter(t=>t.subject===k),r=summary(set,sid)
+  return [subject[k],r.n,r.pct,compare?r.cls:null,accuracy(set,sid).p]
+ }).filter(r=>r[1])
+ const detail=graph||details?ts.map(t=>[
+  t.date,subject[t.subject],details?t.name:'',details?t.scores[sid]+'/'+t.max+unit(t):'',
+  round(100*t.scores[sid]/t.max),details?rate(correct(t,sid),correct(t,sid)!=null?questions(t):0):'',
+  compare?round(mean(values(t))*100/t.max):null
+ ]):[]
+ const a=accuracy(ts,sid)
+ return {name:b.name,graph,compare,details,n:ts.length,rows,detail,avg:summary(ts,sid).pct,accuracy:a.p,measured:a.n,questions:a.q,correct:a.c}
+}
+function printSection(b,items){
+ const x=exercisePacket(items)
+ if(b.showDetail===false)x.rows=[]
  const count=subjects.map(k=>[subject[k],items.filter(i=>i.subject===k).length]).filter(row=>row[1])
- return {study:includeStudy()?studyForReport():null,materials:materialSummary(s,items),exercise:exercisePacket(items),grade:s.grade,name:s.name,n:ts.length,avg:summary(ts,sid).pct,accuracy:a.p,questions:a.q,correct:a.c,measured:a.n,rows,detail,count,prints:items.length,perfect:items.filter(i=>i.score==='満点'||i.max&&+i.score===+i.max).length,teacher:n.teacher||'',parent:n.parent||''}
+ return {name:b.name,prints:items.length,perfect:items.filter(i=>i.score==='満点'||i.max&&+i.score===+i.max).length,count,exercise:x}
+}
+function familyPacket(){
+ const s=stu(sid),{ts,ls}=results(true),n=noteFind()||{},items=flat(ls)
+ const testSheets=[],printSheets=[]
+ for(const b of D.sheets.filter(b=>b.report)){
+  if(b.kind==='test'){
+   const tests=ts.filter(t=>t.sheet===b.id)
+   if(tests.length)testSheets.push(testSection(b,tests))
+  }else{
+   const used=items.filter(i=>i.log.sheet===b.id)
+   if(used.length)printSheets.push(printSection(b,used))
+  }
+ }
+ return {format:21,study:includeStudy()?studyForReport():null,grade:s.grade,name:s.name,n:ts.length,prints:items.length,
+  testSheets,printSheets,teacher:n.teacher||'',parent:n.parent||'',rows:[],detail:[],count:[]}
 }
 const familyKey=()=>[sid,start,end].join('_')
 function familyBadge(r){
@@ -1513,7 +1673,7 @@ function releaseReport(){
  const packet=familyPacket(),id=sid,from=start,last=end
  if(includeStudy()&&!packet.study)throw Error('My スタの集計をご確認ください。')
  if(!packet.study?.total&&!packet.n&&!packet.prints&&!packet.teacher&&!packet.parent)throw Error('この期間には記録もコメントもありません。')
- modal('ご家庭への公開確認','<div class="note"><b>'+esc(owner.name)+' さん（'+esc(owner.grade)+'）</b><br>My スタ　'+esc(owner.account)+'<br>'+fmt(from)+' 〜 '+fmt(last)+'</div><p>確認テスト '+packet.n+'回 ・ 演習 '+packet.prints+'枚<br>My スタ '+(packet.study?packet.study.total+'回 ・ '+packet.study.days+'日<br>'+esc(studyText(packet.study))+'<br>教科別回数と最終学習日も掲載します。':'掲載なし')+'<br>掲載対象の全教科のテストと演習の明細（シート名・教材名・単元名・結果を含む）、進捗、コメントを掲載します。</p><p>この生徒と保護者が同じIDで閲覧できます。'+(prev?.to?'再公開すると、前の版の開封・確認記録はリセットされます。':'')+'</p><label><input type="checkbox" required> 宛先と報告書の内容を確認しました。</label>',async()=>{
+ modal('ご家庭への公開確認','<div class="note"><b>'+esc(owner.name)+' さん（'+esc(owner.grade)+'）</b><br>My スタ　'+esc(owner.account)+'<br>'+fmt(from)+' 〜 '+fmt(last)+'</div><p>確認テスト '+packet.n+'回 ・ 演習 '+packet.prints+'枚<br>My スタ '+(packet.study?packet.study.total+'回 ・ '+packet.study.days+'日<br>'+esc(studyText(packet.study))+'<br>教科別回数と最終学習日も掲載します。':'掲載なし')+'<br>シートごとの設定に従って掲載します。<br>'+[...packet.testSheets,...packet.printSheets].map(g=>esc(g.name)+'　'+[g.graph?'グラフ':'',g.compare?'クラス平均':'',g.details||g.exercise?.rows.length?'明細':''].filter(Boolean).join('・')).join('<br>')+'</p><p>この生徒と保護者が同じIDで閲覧できます。'+(prev?.to?'再公開すると、前の版の開封・確認記録はリセットされます。':'')+'</p><label><input type="checkbox" required> 宛先と報告書の内容を確認しました。</label>',async()=>{
   const [dir,current]=await Promise.all([familyRequest(box),getRemote()])
   familyDirectory=readDirectory(dir)
   if(current?.time!==before||sid!==id||start!==from||end!==last||findOwner(stu(id))?.to!==owner.to)throw Error('元の記録または宛先が変更されました。画面を更新してください。')
@@ -1535,14 +1695,14 @@ function stopReport(key){
 function report(){
    const top=head('学習報告書',btn('コメントを編集','comment','edit')+btn('印刷・PDF保存','print','print','primary'))
    if(!stu(sid))return top+'<p>生徒を選んでください。</p>'
-   return top+'<div class="stack">'+filters()+'<div class="tools noPrint"><label><input type="checkbox" name="studyInclude" '+(includeStudy()?'checked':'')+'> My スタの学習状況を掲載</label>'+btn('再集計','studyRefresh','refresh','small')+'</div>'+sharePanel()+'<div class="noPrint muted">「掲載」のシートを集計します。画面の明細は直近10回から全件に切り替えられます。印刷はA4縦、1ページ目が総括、2ページ目以降は全教科の明細です。</div>'+paper({student:sid,start,end},familyPacket()).replace('<div id="studyReport"></div>',()=>includeStudy()?'<div id="studyReport">'+studyNotice('My スタを集計中…')+'</div>':'')+'</div>'
+   return top+'<div class="stack">'+filters()+'<div class="tools noPrint"><label><input type="checkbox" name="studyInclude" '+(includeStudy()?'checked':'')+'> My スタの学習状況を掲載</label>'+btn('再集計','studyRefresh','refresh','small')+'</div>'+sharePanel()+'<div class="noPrint muted">「管理シート」→「設定」で掲載を選んだシートのうち、対象期間に記録があるものを個別に集計します。印刷時は掲載する明細を全件、別ページにまとめます。</div>'+paper({student:sid,start,end},familyPacket()).replace('<div id="studyReport"></div>',()=>includeStudy()?'<div id="studyReport">'+studyNotice('My スタを集計中…')+'</div>':'')+'</div>'
   }
 function comment(){
  const n=noteFind()||{id:uid(),sid,start,end}
  modal('コメントを編集',`<b>${esc(stu(sid).name)} さん　${fmt(start)} 〜 ${fmt(end)}</b>${field('講師より',`<textarea name="teacher" rows="4" maxlength="180">${esc(n.teacher)}</textarea>`)}${field('保護者様へ',`<textarea name="parent" rows="4" maxlength="180">${esc(n.parent)}</textarea>`)}<small>生徒と期間の組み合わせごとに保存します。各180字以内です。</small>`,v=>commit(d=>{d.notes=d.notes.filter(x=>x.id!==n.id);d.notes.push({...n,...v})}))
 }
 
-function settings(){return head('設定・バックアップ')+`<div class="stack">${pinCard()}${card('データの保存',`<p>最終保存　${new Date(changed).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})}　${tag('Ver.2.0')}</p><p class="muted">非公開のクラウドに保存します。別のMacでは、同じ塾長アカウントとデータ用のキーで開きます。単体版との自動同期はありません。元のExcelとGoogleスプレッドシートへの自動反映はありません。</p><div class="line tools">${btn('暗号化バックアップを保存','backup','save','primary')+btn('データ用パスワードを変更','pass','lock')}<label class="btn">バックアップから復元<input type="file" hidden id="restore" accept=".json"></label></div><p class="muted">バックアップには生徒名・成績・コメントが含まれます。保管場所にご注意ください。</p>`)}${card('集計の見方',`<div class="stack"><p><b>全問が同じ配点</b><br>全問題数を一度だけ登録し、生徒ごとに正解数を入力します。空欄は欠席・未入力として平均から除き、０問正解は集計します。</p><p><b>配点が異なる場合</b><br>満点と得点で換算点を計算します。正答率を求めるには、さらに全問題数と正解数を入力してください。</p><p><b>換算平均と通算正答率</b><br>10問中９問と20問中12問なら、換算平均は（90＋60）÷２＝75点、通算正答率は21÷30＝70％です。クラス平均は本人が受験した回のクラス平均を100点換算して平均します。</p><p><b>管理シートの追加</b><br>「シートを追加」で得点管理またはプリント進捗を選び、学年と報告書への掲載を指定します。新しい学年に切り替える前にバックアップを保存してください。</p></div>`)}</div>`}
+function settings(){return head('設定・バックアップ')+`<div class="stack">${pinCard()}${card('データの保存',`<p>最終保存　${new Date(changed).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})}　${tag('Ver.2.1')}</p><p class="muted">非公開のクラウドに保存します。別のMacでは、同じ塾長アカウントとデータ用のキーで開きます。単体版との自動同期はありません。元のExcelとGoogleスプレッドシートへの自動反映はありません。</p><div class="line tools">${btn('暗号化バックアップを保存','backup','save','primary')+btn('データ用パスワードを変更','pass','lock')}<label class="btn">バックアップから復元<input type="file" hidden id="restore" accept=".json"></label></div><p class="muted">バックアップには生徒名・成績・コメントが含まれます。保管場所にご注意ください。</p>`)}${card('集計の見方',`<div class="stack"><p><b>全問が同じ配点</b><br>全問題数を一度だけ登録し、生徒ごとに正解数を入力します。空欄は欠席・未入力として平均から除き、０問正解は集計します。</p><p><b>配点が異なる場合</b><br>満点と得点で換算点を計算します。正答率を求めるには、さらに全問題数と正解数を入力してください。</p><p><b>換算平均と通算正答率</b><br>10問中９問と20問中12問なら、換算平均は（90＋60）÷２＝75点、通算正答率は21÷30＝70％です。クラス平均は本人が受験した回のクラス平均を100点換算して平均します。</p><p><b>管理シートの追加</b><br>「シートを追加」で得点管理またはプリント進捗を選び、学年と報告書への掲載を指定します。新しい学年に切り替える前にバックアップを保存してください。</p></div>`)}</div>`}
 function changePass(){
  modal('パスワードを変更',field('現在のキー・パスワード',inp('old','','required autocomplete="current-password"','password'))+field('新しいパスワード（10文字以上）',inp('pw','','required minlength="10" autocomplete="new-password"','password'))+field('もう一度入力',inp('repeat','','required autocomplete="new-password"','password'))+'<small>クラウドのデータ用パスワードだけを変更します。ほかの端末は再ログインが必要です。変更前のバックアップは以前のキーで開けます。</small>',async v=>{
  if(v.pw!==v.repeat||v.pw.trim().length<10)throw Error('新しいパスワードを確認してください。')
@@ -1589,7 +1749,7 @@ function studyPanel(s){
 }
 function singleScore(a){
  const row=(title,v,c)=>'<div><span>'+title+'</span><div class="rail"><i class="'+c+'" style="width:'+Math.max(0,Math.min(100,Number(v)||0))+'%"></i></div><b>'+reportScore(v)+'</b></div>'
- return '<div class="singleScore"><small>'+esc(md(a[0]))+'　'+esc(a[1])+' ・ 100点換算</small>'+row('本人',a[4],'person')+row('クラス平均',a[6],'classavg')+'<small>2回目から折れ線で表示します。</small></div>'
+ return '<div class="singleScore"><small>'+esc(md(a[0]))+'　'+esc(a[1])+' ・ 100点換算</small>'+row('本人',a[4],'person')+(a[6]==null?'':row('クラス平均',a[6],'classavg'))+'<small>2回目から折れ線で表示します。</small></div>'
 }
 
 function curve(data,printing=false){
@@ -1602,13 +1762,13 @@ function curve(data,printing=false){
  for(const v of [0,25,50,75,100])g+='<path d="M'+x1+' '+yy(v)+'H'+x2+'" stroke="#d7e2ed"/><text x="31" y="'+(yy(v)+4)+'" text-anchor="end">'+v+'</text>'
  const labels=Math.max(1,Math.ceil((n-1)/Math.floor((x2-x1)/76)))
  for(let i=0;i<n;i++)if(i===n-1||i%labels===0&&(i===0||xx(n-1)-xx(i)>54))g+='<text x="'+xx(i)+'" y="'+(h-8)+'" text-anchor="middle">'+esc(md(rows[i][0]))+'</text>'
- for(const j of [6,4]){
+ for(const j of (rows[0][6]==null?[4]:[6,4])){
   const ink=j===4?'#099dec':'#ff982d'
   const pts=rows.map((a,i)=>xx(i).toFixed(2)+','+yy(a[j]).toFixed(2)).join(' ')
   if(n>1)g+='<polyline points="'+pts+'" fill="none" stroke="'+ink+'" stroke-width="'+(j===4?2.7:2.3)+'" '+(j===6?'stroke-dasharray="6 4"':'')+' stroke-linejoin="round"/>'
   rows.forEach((a,i)=>{
    if(printing&&n>40&&i!==0&&i!==n-1)return
-   const x=xx(i),y=yy(a[j]),tip=esc(a[0]+' '+a[1]+' '+a[2]+'　本人 '+a[4]+'点 ／ クラス平均 '+a[6]+'点')
+   const x=xx(i),y=yy(a[j]),tip=esc(a[0]+' '+a[1]+' '+a[2]+'　本人 '+a[4]+'点'+(a[6]==null?'':' ／ クラス平均 '+a[6]+'点'))
    g+='<circle cx="'+x+'" cy="'+y+'" r="'+(j===4?3.2:3.8)+'" stroke="'+ink+'" stroke-width="2" fill="'+(j===4?ink:'white')+'"><title>'+tip+'</title></circle>'
    if(j===4&&(!printing||n<=12)&&n<=480)g+='<text x="'+x+'" y="'+(y<32?y+19:y-9)+'" text-anchor="middle" class="ptLabel">'+esc(a[4])+'</text>'
   })
@@ -1618,7 +1778,7 @@ function curve(data,printing=false){
 function trend(data,printing=false){
  if(data.length===1)return singleScore(data[0])
  if(!data.length)return curve(data,printing)
- return '<div class="trendKey"><span>● 本人</span><span>┄ クラス平均</span><small>受験順・100点換算</small></div>'+curve(data,printing)
+ return '<div class="trendKey"><span>● 本人</span>'+(data[0][6]==null?'':'<span>┄ クラス平均</span>')+'<small>受験順・100点換算</small></div>'+curve(data,printing)
 }
 function overviewRows(o){
  const bars=o.rows.filter(a=>a[1]).map(([k,n,x,y])=>'<div class="plot"><b>'+esc(k)+'</b><div><div class="person" style="width:'+Math.max(0,Math.min(100,+x))+'%"></div><div class="classavg" style="width:'+Math.max(0,Math.min(100,+y))+'%"></div></div></div>').join('')
@@ -1648,7 +1808,7 @@ function detailPages(r,o){
   chunk.push(test);lines+=cost
  }
  if(chunk.length)pages.push(chunk)
- return pages.map((a,i)=>'<section class="paper resultsPage"><h2>確認テストの明細</h2>'+reportTitle(r,o)+'<div class="listhead"><b>'+esc(reportPartial(o)?'保存されている直近'+o.detail.length+'回':'全教科　全'+o.n+'回')+'</b><span>明細 '+(i+1)+' / '+pages.length+'</span></div>'+table(reportCols,testRows(a),'rtable')+'<footer>志学ゼミナール　｜　換算点とクラス平均は100点換算</footer></section>').join('')
+ return pages.map((a,i)=>'<section class="paper resultsPage"><h2>'+(o.sheetName?esc(o.sheetName)+'　':'')+'確認テストの明細</h2>'+reportTitle(r,o)+'<div class="listhead"><b>'+esc(reportPartial(o)?'保存されている直近'+o.detail.length+'回':'全教科　全'+o.n+'回')+'</b><span>明細 '+(i+1)+' / '+pages.length+'</span></div>'+(o.sheetName?resultTable(o,a):table(reportCols,testRows(a),'rtable'))+'<footer>志学ゼミナール　｜　換算点'+(o.compare===false?'':'とクラス平均')+'は100点換算</footer></section>').join('')
 }
 function exerciseBar(g){
  const pct=g.total?Math.round(1000*g.done/g.total)/10:0
@@ -1696,7 +1856,7 @@ function exercisePages(r,o){
   finish()
  })
  flush()
- return pages.map((html,n)=>'<section class="paper resultsPage unitPaper"><h2>演習プリントの明細</h2>'+reportTitle(r,o)+'<p class="mini">対象期間の全教科　'+x.rows.length+'枚　／　進捗は同じ単元を１回として集計</p>'+html+'<footer>志学ゼミナール　｜　演習明細 '+(n+1)+' / '+pages.length+'</footer></section>').join('')
+ return pages.map((html,n)=>'<section class="paper resultsPage unitPaper"><h2>'+(o.sheetName?esc(o.sheetName)+'　':'')+'演習プリントの明細</h2>'+reportTitle(r,o)+'<p class="mini">対象期間の全教科　'+x.rows.length+'枚　／　進捗は同じ単元を１回として集計</p>'+html+'<footer>志学ゼミナール　｜　演習明細 '+(n+1)+' / '+pages.length+'</footer></section>').join('')
 }
 function handleExercise(e){
  const button=e.target.closest('#exerciseView button')
@@ -1709,7 +1869,62 @@ function handleExercise(e){
  host.querySelector(filter?'[aria-pressed="true"]':'[data-more-units]')?.focus({preventScroll:true})
  return true
 }
+function resultTable(g,rows){
+ const cols=g.compare?reportCols:reportCols.slice(0,-1)
+ return table(cols,testRows(rows).map(row=>row.slice(0,cols.length)),'rtable'+(g.compare?'':' onlyPerson'))
+}
+function perCourse(g,course='',expand=false){
+ const data=course?g.detail.filter(row=>row[1]===course):g.detail
+ const controls=['',...g.rows.map(r=>r[0])].map(c=>'<button type="button" class="small" data-course="'+esc(c)+'" aria-pressed="'+(c===course)+'">'+esc(c||'全教科')+'</button>').join('')
+ let html='<div class="reportfilters" role="group" aria-label="'+esc(g.name)+'の教科">'+controls+'</div>'
+ if(g.graph)html+=trend(data)
+ if(g.details){
+  html+='<div class="listhead"><b>テストの明細</b><span>'+(!expand&&data.length>10?'直近10回 / ':'')+'全'+data.length+'回</span></div>'+resultTable(g,expand?data:data.slice(0,10))
+  if(data.length>10)html+='<button type="button" class="allTests" data-alltests aria-expanded="'+expand+'">'+(expand?'直近10回に戻す':'すべてのテスト結果を見る（'+data.length+'回）')+'</button>'
+ }
+ return html
+}
+function examPanel(g,i){
+ const headers=['教科','受験','本人平均',...(g.compare?['クラス平均']:[]),'通算正答率']
+ const rows=g.rows.map(([k,n,x,y,p])=>[esc(k),esc(n)+'回',reportScore(x),...(g.compare?[reportScore(y)]:[]),esc(p)])
+ const stats='<div class="reportStats"><span>受験回数<b>'+esc(g.n)+'回</b></span><span>100点換算平均<b>'+reportScore(g.avg)+'</b></span><span>通算正答率<b>'+esc(g.accuracy)+'</b></span></div>'
+ return '<section class="sheetBlock"><div class="sheetOverview"><h3>'+esc(g.name)+'</h3>'+stats+table(headers,rows,'examOverview')+
+ '<p class="mini">'+(g.measured?'正答率の集計対象 '+esc(g.measured)+'回　正解 '+esc(g.correct)+'問 / 全'+esc(g.questions)+'問':'正答率は問題数と正解数を記録した場合に表示します。')+'</p></div>'+
+ (g.graph||g.details?'<div class="noPrint" data-exams="'+i+'">'+perCourse(g)+'</div>':'')+
+ (g.graph?'<div class="printCurve">'+trend(g.detail,true)+'</div>':'')+'</section>'
+}
+function practicePanel(g,i){
+ const x=g.exercise
+ return '<section class="sheetBlock"><h3>'+esc(g.name)+'</h3><p>合計 <b>'+esc(g.prints)+'枚</b>　'+g.count.map(([k,n])=>esc(k)+' '+esc(n)+'枚').join('　')+'（満点 '+esc(g.perfect)+'枚）</p>'+
+ (x.rows.length?'<div class="noPrint" data-exercises="'+i+'">'+exerciseScreen(x)+'</div><div class="printCurve">'+x.groups.map(exerciseBar).join('')+'</div>':x.groups.map(exerciseBar).join(''))+'</section>'
+}
+function sheetPaper(r,o){
+ reportData=o
+ const cover='<article class="paper sheetCover"><h2>学習報告書</h2>'+reportTitle(r,o)+
+ (o.testSheets.length?'<h3 class="sheetSection">テスト結果</h3>'+o.testSheets.map(examPanel).join(''):'')+
+ (o.printSheets.length?'<h3 class="sheetSection">演習プリント</h3>'+o.printSheets.map(practicePanel).join(''):'')+
+ '<div id="studyReport">'+studyPanel(o.study)+'</div><div class="commentBlock"><h3>講師より</h3><p class="comment">'+esc(o.teacher||'—')+'</p></div><div class="commentBlock"><h3>保護者様へ</h3><p class="comment">'+esc(o.parent||'—')+'</p></div><footer>志学ゼミナール</footer></article>'
+ const tests=o.testSheets.map(g=>g.details?detailPages(r,{...g,grade:o.grade,name:o.name,sheetName:g.name}):'').join('')
+ const prints=o.printSheets.map(g=>exercisePages(r,{...g,grade:o.grade,name:o.name,sheetName:g.name})).join('')
+ return '<div class="reportSet bySheet">'+cover+tests+prints+'</div>'
+}
+function filterSheets(e){
+ const button=e.target.closest('[data-exams] button,[data-exercises] button')
+ if(!button||!reportData?.testSheets)return false
+ const host=button.closest('[data-exams],[data-exercises]'),exam=host.hasAttribute('data-exams')
+ const attr=exam?'data-course':'data-practice',isFilter=button.hasAttribute(attr)
+ const course=(isFilter?button:host.querySelector('[aria-pressed="true"]'))?.getAttribute(attr)||''
+ const expand=!isFilter&&button.getAttribute('aria-expanded')!=='true'
+ const old=host.querySelector('.trendPlot')?.scrollLeft||0
+ host.innerHTML=exam?perCourse(reportData.testSheets[Number(host.dataset.exams)],course,expand):exerciseScreen(reportData.printSheets[Number(host.dataset.exercises)].exercise,course,expand)
+ const plot=host.querySelector('.trendPlot')
+ if(plot)plot.scrollLeft=isFilter?plot.scrollWidth:old
+ if(!isFilter&&!expand)host.querySelector('.listhead')?.scrollIntoView({block:'nearest'})
+ host.querySelector(isFilter?'[aria-pressed="true"]':'[data-alltests],[data-more-units]')?.focus({preventScroll:true})
+ return true
+}
 function paper(r,o){
+ if(o.format===21)return sheetPaper(r,o)
  const identity=JSON.stringify([r.version||r.student||'',r.start,r.end,o.name])
  if(identity!==reportIdentity){showEvery=false;chosenCourse='';reportIdentity=identity}
  if(!o.detail.some(a=>a[1]===chosenCourse))chosenCourse=''
@@ -1723,10 +1938,10 @@ function paper(r,o){
  '<h3>演習プリント</h3><p>合計 <b>'+esc(o.prints)+'枚</b>　'+counts+(o.prints?'（満点 '+esc(o.perfect)+'枚）':'')+(o.materials?'　期間内の実施'+(o.exercise?'単元':'教材')+' <b>'+esc(o.materials.done)+' / '+esc(o.materials.total)+'</b>':'')+'</p>'+(o.exercise?.rows?.length?'<div class="noPrint" id="exerciseView">'+exerciseScreen(o.exercise)+'</div>':'')+'<h3>講師より</h3><p class="comment">'+esc(o.teacher||'—')+'</p><h3>保護者様へ</h3><p class="comment">'+esc(o.parent||'—')+'</p><footer>志学ゼミナール</footer></article>'+detailPages(r,o)+exercisePages(r,o)+'</div>'
 }
 function recentPlot(){
- const plot=$('#exploreTests .trendPlot');if(plot)plot.scrollLeft=plot.scrollWidth
+ for(const plot of $$('.bySheet .trendPlot,#exploreTests .trendPlot'))plot.scrollLeft=plot.scrollWidth
 }
 document.addEventListener('click',e=>{
- if(handleExercise(e))return
+ if(filterSheets(e)||handleExercise(e))return
  const control=e.target.closest('#exploreTests button')
  if(!control||!reportData)return
  const host=$('#exploreTests'),old=host.querySelector('.trendPlot')?.scrollLeft||0
@@ -1801,11 +2016,12 @@ document.addEventListener('click',async e=>{
  if(!confirm('この記録を削除しますか？ この操作は元に戻せません。'))return
  let key={deleteLog:'logs',deleteTest:'tests',deleteSheet:'sheets'}[a];busy=true;try{await commit(d=>d[key]=d[key].filter(x=>x.id!==id),'削除しました',()=>{if(!source(testId))testId=D.sheets.find(s=>s.kind==='test').id;if(!source(printId))printId=D.sheets.find(s=>s.kind==='print').id})}finally{busy=false}break}
  case 'undone':undone(id);break
+ case 'lockExam':testLockForm();break
  case 'lock':lockForm();break
  case 'unlock':if(K?.step!=='entry'||!kidEdited||confirm('管理画面に戻ると未保存の内容は消えます。講師用に進みますか？'))unlockForm();break
  case 'nextKid':changeKid();break
  case 'confirmKid':await confirmKid();break
- case 'moreKid':if(modeLock?.sid&&K?.step==='saved'){modeLock.turn=uid();K.step='entry';kiosk()}break
+ case 'moreKid':if(!modeLock?.exam&&modeLock?.sid&&K?.step==='saved'){modeLock.turn=uid();K.step='entry';kiosk()}break
  case 'pinEdit':pinForm();break
  case 'pinReset':pinForm(true);break
  case 'newPrint':sheetForm('',true);break
