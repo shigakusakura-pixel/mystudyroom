@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; script-src 'sha256-BizFxnqYVA7UtzUtmhQxdtcG9FGHWAR4J71KGAxBmgI='; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244f80"><title>志学ゼミナール 学習管理システム Ver.1.6</title><link rel="icon" type="image/png" href="./desk-icon.png"><link rel="apple-touch-icon" href="./desk-icon.png"><style>*{box-sizing:border-box} :root{--nav:#244f80;--ink:#152e48;--mut:#586e82;--edge:#dce5ee;--green:#067e76;--blue:#316dcb;--tint:#e3f6f2;--bg:#f3f6fa;--side:258px}body{margin:0;color:var(--ink);background:var(--bg);font:13pt/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #cfdae5;border-radius:9px;font-size:calc(.94rem + 1pt);font-weight:600;line-height:1.45;padding:10px 16px;white-space:nowrap;transition:background .15s}button:hover,.btn:hover{background:#edf3f7}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #95d7d4;outline-offset:1px}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#006961}.small{font-size:calc(.88rem + 1pt);padding:7px 12px}.icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.plain,.link{background:none;border:none;padding:6px;color:var(--mut)}.link{color:var(--green)}.danger,.bad{color:#b43d36}.good{color:#2266bb;font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:calc(1.72rem + 1pt);letter-spacing:.025em;line-height:1.35}h2{font-size:calc(1.15rem + 1pt);line-height:1.55}h3{font-size:calc(1rem + 1pt)}.muted,small{color:var(--mut);font-size:calc(.88rem + 1pt);font-weight:400}.row,.between,.tools,.brand,.head,.navitem,.stat,.title{display:flex;align-items:center;gap:12px}.between,.head,.title{justify-content:space-between}.wrap,.tools{flex-wrap:wrap}.tools{gap:10px}.stack{display:grid;gap:18px;min-width:0}.fill{flex:1;min-width:0}.right{text-align:right}.center{text-align:center}.loading{padding:18vh 24px;text-align:center}.nav{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--nav);color:white;padding:27px 16px 20px;z-index:6;overflow:auto}.brand{padding:0 6px 31px;gap:10px}.brand .schoolMark{width:54px;height:54px;display:block;flex:none;border-radius:13px;object-fit:contain;background:white}.brand>div{min-width:0}.brand b{line-height:1.45}.nav .brand{padding-left:4px;padding-right:3px}.nav .brand small{margin-top:3px}.nav .brand .schoolMark{box-shadow:0 1px 3px #0a223540}.brand b{font-size:calc(1.02rem + 1pt);letter-spacing:.03em}.brand small{font-size:calc(.8rem + 1pt);color:#dfedff;display:block;letter-spacing:.06em}.navitem{width:100%;justify-content:start;background:none;color:#f2f7ff;border:0;font-size:calc(1rem + 1pt);padding:13px 15px;font-weight:500;gap:14px;margin-bottom:5px}.navitem:hover,.navitem.add:hover{background:#2d608f;color:white}.navitem.selected{background:#336897;color:white;font-weight:700;box-shadow:inset 4px 0 #7ce8d7}.selected .icon{color:#a6f4e7}.nav hr{margin:14px 9px 20px;border:0;border-top:1px solid #53769b}.navitem.add{margin:8px 0;border:1px dashed #99b7d7;color:#edf5fd;justify-content:center;font-size:calc(.92rem + 1pt)}.spacer{flex:1;min-height:20px}.version{padding:14px 12px 0;color:#d4e5fa;border-top:1px solid #53769b;font-size:calc(.8rem + 1pt);display:flex;justify-content:space-between;align-items:center}.main{margin-left:var(--side)}.top{height:64px;background:white;border-bottom:1px solid var(--edge);padding:0 3.1vw;display:flex;align-items:center;justify-content:space-between;color:#4d647b;font-size:calc(.92rem + 1pt)}.top .row{gap:8px}.status{color:#14776e;font-size:calc(.87rem + 1pt)}.mainbox{padding:30px 3.1vw 50px;max-width:1580px;margin:auto}.head{margin:0 0 24px;gap:14px;flex-wrap:wrap}.head p{padding-top:5px}.card,.stat,.paper{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 4px #15365704;min-width:0}.card{padding:22px 24px}.grid{display:grid;gap:20px;min-width:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}.stat{padding:20px 22px;gap:15px}.badgeIcon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:var(--tint);color:var(--green)}.badgeIcon .icon{width:25px;height:25px}.blue{background:#e7f0ff;color:#2f68bc}.orange{background:#fff1e0;color:#ad600e}.purple{background:#f2eafb;color:#7749a2}.stat label{font-size:calc(.9rem + 1pt);color:var(--mut);font-weight:500}.num{line-height:1.25;font-size:calc(2rem + 1pt);font-weight:700;letter-spacing:-.02em}.num span{font-size:calc(.96rem + 1pt);font-weight:500;margin-left:6px;letter-spacing:0}.title{margin-bottom:17px;gap:10px;flex-wrap:wrap}.title h2{display:flex;align-items:center;gap:8px}.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:calc(.84rem + 1pt);font-weight:600;white-space:nowrap}.teal{color:#09756e;background:#e2f6f2}.gray{color:#526b80;background:#eef3f8}.dist{height:142px;display:flex;align-items:stretch;gap:10px;margin:25px 0 9px;border-bottom:1px solid #dbe5ee;background:repeating-linear-gradient(to top,transparent,transparent 34px,#e5ecf3 34px,#e5ecf3 35px)}.bar{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px;flex:1}.bar i{width:64%;max-width:54px;border-radius:5px 5px 0 0;background:#5e90db}.bar b{font-size:calc(.875rem + 1pt)}.axis{display:flex;text-align:center;color:var(--mut);font-size:calc(.83rem + 1pt);gap:10px}.axis span{flex:1;white-space:nowrap}.ringbox{display:flex;align-items:center;justify-content:space-evenly;min-height:200px;gap:18px}.ring{width:47%;max-width:174px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.ring>div{border-radius:50%;background:white;width:74%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column}.legend{min-width:111px;display:grid;gap:12px}.dot{border-radius:3px;width:11px;height:11px;display:inline-block;margin-right:7px}.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:calc(.94rem + 1pt)}th,td{border-bottom:1px solid #e6ecf2;padding:13px 12px}th{background:#f4f7fa;color:#4c6176;font-weight:600;font-size:calc(.87rem + 1pt)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfd}td button{font-size:calc(.91rem + 1pt)}td .link{padding:1px 0}.seg{display:inline-flex;padding:4px;background:#e9eff5;border-radius:10px;gap:3px}.seg button{border:none;padding:6px 13px;background:none;color:#53697e;font-size:calc(.88rem + 1pt)}.seg button.on{background:white;color:var(--green);box-shadow:0 1px 3px #1232}.empty{padding:34px 12px;text-align:center;color:var(--mut)}.line{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}.field{display:grid;align-content:start;gap:5px;font-size:calc(.9rem + 1pt);font-weight:600;min-width:0}.field>small{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd8e3;min-height:43px;border-radius:8px;background:white;padding:8px 11px;font-size:calc(1rem + 1pt);font-weight:400}select{appearance:none;-webkit-appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23415970' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center}input[type=checkbox]{min-height:0;width:18px;height:18px;accent-color:var(--green);vertical-align:middle}textarea{resize:vertical}.tools>input,.tools>select{width:auto;max-width:100%}.tools>.field{flex:1;min-width:135px}.tools>.wide{flex:2;min-width:185px}.filter{align-items:end;gap:16px}.note{padding:13px 16px;font-size:calc(.92rem + 1pt);background:#eff6ff;color:#365678;border-radius:9px;white-space:normal}.pillrow{display:flex;gap:8px;flex-wrap:wrap}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.scoregrid label{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--edge);padding:7px 0;font-size:calc(.94rem + 1pt)}.scoregrid input{width:108px;min-height:41px;text-align:right;padding:5px 9px}.scoregrid span{overflow-wrap:anywhere}dialog{color:var(--ink);padding:0;border:0;border-radius:16px;width:min(730px,94vw);max-height:91dvh;box-shadow:0 16px 90px #1028473a}dialog::backdrop{background:#0b203c70}dialog form{display:flex;flex-direction:column;max-height:91dvh}.modalhead,.foot{padding:17px 24px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--edge)}.foot{justify-content:end;border:0;border-top:1px solid var(--edge);flex-wrap:wrap}.content{padding:22px 24px;overflow-y:auto;min-height:0}.warn{white-space:normal;color:#ad332e;font-size:calc(.92rem + 1pt);flex:1;min-width:100px}#toast{position:fixed;bottom:24px;z-index:11;left:50%;transform:translateX(-50%);background:#12334c;color:white;border-radius:10px;padding:12px 22px;box-shadow:0 4px 20px #1233;max-width:92vw}#toast:empty,.mobile,.hidden,[hidden]{display:none!important}.bookrow{background:#f5f8fb;border-radius:12px;padding:14px}.bookrow .grid{gap:10px}.kiosk{max-width:690px;padding:4vh 18px;margin:auto}.kiosk .brand{color:var(--ink);background:var(--nav);color:white;border-radius:12px;padding:14px}.kiosk .brand small{display:none}.progress{height:7px;background:#edf1f5;border-radius:8px;overflow:hidden;min-width:85px}.progress div{height:100%;background:#15978a}.reportwrap{overflow:auto}.paper{max-width:210mm;margin:auto;padding:11mm 12mm;font:11.5pt/1.52 "Hiragino Kaku Gothic ProN",sans-serif;color:#173454}.paper h2{font:600 19pt "Hiragino Mincho ProN",serif;letter-spacing:.3em;text-align:center;border-bottom:2px solid #244769;padding-bottom:8px;margin-bottom:10px}.paper h3{background:#e8f1fa;padding:4px 9px;font-size:12pt;margin:11px 0 5px}.paper table{font-size:10pt;white-space:normal;table-layout:fixed}.paper th,.paper td{padding:3px 5px;font-size:10pt;overflow-wrap:anywhere}.paper .comment{white-space:pre-wrap;overflow-wrap:anywhere;min-height:2em}.paper footer{text-align:center;font-size:11pt;margin-top:12px;padding-top:4px;border-top:1px solid #a6b7cb}.paper .mini{font-size:10pt}.paper .grid{gap:12px}.paper .summary{padding:7px 0;border-bottom:1px solid #d1dce8}.paper .miniChart{width:100%;height:122px}.paper .detail td:nth-child(2){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; script-src 'sha256-G3zeBAzSLjsApDIaZ2wsQdDM0EpQyVk/Qo5SU0soY4I='; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244f80"><title>志学ゼミナール 学習管理システム Ver.1.7</title><link rel="icon" type="image/png" href="./desk-icon.png"><link rel="apple-touch-icon" href="./desk-icon.png"><style>*{box-sizing:border-box} :root{--nav:#244f80;--ink:#152e48;--mut:#586e82;--edge:#dce5ee;--green:#067e76;--blue:#316dcb;--tint:#e3f6f2;--bg:#f3f6fa;--side:258px}body{margin:0;color:var(--ink);background:var(--bg);font:13pt/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #cfdae5;border-radius:9px;font-size:calc(.94rem + 1pt);font-weight:600;line-height:1.45;padding:10px 16px;white-space:nowrap;transition:background .15s}button:hover,.btn:hover{background:#edf3f7}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #95d7d4;outline-offset:1px}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#006961}.small{font-size:calc(.88rem + 1pt);padding:7px 12px}.icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.plain,.link{background:none;border:none;padding:6px;color:var(--mut)}.link{color:var(--green)}.danger,.bad{color:#b43d36}.good{color:#2266bb;font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:calc(1.72rem + 1pt);letter-spacing:.025em;line-height:1.35}h2{font-size:calc(1.15rem + 1pt);line-height:1.55}h3{font-size:calc(1rem + 1pt)}.muted,small{color:var(--mut);font-size:calc(.88rem + 1pt);font-weight:400}.row,.between,.tools,.brand,.head,.navitem,.stat,.title{display:flex;align-items:center;gap:12px}.between,.head,.title{justify-content:space-between}.wrap,.tools{flex-wrap:wrap}.tools{gap:10px}.stack{display:grid;gap:18px;min-width:0}.fill{flex:1;min-width:0}.right{text-align:right}.center{text-align:center}.loading{padding:18vh 24px;text-align:center}.nav{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--nav);color:white;padding:27px 16px 20px;z-index:6;overflow:auto}.brand{padding:0 6px 31px;gap:10px}.brand .schoolMark{width:54px;height:54px;display:block;flex:none;border-radius:13px;object-fit:contain;background:white}.brand>div{min-width:0}.brand b{line-height:1.45}.nav .brand{padding-left:4px;padding-right:3px}.nav .brand small{margin-top:3px}.nav .brand .schoolMark{box-shadow:0 1px 3px #0a223540}.brand b{font-size:calc(1.02rem + 1pt);letter-spacing:.03em}.brand small{font-size:calc(.8rem + 1pt);color:#dfedff;display:block;letter-spacing:.06em}.navitem{width:100%;justify-content:start;background:none;color:#f2f7ff;border:0;font-size:calc(1rem + 1pt);padding:13px 15px;font-weight:500;gap:14px;margin-bottom:5px}.navitem:hover,.navitem.add:hover{background:#2d608f;color:white}.navitem.selected{background:#336897;color:white;font-weight:700;box-shadow:inset 4px 0 #7ce8d7}.selected .icon{color:#a6f4e7}.nav hr{margin:14px 9px 20px;border:0;border-top:1px solid #53769b}.navitem.add{margin:8px 0;border:1px dashed #99b7d7;color:#edf5fd;justify-content:center;font-size:calc(.92rem + 1pt)}.spacer{flex:1;min-height:20px}.version{padding:14px 12px 0;color:#d4e5fa;border-top:1px solid #53769b;font-size:calc(.8rem + 1pt);display:flex;justify-content:space-between;align-items:center}.main{margin-left:var(--side)}.top{height:64px;background:white;border-bottom:1px solid var(--edge);padding:0 3.1vw;display:flex;align-items:center;justify-content:space-between;color:#4d647b;font-size:calc(.92rem + 1pt)}.top .row{gap:8px}.status{color:#14776e;font-size:calc(.87rem + 1pt)}.mainbox{padding:30px 3.1vw 50px;max-width:1580px;margin:auto}.head{margin:0 0 24px;gap:14px;flex-wrap:wrap}.head p{padding-top:5px}.card,.stat,.paper{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 4px #15365704;min-width:0}.card{padding:22px 24px}.grid{display:grid;gap:20px;min-width:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}.stat{padding:20px 22px;gap:15px}.badgeIcon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:var(--tint);color:var(--green)}.badgeIcon .icon{width:25px;height:25px}.blue{background:#e7f0ff;color:#2f68bc}.orange{background:#fff1e0;color:#ad600e}.purple{background:#f2eafb;color:#7749a2}.stat label{font-size:calc(.9rem + 1pt);color:var(--mut);font-weight:500}.num{line-height:1.25;font-size:calc(2rem + 1pt);font-weight:700;letter-spacing:-.02em}.num span{font-size:calc(.96rem + 1pt);font-weight:500;margin-left:6px;letter-spacing:0}.title{margin-bottom:17px;gap:10px;flex-wrap:wrap}.title h2{display:flex;align-items:center;gap:8px}.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:calc(.84rem + 1pt);font-weight:600;white-space:nowrap}.teal{color:#09756e;background:#e2f6f2}.gray{color:#526b80;background:#eef3f8}.dist{height:142px;display:flex;align-items:stretch;gap:10px;margin:25px 0 9px;border-bottom:1px solid #dbe5ee;background:repeating-linear-gradient(to top,transparent,transparent 34px,#e5ecf3 34px,#e5ecf3 35px)}.bar{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px;flex:1}.bar i{width:64%;max-width:54px;border-radius:5px 5px 0 0;background:#5e90db}.bar b{font-size:calc(.875rem + 1pt)}.axis{display:flex;text-align:center;color:var(--mut);font-size:calc(.83rem + 1pt);gap:10px}.axis span{flex:1;white-space:nowrap}.ringbox{display:flex;align-items:center;justify-content:space-evenly;min-height:200px;gap:18px}.ring{width:47%;max-width:174px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.ring>div{border-radius:50%;background:white;width:74%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column}.legend{min-width:111px;display:grid;gap:12px}.dot{border-radius:3px;width:11px;height:11px;display:inline-block;margin-right:7px}.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:calc(.94rem + 1pt)}th,td{border-bottom:1px solid #e6ecf2;padding:13px 12px}th{background:#f4f7fa;color:#4c6176;font-weight:600;font-size:calc(.87rem + 1pt)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfd}td button{font-size:calc(.91rem + 1pt)}td .link{padding:1px 0}.seg{display:inline-flex;padding:4px;background:#e9eff5;border-radius:10px;gap:3px}.seg button{border:none;padding:6px 13px;background:none;color:#53697e;font-size:calc(.88rem + 1pt)}.seg button.on{background:white;color:var(--green);box-shadow:0 1px 3px #1232}.empty{padding:34px 12px;text-align:center;color:var(--mut)}.line{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}.field{display:grid;align-content:start;gap:5px;font-size:calc(.9rem + 1pt);font-weight:600;min-width:0}.field>small{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd8e3;min-height:43px;border-radius:8px;background:white;padding:8px 11px;font-size:calc(1rem + 1pt);font-weight:400}select{appearance:none;-webkit-appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23415970' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center}input[type=checkbox]{min-height:0;width:18px;height:18px;accent-color:var(--green);vertical-align:middle}textarea{resize:vertical}.tools>input,.tools>select{width:auto;max-width:100%}.tools>.field{flex:1;min-width:135px}.tools>.wide{flex:2;min-width:185px}.filter{align-items:end;gap:16px}.note{padding:13px 16px;font-size:calc(.92rem + 1pt);background:#eff6ff;color:#365678;border-radius:9px;white-space:normal}.pillrow{display:flex;gap:8px;flex-wrap:wrap}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.scoregrid label{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--edge);padding:7px 0;font-size:calc(.94rem + 1pt)}.scoregrid input{width:108px;min-height:41px;text-align:right;padding:5px 9px}.scoregrid span{overflow-wrap:anywhere}dialog{color:var(--ink);padding:0;border:0;border-radius:16px;width:min(730px,94vw);max-height:91dvh;box-shadow:0 16px 90px #1028473a}dialog::backdrop{background:#0b203c70}dialog form{display:flex;flex-direction:column;max-height:91dvh}.modalhead,.foot{padding:17px 24px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--edge)}.foot{justify-content:end;border:0;border-top:1px solid var(--edge);flex-wrap:wrap}.content{padding:22px 24px;overflow-y:auto;min-height:0}.warn{white-space:normal;color:#ad332e;font-size:calc(.92rem + 1pt);flex:1;min-width:100px}#toast{position:fixed;bottom:24px;z-index:11;left:50%;transform:translateX(-50%);background:#12334c;color:white;border-radius:10px;padding:12px 22px;box-shadow:0 4px 20px #1233;max-width:92vw}#toast:empty,.mobile,.hidden,[hidden]{display:none!important}.bookrow{background:#f5f8fb;border-radius:12px;padding:14px}.bookrow .grid{gap:10px}.kiosk{max-width:690px;padding:4vh 18px;margin:auto}.kiosk .brand{color:var(--ink);background:var(--nav);color:white;border-radius:12px;padding:14px}.kiosk .brand small{display:none}.progress{height:7px;background:#edf1f5;border-radius:8px;overflow:hidden;min-width:85px}.progress div{height:100%;background:#15978a}.reportwrap{overflow:auto}.paper{max-width:210mm;margin:auto;padding:11mm 12mm;font:11.5pt/1.52 "Hiragino Kaku Gothic ProN",sans-serif;color:#173454}.paper h2{font:600 19pt "Hiragino Mincho ProN",serif;letter-spacing:.3em;text-align:center;border-bottom:2px solid #244769;padding-bottom:8px;margin-bottom:10px}.paper h3{background:#e8f1fa;padding:4px 9px;font-size:12pt;margin:11px 0 5px}.paper table{font-size:10pt;white-space:normal;table-layout:fixed}.paper th,.paper td{padding:3px 5px;font-size:10pt;overflow-wrap:anywhere}.paper .comment{white-space:pre-wrap;overflow-wrap:anywhere;min-height:2em}.paper footer{text-align:center;font-size:11pt;margin-top:12px;padding-top:4px;border-top:1px solid #a6b7cb}.paper .mini{font-size:10pt}.paper .grid{gap:12px}.paper .summary{padding:7px 0;border-bottom:1px solid #d1dce8}.paper .miniChart{width:100%;height:122px}.paper .detail td:nth-child(2){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 @media(max-width:1190px){:root{--side:246px}.nav{padding-left:10px;padding-right:10px}.brand b{font-size:calc(.97rem + 1pt)}.mainbox{padding:24px}.grid{gap:14px}.card,.stat{padding:18px}.stat{gap:11px}.charts{grid-template-columns:1.16fr 1fr}.ringbox{gap:10px}.badgeIcon{width:41px;height:41px}.num{font-size:calc(1.8rem + 1pt)}}
 @media(max-width:1000px){.nav{display:none}.nav.open{display:flex}.shade{position:fixed;inset:0;z-index:5;background:#132c4c66}.main{margin:0}.mobile{display:inline-flex!important}.top{height:56px}.mainbox{padding:20px}.charts{grid-template-columns:1.22fr 1fr}}
 @media(max-width:760px){.charts,.two{grid-template-columns:1fr}.top{padding:0 12px}.mainbox{padding:20px 13px}.head{margin-bottom:18px}h1{font-size:calc(1.45rem + 1pt)}.grid,.stack{gap:12px}.stat{flex-direction:column;align-items:start;padding:12px;gap:6px}.stat label{font-size:calc(.8rem + 1pt)}.stat .badgeIcon{width:34px;height:34px;border-radius:10px}.badgeIcon .icon{width:20px;height:20px}.num{font-size:calc(1.5rem + 1pt)}.num span{font-size:calc(.81rem + 1pt);margin-left:3px}.three{gap:7px}.card{padding:16px 14px}.row,.tools{gap:8px}.top .status{font-size:0;gap:2px}.scoregrid{grid-template-columns:1fr}.paper{min-width:684px}.content,.modalhead,.foot{padding:14px}.seg button{padding:6px 10px}.tools>input,.tools>select{max-width:100%}.axis{font-size:calc(.76rem + 1pt)}.legend{min-width:105px}.stat .muted{font-size:calc(.79rem + 1pt)}.stat label{display:block}.head .tools>button{font-size:calc(.9rem + 1pt);padding:10px 11px}.ringbox{min-height:178px}}
@@ -169,6 +169,20 @@ table:not(.detail) th.numeric{white-space:nowrap}
  .singleScore>div{margin:1px 0}.singleScore i{height:7px}.singleScore small:last-child{display:none}
  .studyNotice{display:none}
 }
+.studyRepeat{margin:12px 0;min-width:0}
+.studyRepeat summary{cursor:pointer;font-size:15px;color:#145888;font-weight:650;line-height:1.65}
+.studyRepeat p{font-size:14px;line-height:1.55;color:#51657a}
+.repeatUnits{margin:5px 0 12px;padding:0;max-height:260px;overflow-y:auto}
+.repeatUnits li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;list-style:none;border-bottom:1px solid #dfebf3;padding:7px 2px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.repeatUnits b{flex:none;color:#126292}
+.studyDetail{margin:9px 0;padding:10px 12px;font-size:14px;background:#f0f8ff;color:#214e73;border-radius:7px;line-height:1.6}
+.studyDetail small{display:block;font-size:13px;color:#425d71}
+.studyAnswers{max-height:260px;overflow-y:auto;overflow-wrap:anywhere}
+.studyAnswers li{font-size:14px;line-height:1.5;border-bottom:1px solid #dfebf3;padding:6px 0}
+.studyAnswers ul{padding:0;margin:0;list-style:none}
+.studyTable td:nth-child(4){color:#086f69}
+.reportSet .paper .studyNumbers{font-size:14px;color:#305776;line-height:1.5;text-align:center;margin-top:7px}
+@media print{.reportSet .paper .studyNumbers{font-size:9.5pt;margin:3px 0}}
 </style></head><body><div id="root"><div class="loading">学習記録を読み込んでいます…</div></div><dialog id="dialog"></dialog><div id="toast" role="status"></div><script>'use strict'
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=$('#root'),dlg=$('#dialog')
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]))
@@ -359,7 +373,7 @@ function leave(){rosterReady=false;familyDirectory=[];clearStudy();reportData=nu
  closeDlg();root.replaceChildren();location.reload()
 }
 function gate(title,html,handle,label,exit=true){
- root.innerHTML='<div class="gate"><div class="entry"><div class="cap">'+brand+'<div class="between"><h1>学習管理システム</h1><span>Ver.1.6</span></div></div><form autocomplete="off" id="cloudForm" class="stack"><h2>'+title+'</h2>'+html+'<div role="alert" class="warn"></div><button type="submit" class="primary">'+label+'</button>'+(exit?btn('ログアウト','logout','lock','plain'):'')+'</form></div></div>'
+ root.innerHTML='<div class="gate"><div class="entry"><div class="cap">'+brand+'<div class="between"><h1>学習管理システム</h1><span>Ver.1.7</span></div></div><form autocomplete="off" id="cloudForm" class="stack"><h2>'+title+'</h2>'+html+'<div role="alert" class="warn"></div><button type="submit" class="primary">'+label+'</button>'+(exit?btn('ログアウト','logout','lock','plain'):'')+'</form></div></div>'
  const f=$('#cloudForm');f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const b=f.querySelector('button[type=submit]');b.disabled=true
  try{await handle(f)}catch(er){f.querySelector('.warn').textContent=er.message}
  finally{b.disabled=false;busy=false}}
@@ -431,7 +445,7 @@ async function commit(mut,msg='保存しました',after){
 function render(){
  if(K)return kiosk();orderDesk()
  let navHtml=nav.map(([k,l],i)=>(i===1||k==='sheet'?'<hr>':'')+(k==='year'?btn('シートを追加','newSheet','plus','navitem add')+'<div class="spacer"></div>':'')+btn(l,'go',k,'navitem '+(page===k?'selected':''),k)).join('')
- root.innerHTML=`<div id="shade" data-a="menu"></div><aside class="nav">${brand}<nav>${navHtml}</nav><div class="version">${ic('lock')} 塾長専用 <span>Ver.1.6</span></div></aside><main class="main"><div class="top"><div class="row">${btn('メニュー','menu','menu','mobile plain small')}${ic('cal')} ${jp(today())}</div><div class="row"><span class="row status" id="sync">${ic('cloud')}クラウド保存済み</span>${btn('更新','sync','refresh','plain small')+btn('ログアウト','logout','lock','plain small')}</div></div><div class="mainbox" id="view"></div></main>`
+ root.innerHTML=`<div id="shade" data-a="menu"></div><aside class="nav">${brand}<nav>${navHtml}</nav><div class="version">${ic('lock')} 塾長専用 <span>Ver.1.7</span></div></aside><main class="main"><div class="top"><div class="row">${btn('メニュー','menu','menu','mobile plain small')}${ic('cal')} ${jp(today())}</div><div class="row"><span class="row status" id="sync">${ic('cloud')}クラウド保存済み</span>${btn('更新','sync','refresh','plain small')+btn('ログアウト','logout','lock','plain small')}</div></div><div class="mainbox" id="view"></div></main>`
  view()
 }
 function view(){if(!D)return;studyDraft=null;studyUnmatched='';reportEpoch++;if(page==='chart'&&!stu(sid))sid=D.students[0]?.id||'';$('#view').innerHTML=({home,users,test:tests,book:prints,study:studyPage,chart:individual,doc:report,receipts:tracking,sheet:sheetPage,year:yearly,settings})[page]();if(page==='study')loadStudies();if(page==='doc')recentPlot();if(page==='doc'||page==='receipts')refreshReports()}
@@ -921,57 +935,123 @@ function studyBounds(a,b){
  if(!(lo<hi))throw Error('期間を確認してください。')
  return [lo,hi]
 }
+// One rule for the teacher dashboard and the private reporting desk.
+function activitySubject(value){
+ const s=String(value??'').normalize('NFKC').replace(/\s+/g,'').replace(/^(?:中学校?|高等学校|高校|小学校?)/,'')
+ if(s.startsWith("英単語&文法演習システム"))return "英語"
+ return new Map([['英','英語'],['英語','英語'],['英文法','英語'],['英単語','英語'],['数','数学'],['数学','数学'],['算数','算数'],['理','理科'],['理科','理科'],['社','社会'],['社会','社会'],['国','国語'],['国語','国語']]).get(s)||'その他'
+}
+function activityKind(r){
+ const act=String(r.action??'').normalize('NFKC').trim()
+ if(r.questionId==='アクセス'||act==='学習開始')return 'start'
+ if(activitySubject(r.subject)==='数学'&&/^(?:一次関数|放物線と直線)\s*[-－]\s*.*類題/.test(String(r.unit||'')))return 'answer'
+ if(/^(?:問\s*\d+|第\s*\d+\s*問|答えを確認|解答を確認|やり直し|再解答)/.test(act))return 'answer'
+ if(/^(?:単元完了|学習完了|テスト完了)(?:\s*\(.*\))?$/.test(act)||/^10問テスト\s*\(\s*\d+\s*点.*\)$/.test(act))return 'complete'
+ if(r.source==='shigaku-mystudy-video'&&act==='視聴')return 'video'
+ if((r.source==='shigaku-grammar-worksheet'||r.source==='shigaku-entrance-math-worksheet')&&r.worksheetDay&&r.questionId)return 'pdf'
+ return 'other'
+}
+function countedActivities(records){
+ const counted=[],worksheets=new Map()
+ for(const r of records){
+  const kind=activityKind(r)
+  if(!['complete','pdf','video'].includes(kind))continue
+  const row={...r,kind,subject:activitySubject(r.subject)}
+  if(kind!=='pdf'){counted.push(row);continue}
+  const key=JSON.stringify([r.studentId,r.source,r.worksheetDay,r.questionId])
+  const old=worksheets.get(key)
+  const latest=(!old||old.timestampMs<r.timestampMs)?row:old
+  latest.pdfActions=['PDFを開いた','PDF保存を選択'].filter(x=>x===r.action||old?.pdfActions.includes(x))
+  worksheets.set(key,latest)
+ }
+ return counted.concat([...worksheets.values()])
+}
+function activityBreakdown(counted){
+ const units=new Map()
+ let completed=0,pdf=0,video=0,unnamed=0
+ for(const r of counted){
+  if(r.kind==='pdf'){pdf++;continue}
+  if(r.kind==='video'){video++;continue}
+  completed++
+  const label=String(r.unit||'').trim()
+  if(!label||r.subject==='その他'){unnamed++;continue}
+  const key=JSON.stringify([r.subject,label.normalize('NFKC').replace(/\s+/g,' ').trim()])
+  const entry=units.get(key)||{subject:r.subject,label,count:0,last:0}
+  entry.count++;entry.last=Math.max(entry.last,r.timestampMs);units.set(key,entry)
+ }
+ const repeats=[...units.values()].filter(x=>x.count>1).sort((a,b)=>b.count-a.count||b.last-a.last)
+ return {summary:{completed,pdf,video,distinct:units.size,unnamed,repeat:completed-unnamed-units.size},repeats}
+}
+function studyText(s){
+ const parts=['単元完了 '+s.completed+'回']
+ if(s.completed&&!s.unnamed)parts[0]+='（'+s.distinct+'単元・うち再学習 '+s.repeat+'回）'
+ if(s.video)parts.push('動画 '+s.video+'回')
+ if(s.pdf)parts.push('PDF '+s.pdf+'件')
+ return parts.join(' ／ ')
+}
+function repeatList(items,encode){
+ if(!items.length)return '<p>同じ単元を複数回完了した記録はありません。</p>'
+ return '<ul class="repeatUnits">'+items.map(x=>'<li><span>'+encode(x.subject)+'　'+encode(x.label)+'</span><b>'+x.count+'回完了</b></li>').join('')+'</ul>'
+}
+const staffRepeats=new WeakMap()
 function studyTotals(rows,owners,a,b){
  if(!Array.isArray(rows)||!rows.length||rows.some(row=>!row||row.error||(!row.document&&!row.readTime)))throw Error('集計できません。')
  const [lo,hi]=studyBounds(a,b)
- const entries=new Map(owners.map(o=>[o.account,{owner:o,by:studyLabels.map(()=>0),days:new Set(),last:'',total:0}]))
- const grouped=new Map()
- function add({item,time,subjectIndex}){
-  const day=new Date(time+32400000).toISOString().slice(0,10)
-  item.days.add(day);if(day>item.last)item.last=day
-  item.total++;item.by[subjectIndex]++
- }
+ const entries=new Map(owners.map(o=>[o.account,{owner:o,records:[]}]))
  for(const {document:d} of rows){
   if(!d)continue
   const f=d.fields||{},val=k=>f[k]?.stringValue??f[k]?.integerValue??''
-  if(val('action')==='学習開始'||val('questionId')==='アクセス')continue
   const id=val('studentId').trim().toLowerCase().replace(/@shigaku\.local$/,'')
   const item=entries.get(id),time=Date.parse(f.timestamp?.timestampValue)
   if(!item||!(time>=lo&&time<hi))continue
+  if(val('action')==='学習開始'||val('questionId')==='アクセス')continue
   if(val('uid')&&val('uid')!==item.owner.to.split(':')[0]){item.conflict=true;continue}
-  const label=val('subject').trim(),idx=studyLabels.indexOf(Object.hasOwn(subject,label)?subject[label]:label)
-  const rec={item,time,subjectIndex:idx<0?studyLabels.length-1:idx}
-  if(val('source')==='shigaku-grammar-worksheet'&&val('worksheetDay')&&val('questionId')){
-   const key=JSON.stringify([id,val('worksheetDay'),val('questionId')])
-   if(!grouped.has(key)||grouped.get(key).time<time)grouped.set(key,rec)
-  }else add(rec)
+  item.records.push({studentId:id,timestampMs:time,subject:val('subject'),action:val('action'),unit:val('unit'),source:val('source'),questionId:val('questionId'),worksheetDay:val('worksheetDay')})
  }
- for(const rec of grouped.values())add(rec)
- return new Map([...entries.values()].map(x=>[x.owner.to,x.conflict?null:{total:x.total,days:x.days.size,last:x.last,by:x.by}]))
+ const data=new Map()
+ for(const item of entries.values()){
+  if(item.conflict){data.set(item.owner.to,null);continue}
+  const counted=countedActivities(item.records),days=new Set(),by=studyLabels.map(()=>0)
+  let last=''
+  for(const r of counted){
+   const day=new Date(r.timestampMs+32400000).toISOString().slice(0,10)
+   days.add(day);if(day>last)last=day
+   by[studyLabels.indexOf(r.subject)]++
+  }
+  const {summary,repeats}=activityBreakdown(counted)
+  const packet={total:counted.length,days:days.size,last,by,...summary}
+  staffRepeats.set(packet,repeats)
+  data.set(item.owner.to,packet)
+ }
+ return data
+}
+function repeatPanel(pupils){
+ const rows=pupils.filter(p=>p.v?.repeat>0)
+ return '<details class="card studyRepeat"><summary>同じ単元を繰り返し完了した生徒　'+rows.length+'名</summary><p class="muted">期間内に同じ教科・同じ単元を2回以上完了した場合に表示します。回数には初回も含みます。</p>'+rows.map(({s,v})=>'<h3>'+esc(s.name)+'　'+esc(s.grade)+'</h3>'+repeatList(staffRepeats.get(v)||[],esc)).join('')+'</details>'
 }
 function readStudy(owners,a,b){
  const key=JSON.stringify([a,b,owners.map(o=>o.to).sort()])
  if(studyCache?.key===key&&Date.now()-studyCache.at<120000)return studyCache.task
  const [lo,hi]=studyBounds(a,b)
  const bound=(op,t)=>({fieldFilter:{field:{fieldPath:'timestamp'},op,value:{timestampValue:new Date(t).toISOString()}}})
- const q={from:[{collectionId:'learning_records'}],select:{fields:['studentId','uid','timestamp','subject','action','source','worksheetDay','questionId'].map(fieldPath=>({fieldPath}))},where:{compositeFilter:{op:'AND',filters:[bound('GREATER_THAN_OR_EQUAL',lo),bound('LESS_THAN',hi)]}}}
+ const q={from:[{collectionId:'learning_records'}],select:{fields:['studentId','uid','timestamp','subject','action','source','worksheetDay','questionId','unit'].map(fieldPath=>({fieldPath}))},where:{compositeFilter:{op:'AND',filters:[bound('GREATER_THAN_OR_EQUAL',lo),bound('LESS_THAN',hi)]}}}
  const task=familyRequest(familyRoot+':runQuery',{structuredQuery:q}).then(rows=>studyTotals(rows,owners,a,b))
  studyCache={key,at:Date.now(),task}
  task.catch(()=>{if(studyCache?.task===task)studyCache=null})
  return task
 }
 function studyPage(){
- return head('My スタ進捗',btn('再集計','studyRefresh','refresh','primary'),'在籍生のオンライン学習を集計します。演習プリントは別に集計します。')+
+ return head('My スタ進捗',btn('再集計','studyRefresh','refresh','primary'),'学習回数は単元完了（テストを含む）・動画視聴・PDF利用の合計です。途中の解答ややり直しは含みません。')+
  '<div class="stack"><div class="card tools filter">'+field('学年',sel('studyGrade',gradeOpts(studyGrade)))+field('開始日',inp('start',start,'required','date'))+field('終了日',inp('end',end,'required','date'))+
  [['7','直近7日'],['30','直近30日'],['month','今月']].map(([k,l])=>btn(l,'studyRange','','small',k)).join('')+'</div><div class="stack" id="studyList" aria-live="polite">My スタの記録を集計中…</div>'+
- '<small>日本時間で集計。ページを開いただけの記録を除き、同じ英文法プリントの閲覧と保存は教材ごとに1回と数えます。削除済みの履歴は含みません。未照合の場合は氏名・学年・My スタの登録を確認してください。</small></div>'
+ '<small>日本時間で集計。動画は30秒以上の視聴記録を集計し、英文法・入試数学のPDFは閲覧と保存を同じ日・同じ教材で1件にまとめます。削除済みの履歴は含みません。未照合の場合は氏名・学年・My スタの登録を確認してください。</small></div>'
 }
 function studyList(data){
  const pupils=active().filter(s=>!studyGrade||s.grade===studyGrade).map(s=>({s,v:data.get(findOwner(s)?.to)}))
  const known=pupils.map(p=>p.v).filter(Boolean)
- const rows=pupils.map(({s,v})=>[esc(s.name),esc(s.grade),...(v?[v.total+'回',v.days+'日',fmt(v.last)||'—',...v.by.map(n=>n||'—')]:[tag(v===null?'ID要確認':'未照合','orange'),'—','—',...studyLabels.map(()=>'—')]),btn('報告書','studyDoc','doc','small',s.id)])
+ const rows=pupils.map(({s,v})=>[esc(s.name),esc(s.grade),...(v?[v.total+'回',v.repeat+'回',v.days+'日',fmt(v.last)||'—',...v.by.map(n=>n||'—')]:[tag(v===null?'ID要確認':'未照合','orange'),'—','—','—',...studyLabels.map(()=>'—')]),btn('報告書','studyDoc','doc','small',s.id)])
  return '<div class="grid three">'+stat('users','照合済み',known.length+' / '+pupils.length,'名','blue')+stat('study','学習した生徒',known.filter(x=>x.total).length,'名')+stat('chart','合計学習回数',sum(known.map(x=>x.total)),'回','orange')+'</div>'+
- card('生徒別の取り組み','<p class="muted">教科別の数字は学習回数です。「報告書」で同じ期間の個票を開きます。</p>'+table(['氏名','学年','学習回数','日数','最終学習日',...studyLabels,'個票'],rows,'studyTable'))
+ card('生徒別の取り組み','<p class="muted">再学習は期間内に同じ単元を2回以上完了したときの、2回目以降の回数です。「報告書」で同じ期間の個票を開きます。</p>'+table(['氏名','学年','学習回数','うち再学習','日数','最終学習日',...studyLabels,'個票'],rows,'studyTable'))+repeatPanel(pupils)
 }
 async function loadStudies(){
  const target=$('#studyList'),run=++reportEpoch
@@ -999,7 +1079,7 @@ async function reportStudy(run){
  if(!valid())return
  if(data){
   studyDraft={key,to:owner.to,value:data}
-  el.innerHTML=studyPanel(data)
+  el.innerHTML=studyPanel(data)+(data.repeat?'<details class="studyRepeat noPrint"><summary>再学習の内訳（講師のみ）</summary>'+repeatList(staffRepeats.get(data)||[],esc)+'</details>':'')
   if(reportData)reportData.study=data
  }else{
   el.innerHTML=studyNotice(data===null?'My スタのIDに不一致があります。照合できない記録は掲載できません。':'My スタの記録を取得できません。期間と通信を確認し、再集計してください。')
@@ -1091,7 +1171,7 @@ function releaseReport(){
  const packet=familyPacket(),id=sid,from=start,last=end
  if(includeStudy()&&!packet.study)throw Error('My スタの集計をご確認ください。')
  if(!packet.study?.total&&!packet.n&&!packet.prints&&!packet.teacher&&!packet.parent)throw Error('この期間には記録もコメントもありません。')
- modal('ご家庭への公開確認','<div class="note"><b>'+esc(owner.name)+' さん（'+esc(owner.grade)+'）</b><br>My スタ　'+esc(owner.account)+'<br>'+fmt(from)+' 〜 '+fmt(last)+'</div><p>確認テスト '+packet.n+'回 ・ 演習 '+packet.prints+'枚<br>My スタ '+(packet.study?packet.study.total+'回 ・ '+packet.study.days+'日（教科別回数・最終学習日を含む）':'掲載なし')+'<br>対象期間の全教科・全件の明細とコメントを掲載します。</p><p>この生徒と保護者が同じIDで閲覧できます。'+(prev?.to?'再公開すると、前の版の開封・確認記録はリセットされます。':'')+'</p><label><input type="checkbox" required> 宛先と報告書の内容を確認しました。</label>',async()=>{
+ modal('ご家庭への公開確認','<div class="note"><b>'+esc(owner.name)+' さん（'+esc(owner.grade)+'）</b><br>My スタ　'+esc(owner.account)+'<br>'+fmt(from)+' 〜 '+fmt(last)+'</div><p>確認テスト '+packet.n+'回 ・ 演習 '+packet.prints+'枚<br>My スタ '+(packet.study?packet.study.total+'回 ・ '+packet.study.days+'日<br>'+esc(studyText(packet.study))+'<br>教科別回数と最終学習日も掲載します。':'掲載なし')+'<br>対象期間の全教科・全件の明細とコメントを掲載します。</p><p>この生徒と保護者が同じIDで閲覧できます。'+(prev?.to?'再公開すると、前の版の開封・確認記録はリセットされます。':'')+'</p><label><input type="checkbox" required> 宛先と報告書の内容を確認しました。</label>',async()=>{
   const [dir,current]=await Promise.all([familyRequest(box),getRemote()])
   familyDirectory=readDirectory(dir)
   if(current?.time!==before||sid!==id||start!==from||end!==last||findOwner(stu(id))?.to!==owner.to)throw Error('元の記録または宛先が変更されました。画面を更新してください。')
@@ -1120,7 +1200,7 @@ function comment(){
  modal('コメントを編集',`<b>${esc(stu(sid).name)} さん　${fmt(start)} 〜 ${fmt(end)}</b>${field('講師より',`<textarea name="teacher" rows="4" maxlength="180">${esc(n.teacher)}</textarea>`)}${field('保護者様へ',`<textarea name="parent" rows="4" maxlength="180">${esc(n.parent)}</textarea>`)}<small>生徒と期間の組み合わせごとに保存します。各180字以内です。</small>`,v=>commit(d=>{d.notes=d.notes.filter(x=>x.id!==n.id);d.notes.push({...n,...v})}))
 }
 
-function settings(){return head('設定・バックアップ')+`<div class="stack">${card('データの保存',`<p>最終保存　${new Date(changed).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})}　${tag('Ver.1.6')}</p><p class="muted">非公開のクラウドに保存します。別のMacでは、同じ塾長アカウントとデータ用のキーで開きます。単体版との自動同期はありません。元のExcelとGoogleスプレッドシートへの自動反映はありません。</p><div class="line tools">${btn('暗号化バックアップを保存','backup','save','primary')+btn('データ用パスワードを変更','pass','lock')}<label class="btn">バックアップから復元<input type="file" hidden id="restore" accept=".json"></label></div><p class="muted">バックアップには生徒名・成績・コメントが含まれます。保管場所にご注意ください。</p>`)}${card('集計の見方',`<div class="stack"><p><b>全問が同じ配点</b><br>全問題数を一度だけ登録し、生徒ごとに正解数を入力します。空欄は欠席・未入力として平均から除き、０問正解は集計します。</p><p><b>配点が異なる場合</b><br>満点と得点で換算点を計算します。正答率を求めるには、さらに全問題数と正解数を入力してください。</p><p><b>換算平均と通算正答率</b><br>10問中９問と20問中12問なら、換算平均は（90＋60）÷２＝75点、通算正答率は21÷30＝70％です。クラス平均は本人が受験した回のクラス平均を100点換算して平均します。</p><p><b>管理シートの追加</b><br>「シートを追加」で得点管理またはプリント進捗を選び、学年と報告書への掲載を指定します。新しい学年に切り替える前にバックアップを保存してください。</p></div>`)}</div>`}
+function settings(){return head('設定・バックアップ')+`<div class="stack">${card('データの保存',`<p>最終保存　${new Date(changed).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})}　${tag('Ver.1.7')}</p><p class="muted">非公開のクラウドに保存します。別のMacでは、同じ塾長アカウントとデータ用のキーで開きます。単体版との自動同期はありません。元のExcelとGoogleスプレッドシートへの自動反映はありません。</p><div class="line tools">${btn('暗号化バックアップを保存','backup','save','primary')+btn('データ用パスワードを変更','pass','lock')}<label class="btn">バックアップから復元<input type="file" hidden id="restore" accept=".json"></label></div><p class="muted">バックアップには生徒名・成績・コメントが含まれます。保管場所にご注意ください。</p>`)}${card('集計の見方',`<div class="stack"><p><b>全問が同じ配点</b><br>全問題数を一度だけ登録し、生徒ごとに正解数を入力します。空欄は欠席・未入力として平均から除き、０問正解は集計します。</p><p><b>配点が異なる場合</b><br>満点と得点で換算点を計算します。正答率を求めるには、さらに全問題数と正解数を入力してください。</p><p><b>換算平均と通算正答率</b><br>10問中９問と20問中12問なら、換算平均は（90＋60）÷２＝75点、通算正答率は21÷30＝70％です。クラス平均は本人が受験した回のクラス平均を100点換算して平均します。</p><p><b>管理シートの追加</b><br>「シートを追加」で得点管理またはプリント進捗を選び、学年と報告書への掲載を指定します。新しい学年に切り替える前にバックアップを保存してください。</p></div>`)}</div>`}
 function changePass(){
  modal('パスワードを変更',field('現在のキー・パスワード',inp('old','','required autocomplete="current-password"','password'))+field('新しいパスワード（10文字以上）',inp('pw','','required minlength="10" autocomplete="new-password"','password'))+field('もう一度入力',inp('repeat','','required autocomplete="new-password"','password'))+'<small>クラウドのデータ用パスワードだけを変更します。ほかの端末は再ログインが必要です。変更前のバックアップは以前のキーで開けます。</small>',async v=>{
  if(v.pw!==v.repeat||v.pw.trim().length<10)throw Error('新しいパスワードを確認してください。')
@@ -1161,6 +1241,7 @@ function studyPanel(s){
  if(!s)return ''
  const breakdown=studyLabels.map((name,i)=>s.by[i]?'<span><i class="dot d'+i+'"></i>'+name+' <b>'+esc(s.by[i])+'回</b></span>':'').join('')
  return '<h3>My スタの学習状況</h3><div class="studySummary"><div>学習回数 <b>'+esc(s.total)+'回</b></div><div>学習日数 <b>'+esc(s.days)+'日</b></div><div>最終学習日 <b>'+esc(fmt(s.last)||'—')+'</b></div></div>'+
+ (s.completed!=null&&s.total?'<p class="studyNumbers">'+esc(studyText(s))+'</p>':'')+
  (s.total?'<div class="studySubjects" aria-label="教科別の学習回数">'+breakdown+'</div>':'<p class="mini">この期間に記録された学習はありません。</p>')
 }
 function singleScore(a){

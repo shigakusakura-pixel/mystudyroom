@@ -83,6 +83,20 @@
   .print-request-row:last-child { border-bottom: 0; }
   .print-request-row p { margin: 5px 0; white-space: pre-wrap; }
   #print-reply-context { margin: 8px 0; color: #1a2e4a; }
+.studyRepeat{margin:12px 0;min-width:0}
+.studyRepeat summary{cursor:pointer;font-size:15px;color:#145888;font-weight:650;line-height:1.65}
+.studyRepeat p{font-size:14px;line-height:1.55;color:#51657a}
+.repeatUnits{margin:5px 0 12px;padding:0;max-height:260px;overflow-y:auto}
+.repeatUnits li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;list-style:none;border-bottom:1px solid #dfebf3;padding:7px 2px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.repeatUnits b{flex:none;color:#126292}
+.studyDetail{margin:9px 0;padding:10px 12px;font-size:14px;background:#f0f8ff;color:#214e73;border-radius:7px;line-height:1.6}
+.studyDetail small{display:block;font-size:13px;color:#425d71}
+.studyAnswers{max-height:260px;overflow-y:auto;overflow-wrap:anywhere}
+.studyAnswers li{font-size:14px;line-height:1.5;border-bottom:1px solid #dfebf3;padding:6px 0}
+.studyAnswers ul{padding:0;margin:0;list-style:none}
+.studyTable td:nth-child(4){color:#086f69}
+.reportSet .paper .studyNumbers{font-size:14px;color:#305776;line-height:1.5;text-align:center;margin-top:7px}
+@media print{.reportSet .paper .studyNumbers{font-size:9.5pt;margin:3px 0}}
 </style>
 </head>
 <body>
@@ -125,7 +139,7 @@
       <div id="print-inbox-sent-list"></div>
     </details>
   </details>
-  <p style="font-size: 0.9em; color: #666;">※生徒の行をクリックすると、個人の詳細カルテが表示されます。</p>
+  <p style="font-size: 0.9em; color: #666;">学習回数は単元完了・動画視聴・PDF利用の合計です。1問ごとの解答は含みません。<br>生徒の行をクリックすると、再学習の内訳と解答履歴を確認できます。期間は本日を含む日本時間の日付で集計します。</p>
   
   <div id="loading-view" class="loading">⏳ データを集計中...</div>
   
@@ -222,9 +236,9 @@
     </div>
     
     <h4 style="margin: 15px 0 10px 0; font-size: 1em; color: #333;">📊 教科別バランス（過去30日間）</h4>
-    <div id="modal-subjects-container" style="margin-bottom: 20px;"></div>
+    <div class="studyDetail" id="count-breakdown"></div><div id="modal-subjects-container" style="margin-bottom: 20px;"></div>
 
-    <h4 style="margin: 10px 0 5px 0; font-size: 1em; color: #333;">📝 最近の学習履歴（最新10件）</h4>
+    <details class="studyRepeat" id="count-repeats"></details><details class="studyRepeat" id="count-answers"></details><h4>最近の学習履歴（集計対象・最新10件）</h4>
     <div id="modal-history-loading" style="font-size: 0.8em; color: #888; display: none;">履歴を読み込み中...</div>
     <div class="recent-logs"><ul id="modal-recent-list"></ul></div>
 
@@ -443,34 +457,91 @@
     return id;
   }
 
-  function groupWorksheetHistory(records) {
-    const groups = new Map();
-    const result = [];
-    for (const record of records) {
-      const isWorksheet = record.source === 'shigaku-grammar-worksheet' || record.source === 'shigaku-entrance-math-worksheet';
-      if (!isWorksheet || !record.worksheetDay || !record.questionId) {
-        result.push(record);
-        continue;
-      }
-
-      const key = JSON.stringify([record.studentId, record.source, record.worksheetDay, record.questionId]);
-      let group = groups.get(key);
-      if (!group) {
-        group = { record, actions: new Set() };
-        groups.set(key, group);
-      }
-      if (record.timestampMs > group.record.timestampMs) group.record = record;
-      group.actions.add(record.action);
-    }
-
-    for (const { record, actions } of groups.values()) {
-      const pdfActions = ['PDFを開いた', 'PDF保存を選択'].filter(action => actions.has(action));
-      const status = pdfActions.length ? pdfActions.join('・') : '閲覧';
-      result.push({ ...record, unit: `${record.unit}（${status}）` });
-    }
-    return result;
-  }
-
+// One rule for the teacher dashboard and the private reporting desk.
+function activitySubject(value){
+ const s=String(value??'').normalize('NFKC').replace(/\s+/g,'').replace(/^(?:中学校?|高等学校|高校|小学校?)/,'')
+ if(s.startsWith("英単語&文法演習システム"))return "英語"
+ return new Map([['英','英語'],['英語','英語'],['英文法','英語'],['英単語','英語'],['数','数学'],['数学','数学'],['算数','算数'],['理','理科'],['理科','理科'],['社','社会'],['社会','社会'],['国','国語'],['国語','国語']]).get(s)||'その他'
+}
+function activityKind(r){
+ const act=String(r.action??'').normalize('NFKC').trim()
+ if(r.questionId==='アクセス'||act==='学習開始')return 'start'
+ if(activitySubject(r.subject)==='数学'&&/^(?:一次関数|放物線と直線)\s*[-－]\s*.*類題/.test(String(r.unit||'')))return 'answer'
+ if(/^(?:問\s*\d+|第\s*\d+\s*問|答えを確認|解答を確認|やり直し|再解答)/.test(act))return 'answer'
+ if(/^(?:単元完了|学習完了|テスト完了)(?:\s*\(.*\))?$/.test(act)||/^10問テスト\s*\(\s*\d+\s*点.*\)$/.test(act))return 'complete'
+ if(r.source==='shigaku-mystudy-video'&&act==='視聴')return 'video'
+ if((r.source==='shigaku-grammar-worksheet'||r.source==='shigaku-entrance-math-worksheet')&&r.worksheetDay&&r.questionId)return 'pdf'
+ return 'other'
+}
+function countedActivities(records){
+ const counted=[],worksheets=new Map()
+ for(const r of records){
+  const kind=activityKind(r)
+  if(!['complete','pdf','video'].includes(kind))continue
+  const row={...r,kind,subject:activitySubject(r.subject)}
+  if(kind!=='pdf'){counted.push(row);continue}
+  const key=JSON.stringify([r.studentId,r.source,r.worksheetDay,r.questionId])
+  const old=worksheets.get(key)
+  const latest=(!old||old.timestampMs<r.timestampMs)?row:old
+  latest.pdfActions=['PDFを開いた','PDF保存を選択'].filter(x=>x===r.action||old?.pdfActions.includes(x))
+  worksheets.set(key,latest)
+ }
+ return counted.concat([...worksheets.values()])
+}
+function activityBreakdown(counted){
+ const units=new Map()
+ let completed=0,pdf=0,video=0,unnamed=0
+ for(const r of counted){
+  if(r.kind==='pdf'){pdf++;continue}
+  if(r.kind==='video'){video++;continue}
+  completed++
+  const label=String(r.unit||'').trim()
+  if(!label||r.subject==='その他'){unnamed++;continue}
+  const key=JSON.stringify([r.subject,label.normalize('NFKC').replace(/\s+/g,' ').trim()])
+  const entry=units.get(key)||{subject:r.subject,label,count:0,last:0}
+  entry.count++;entry.last=Math.max(entry.last,r.timestampMs);units.set(key,entry)
+ }
+ const repeats=[...units.values()].filter(x=>x.count>1).sort((a,b)=>b.count-a.count||b.last-a.last)
+ return {summary:{completed,pdf,video,distinct:units.size,unnamed,repeat:completed-unnamed-units.size},repeats}
+}
+function studyText(s){
+ const parts=['単元完了 '+s.completed+'回']
+ if(s.completed&&!s.unnamed)parts[0]+='（'+s.distinct+'単元・うち再学習 '+s.repeat+'回）'
+ if(s.video)parts.push('動画 '+s.video+'回')
+ if(s.pdf)parts.push('PDF '+s.pdf+'件')
+ return parts.join(' ／ ')
+}
+function repeatList(items,encode){
+ if(!items.length)return '<p>同じ単元を複数回完了した記録はありません。</p>'
+ return '<ul class="repeatUnits">'+items.map(x=>'<li><span>'+encode(x.subject)+'　'+encode(x.label)+'</span><b>'+x.count+'回完了</b></li>').join('')+'</ul>'
+}
+function activityDate(ms){
+ return new Date(ms).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+}
+function renderActivities(student){
+ const raw=allRecentRecords.filter(r=>r.studentId===student.id)
+ const counted=countedActivities(raw).sort((a,b)=>b.timestampMs-a.timestampMs)
+ const {summary,repeats}=activityBreakdown(counted)
+ const answers=raw.filter(r=>activityKind(r)==='answer').sort((a,b)=>b.timestampMs-a.timestampMs)
+ const summaryBox=document.getElementById('count-breakdown')
+ summaryBox.innerHTML='<b>'+escapeText(studyText(summary))+'</b><small>再学習は同じ単元の2回目以降の完了です。解答ややり直しは学習回数に含みません。</small>'
+ const repeatsBox=document.getElementById('count-repeats')
+ repeatsBox.innerHTML='<summary>繰り返し完了した単元（'+repeats.length+'単元）</summary>'+repeatList(repeats,escapeText)
+ repeatsBox.open=false
+ const answersBox=document.getElementById('count-answers')
+ answersBox.innerHTML='<summary>解答・やり直しの履歴（'+answers.length+'件・集計対象外）</summary><div class="studyAnswers"><ul></ul></div>'
+ answersBox.open=false
+ answersBox.ontoggle=()=>{
+  if(!answersBox.open)return
+  const ul=answersBox.querySelector('ul')
+  if(ul.firstChild)return
+  ul.innerHTML=answers.map(r=>'<li>'+activityDate(r.timestampMs)+'　'+escapeText(activitySubject(r.subject))+'　<b>'+escapeText(r.action==='単元完了'?'類題の解答':r.action)+(r.questionId&&r.action==='答えを確認'?'　'+escapeText(r.questionId):'')+'</b><br>'+escapeText(r.unit||'単元名なし')+'</li>').join('')||'<li>解答の記録はありません。</li>'
+ }
+ document.getElementById('modal-recent-list').innerHTML=counted.slice(0,10).map(r=>{
+  const type=r.kind==='pdf'?(r.pdfActions.join('・')||'PDF利用'):r.kind==='video'?'動画視聴':r.action
+  return '<li><span style="color:#52677c;font-size:0.9em">'+activityDate(r.timestampMs)+'</span>　<strong>'+escapeText(r.subject)+'</strong>　'+escapeText(type)+'<br>'+escapeText(r.unit||'単元名なし')+'</li>'
+ }).join('')||'<li>集計対象の学習記録はありません。</li>'
+}
   let currentModalStudentId = ""; 
   let allRecentRecords = []; 
   let messageDeletionInProgress = false;
@@ -998,6 +1069,8 @@ async function initDashboard(forceUpdate = false) {
   const dataSourceStatus = document.getElementById('data-source-status');
 
   const cachedTime = localStorage.getItem('mystudy_cache_time');
+  const compatible = localStorage.getItem('mystudy_count_method') === 'unit-v1'
+    && Math.floor((Number(cachedTime)+32400000)/86400000)===Math.floor((Date.now()+32400000)/86400000);
   const cachedMap = localStorage.getItem('mystudy_student_map');
   const cachedRec = localStorage.getItem('mystudy_recent_records');
 
@@ -1005,7 +1078,7 @@ async function initDashboard(forceUpdate = false) {
   // 保存データを先に表示し、その後必ずサーバーを確認する
   // ========================================
   if (
-    !forceUpdate &&
+    !forceUpdate && compatible &&
     cachedTime &&
     cachedMap &&
     cachedRec
@@ -1101,13 +1174,10 @@ async function fetchFromFirebaseAndAggregate() {
 
     const now = new Date();
 
-    const thirtyDaysAgo =
-      new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-
-    const sevenDaysAgo =
-      new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-
-
+    // Inclusive Japanese calendar dates, matching the date picker in the reporting desk.
+    const todayStart=Math.floor((now.getTime()+32400000)/86400000)*86400000-32400000;
+    const thirtyDaysAgo=new Date(todayStart-29*86400000);
+    const sevenDaysAgo=new Date(todayStart-6*86400000);
     const q = query(
       collection(db, "learning_records"),
       where("timestamp", ">=", thirtyDaysAgo)
@@ -1207,7 +1277,7 @@ async function fetchFromFirebaseAndAggregate() {
       }
 
 
-      if (!timestampMs) return;
+      if (!timestampMs || timestampMs>=todayStart+86400000) return;
 
 
       // ======================================
@@ -1243,8 +1313,8 @@ async function fetchFromFirebaseAndAggregate() {
       });
     });
 
-    allRecentRecords = groupWorksheetHistory(records);
-    for (const { studentId: sId, subject: subjectName, timestampMs } of allRecentRecords) {
+    allRecentRecords = records;
+    for (const { studentId: sId, subject: subjectName, timestampMs } of countedActivities(allRecentRecords)) {
 
       // ======================================
       // 30日間
@@ -1307,28 +1377,14 @@ async function fetchFromFirebaseAndAggregate() {
     // 最新キャッシュを保存
     // ========================================
 
-    const nowMs = Date.now();
-
-    localStorage.setItem(
-      'mystudy_cache_time',
-      nowMs.toString()
-    );
-
-    localStorage.setItem(
-      'mystudy_student_map',
-      JSON.stringify(studentMap)
-    );
-
-    localStorage.setItem(
-      'mystudy_recent_records',
-      JSON.stringify(allRecentRecords)
-    );
-
-
-    // ========================================
-    // 取得時刻表示
-    // ========================================
-
+    const nowMs = now.getTime();
+    try {
+      localStorage.removeItem('mystudy_count_method');
+      localStorage.setItem('mystudy_cache_time', String(nowMs));
+      localStorage.setItem('mystudy_student_map', JSON.stringify(studentMap));
+      localStorage.setItem('mystudy_recent_records', JSON.stringify(allRecentRecords));
+      localStorage.setItem('mystudy_count_method','unit-v1');
+    } catch { /* Storage can be full. Keep showing the fresh, in-memory data. */ }
     const dateObj =
       new Date(nowMs);
 
@@ -1467,7 +1523,7 @@ function sortAndRender(
           ).toLocaleString(
             'ja-JP',
             {
-              month: '2-digit',
+              timeZone: 'Asia/Tokyo', month: '2-digit',
               day: '2-digit',
               hour: '2-digit',
               minute: '2-digit'
@@ -1502,7 +1558,7 @@ function sortAndRender(
         ${
           student.count30 === 0
 
-          ? '<span class="badge badge-alert">未受講</span>'
+          ? '<span class="badge badge-alert">完了・教材利用なし</span>'
 
           : ''
         }
@@ -1541,28 +1597,8 @@ document.getElementById(
 
     isAsc = !isAsc;
 
-    const cachedMap =
-      localStorage.getItem(
-        'mystudy_student_map'
-      );
-
-
-    if (cachedMap) {
-
-      const map =
-        JSON.parse(cachedMap);
-
-
-      // 登録生徒のみ
-      const studentList =
-        Object.values(map)
-          .filter(student =>
-            REGISTERED_STUDENTS.includes(
-              student.id
-            )
-          );
-
-
+    if (dashboardStudents.size) {
+      const studentList = Array.from(dashboardStudents.values());
       sortAndRender(
         studentList,
         'count7',
@@ -1784,36 +1820,8 @@ document.getElementById(
       });
     }
 
-    const historyList = document.getElementById('modal-recent-list');
-    historyList.innerHTML = '';
+    renderActivities(student);
     modal.style.display = "flex";
-
-    try {
-      const shortId = student.id.includes('@') ? student.id.split('@')[0] : student.id;
-      const myRecords = allRecentRecords.filter(data => {
-         const sId = data.studentId;
-         if (!sId) return false;
-         return sId === student.id || sId === shortId || (student.id === "guest" && (sId === "ゲスト" || sId === "guest"));
-      });
-
-      myRecords.sort((a, b) => b.timestampMs - a.timestampMs);
-      const top10 = myRecords.slice(0, 10);
-
-      if (top10.length === 0) {
-        historyList.innerHTML = '<li style="color:#888;">学習履歴がありません</li>';
-      } else {
-        top10.forEach((data) => {
-          const dateObj = new Date(data.timestampMs);
-          const dateStr = !isNaN(dateObj.getTime()) ? dateObj.toLocaleString('ja-JP', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '不明';
-          const subject = data.subject || '教科不明';
-          const unit = data.unit || '';
-          historyList.innerHTML += `<li><span style="color:#666; font-size:0.9em; margin-right:10px;">${dateStr}</span> <strong>${escapeText(subject)}</strong> <br><span style="font-size:0.9em; color:#444;">${escapeText(unit)}</span></li>`;
-        });
-      }
-    } catch (e) {
-      console.error(e);
-    }
-
     loadSentMessages(student.id);
   }
 
