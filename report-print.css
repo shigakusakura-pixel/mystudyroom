@@ -1,0 +1,183 @@
+.rprint-layout {
+  --rprint-ink:#172a3c;
+  --rprint-line:#cdd8e0;
+  --rprint-accent:#254f72;
+  --mine:#099dec;
+  --avg:#ff982d;
+  position:absolute;
+  left:-24000px;
+  top:0;
+  width:186mm;
+  visibility:hidden;
+  pointer-events:none;
+  color:var(--rprint-ink);
+  font:10pt/1.36 "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.rprint-layout *, .rprint-layout *::before, .rprint-layout *::after {box-sizing:border-box}
+.rprint-layout .rprint-ruler {height:270.5mm}
+.rprint-layout .rprint-page {display:flow-root; width:186mm; margin:0; padding:0}
+.rprint-layout .rprint-content {display:flow-root}
+.rprint-layout :is(h2,h3,h4,p) {margin:0;overflow-wrap:normal}
+.rprint-layout h3 {color:var(--rprint-accent);font-size:11pt;margin:2.5pt 0 3.5pt}
+.rprint-layout h4 {color:var(--rprint-accent);font-size:10pt;margin:0 0 3pt}
+.rprint-layout p {margin:2.5pt 0}
+.rprint-layout .rprint-cover {margin:0 0 7pt}
+.rprint-layout .reportHeading {
+  display:flex;align-items:center;justify-content:center;position:relative;
+  min-height:17mm;margin:0 0 5pt;padding:0 18mm;
+  font-size:17pt;font-weight:700;letter-spacing:.19em;color:var(--rprint-accent)
+}
+.rprint-layout .reportHeading img {position:absolute;left:0;top:0;width:17mm;height:17mm;object-fit:contain}
+.rprint-layout .studentline {
+  display:flex;justify-content:space-between;align-items:baseline;gap:6pt;
+  padding:4pt 0;border-block:1px solid var(--rprint-line);font-size:10pt;margin:0
+}
+.rprint-layout .studentline span {white-space:nowrap}
+.rprint-layout .rprint-running-head {
+  display:flex;justify-content:space-between;gap:6pt;
+  font-size:9pt;padding-bottom:3pt;margin-bottom:7pt;border-bottom:1px solid var(--rprint-line)
+}
+.rprint-layout .sheetSection {
+  border-left:2pt solid #3a6b94;padding:1pt 5pt;font-size:11pt;
+  margin:5pt 0 4pt;color:var(--rprint-accent)
+}
+.rprint-layout .rprint-overview {margin:0 0 6pt;break-inside:avoid}
+.rprint-layout .reportStats {
+  display:flex;justify-content:space-between;gap:6pt;
+  padding:2pt 0;margin:2pt 0 3pt;border:0;background:transparent
+}
+.rprint-layout .reportStats span {white-space:nowrap;font-size:9pt}
+.rprint-layout .reportStats b {margin-left:3pt;font-size:10pt}
+.rprint-layout table {border-collapse:collapse;table-layout:fixed;width:100%;border:0}
+.rprint-layout th,.rprint-layout td {
+  padding:1.95pt 4pt;font-size:9pt;line-height:1.20;
+  color:var(--rprint-ink);border-bottom:.45pt solid var(--rprint-line)
+}
+.rprint-layout th {
+  border-top:.65pt solid #829bad;border-bottom:.65pt solid #829bad;
+  background:transparent;color:var(--rprint-accent)
+}
+.rprint-layout th:not(.rprint-title-cell), .rprint-layout td:not(.rprint-title-cell) {white-space:nowrap}
+.rprint-layout td.rprint-title-cell {white-space:normal;word-break:normal;line-break:strict;overflow-wrap:break-word;text-align:left}
+.rprint-layout .rprint-tests :is(th,td):first-child,.rprint-layout .rprint-practice :is(th,td):first-child {text-align:left}
+.rprint-layout .rprint-tests th:nth-child(3),.rprint-layout .rprint-practice th:nth-child(2) {text-align:left}
+.rprint-layout .rprint-tests :is(th,td):nth-child(n+4),.rprint-layout .rprint-practice :is(th,td):nth-child(n+3) {text-align:right}
+.rprint-layout .rprint-table-section {margin-bottom:6pt}
+.rprint-layout .rprint-table-title {padding-top:2pt;break-after:avoid;white-space:normal;line-break:strict}
+.rprint-layout tr,.rprint-layout thead {page-break-inside:avoid;break-inside:avoid}
+.rprint-layout .scroll,.rprint-layout .trendPlot {display:block;max-height:none;overflow:visible}
+.rprint-layout .printCurve {display:block;margin:1pt 0;page-break-inside:avoid;break-inside:avoid}
+.rprint-layout .trendPlot svg {display:block;width:100%;height:79pt}
+.rprint-layout .trendKey {font-size:8.5pt;margin:0 0 1.5pt}
+.rprint-layout .trendKey small {font-size:8pt;margin:0}
+.rprint-layout .singleScore {padding:2pt 0;margin:0;background:transparent}
+.rprint-layout .singleScore :is(div,small) {margin-block:1pt}
+.rprint-layout .singleScore small:last-child {display:none}
+.rprint-layout .singleScore .rail, .rprint-layout .singleScore .rail i {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.rprint-layout .unitMeter {margin:3pt 0;padding:2pt 0;background:transparent;border:0}
+.rprint-layout .unitMeter small {margin:0;font-size:8.5pt}
+.rprint-layout .unitMeter > div {align-items:baseline}
+.rprint-layout .unitMeter .unitTrack {height:3pt;margin-top:1.5pt}
+.rprint-layout .mini, .rprint-layout small {font-size:8.5pt}
+.rprint-layout .rprint-closing {margin-top:5pt;page-break-inside:avoid;break-inside:avoid}
+.rprint-layout .studySummary,.rprint-layout .studySubjects {margin:2.5pt 0;padding:2pt 0;font-size:9.5pt;background:transparent}
+.rprint-layout .studySummary div,.rprint-layout .studySubjects span {white-space:nowrap}
+.rprint-layout .studySummary b {font-size:10pt}
+.rprint-layout .commentBlock {margin:4pt 0}
+.rprint-layout .comment {white-space:pre-wrap;line-break:strict;overflow-wrap:break-word}
+.rprint-layout footer {font-size:9pt;margin:5pt 0 0;padding:3pt 0;border-top:1px solid var(--rprint-line);text-align:center}
+@media print {
+  @page {size:A4 portrait;margin:12mm}
+  html:has(body.rprint-ready),body.rprint-ready {display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:white!important}
+  body.rprint-ready > :not(#report-print-pages) {display:none!important}
+  body.rprint-ready .rprint-layout:not(.rprint-measuring) {
+    position:static;visibility:visible;width:100%;background:white;
+  }
+  body.rprint-ready .rprint-page {width:100%;break-after:page;page-break-after:always}
+  body.rprint-ready .rprint-page:last-child {break-after:auto;page-break-after:auto}
+  body.rprint-ready .rprint-measuring .rprint-page {width:186mm}
+}
+
+/* The bands are foreground graphics so browser background printing can stay off. */
+.rprint-layout {
+  --rprint-band-ink:#193f63;
+  --rprint-band-main:var(--nav);
+  --rprint-student:#eaf5fd;
+}
+.rprint-layout .rprint-banded {
+  position:relative;
+  isolation:isolate;
+  color:var(--rprint-section-ink,var(--rprint-band-ink));
+}
+.rprint-layout .rprint-banded > .rprint-band {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  color:var(--rprint-section-band,var(--rprint-student));
+  pointer-events:none;
+}
+.rprint-layout [data-report-section="tests"] {
+  --rprint-section-band:#e3effb;
+  --rprint-section-light:#eff6fc;
+  --rprint-section-ink:#234d75;
+}
+.rprint-layout [data-report-section="practice"] {
+  --rprint-section-band:#e4f2e8;
+  --rprint-section-light:#f0f8f2;
+  --rprint-section-ink:#2b5544;
+}
+.rprint-layout [data-report-section="study"] {
+  --rprint-section-band:#fce9d7;
+  --rprint-section-ink:#71461f;
+}
+.rprint-layout [data-report-section="comments"] {
+  --rprint-section-band:#fff3db;
+  --rprint-section-ink:#604a2d;
+}
+.rprint-layout .reportHeading {
+  color:#fff;
+}
+.rprint-layout .reportHeading > .rprint-band {
+  color:var(--rprint-band-main);
+}
+.rprint-layout .reportHeading img {
+  left:2mm;
+  top:1mm;
+  width:15mm;
+  height:15mm;
+  filter:url(#rprint-logo-outline);
+}
+.rprint-layout :is(.studentline,.rprint-running-head) {
+  padding-inline:6pt;
+}
+.rprint-layout :is(h3:not(.sheetSection),h4) {
+  padding-inline:4pt;
+}
+.rprint-layout .sheetSection {
+  border-left-color:var(--rprint-section-ink,var(--rprint-band-ink));
+}
+.rprint-layout :is(th,.rprint-running-head) > .rprint-band {
+  color:var(--rprint-section-light,var(--rprint-student));
+}
+
+/* Use the sidebar blue for chapter bands, and leave tables on the paper. */
+.rprint-layout .rprint-banded:is(.sheetSection,.rprint-major,.rprint-running-head) {
+  color:#fff;
+}
+.rprint-layout .rprint-banded:is(.sheetSection,.rprint-major,.rprint-running-head) > .rprint-band {
+  color:var(--rprint-band-main);
+}
+.rprint-layout .rprint-banded.sheetSection {
+  border-left-color:var(--rprint-band-main);
+}
+.rprint-layout thead th.rprint-banded {
+  color:var(--rprint-band-main);
+  border-top-color:var(--rprint-band-main);
+  border-bottom-color:var(--rprint-band-main);
+}
+.rprint-layout thead th > .rprint-band {
+  display:none;
+}

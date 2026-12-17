@@ -327,7 +327,7 @@
     limit as liteLimit,
     getDocs as getLiteDocs
   } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-lite.js";
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
   import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject, getMetadata } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
   import { deleteMessageWithPdf } from "./message-deletion.js?v=20261110";
 
@@ -470,16 +470,23 @@ function activityKind(r){
  if(/^(?:問\s*\d+|第\s*\d+\s*問|答えを確認|解答を確認|やり直し|再解答)/.test(act))return 'answer'
  if(/^(?:単元完了|学習完了|テスト完了)(?:\s*\(.*\))?$/.test(act)||/^10問テスト\s*\(\s*\d+\s*点.*\)$/.test(act))return 'complete'
  if(r.source==='shigaku-mystudy-video'&&act==='視聴')return 'video'
- if((r.source==='shigaku-grammar-worksheet'||r.source==='shigaku-entrance-math-worksheet')&&r.worksheetDay&&r.questionId)return 'pdf'
+ if((r.source==='shigaku-grammar-worksheet'||r.source==='shigaku-entrance-math-worksheet'||r.source==='shigaku-worksheet-round')&&r.worksheetDay&&r.questionId)return 'pdf'
  return 'other'
 }
 function countedActivities(records){
- const counted=[],worksheets=new Map()
+ const counted=[],worksheets=new Map(),completedAttempts=new Set()
  for(const r of records){
   const kind=activityKind(r)
   if(!['complete','pdf','video'].includes(kind))continue
   const row={...r,kind,subject:activitySubject(r.subject)}
-  if(kind!=='pdf'){counted.push(row);continue}
+  if(kind!=='pdf'){
+   if(kind==='complete'&&typeof r.attemptId==='string'&&r.attemptId){
+    const key=JSON.stringify([r.studentId,r.source,r.subject,r.unit,r.attemptId])
+    if(completedAttempts.has(key))continue
+    completedAttempts.add(key)
+   }
+   counted.push(row);continue
+  }
   const key=JSON.stringify([r.studentId,r.source,r.worksheetDay,r.questionId])
   const old=worksheets.get(key)
   const latest=(!old||old.timestampMs<r.timestampMs)?row:old
@@ -742,6 +749,7 @@ function renderActivities(student){
     }
     if (auth.currentUser?.uid !== user.uid) return;
     authorizedPrintUid = user.uid;
+    if (canReadDashboard()) void window.loadSocialQuestAdminData();
     printInboxStatus.textContent = 'リクプリを読み込み中…';
     stopPrintInbox = onSnapshot(collection(db, 'print_requests'), { includeMetadataChanges: true }, snapshot => {
       if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites || !canManagePrintRequests()) return;
@@ -1064,89 +1072,10 @@ function renderActivities(student){
 // ==========================================
 
 async function initDashboard(forceUpdate = false) {
+  if (!canReadDashboard()) return;
   document.getElementById('loading-view').style.display = 'block';
   document.getElementById('student-table').style.display = 'none';
   const dataSourceStatus = document.getElementById('data-source-status');
-
-  const cachedTime = localStorage.getItem('mystudy_cache_time');
-  const compatible = localStorage.getItem('mystudy_count_method') === 'unit-v1'
-    && Math.floor((Number(cachedTime)+32400000)/86400000)===Math.floor((Date.now()+32400000)/86400000);
-  const cachedMap = localStorage.getItem('mystudy_student_map');
-  const cachedRec = localStorage.getItem('mystudy_recent_records');
-
-  // ========================================
-  // 保存データを先に表示し、その後必ずサーバーを確認する
-  // ========================================
-  if (
-    !forceUpdate && compatible &&
-    cachedTime &&
-    cachedMap &&
-    cachedRec
-  ) {
-    try {
-      const oldStudentMap = JSON.parse(cachedMap);
-      const oldRecentRecords = JSON.parse(cachedRec);
-
-      // ★ 登録済み生徒だけを残す
-      const studentMap = {};
-
-      REGISTERED_STUDENTS.forEach(id => {
-        if (oldStudentMap[id]) {
-          studentMap[id] = oldStudentMap[id];
-        } else {
-          studentMap[id] = {
-            id: id,
-            count7: 0,
-            count30: 0,
-            lastActiveMs: null,
-            subjects: {}
-          };
-        }
-      });
-
-      // ★ 未登録studentIdの履歴もキャッシュから除外
-      allRecentRecords = oldRecentRecords
-        .map(record => ({
-          ...record,
-          studentId: normalizeStudentId(record.studentId)
-        }))
-        .filter(record =>
-          REGISTERED_STUDENTS.includes(record.studentId)
-        );
-
-      // 整理済みキャッシュを保存し直す
-      localStorage.setItem(
-        'mystudy_student_map',
-        JSON.stringify(studentMap)
-      );
-
-      localStorage.setItem(
-        'mystudy_recent_records',
-        JSON.stringify(allRecentRecords)
-      );
-
-      const dateObj = new Date(parseInt(cachedTime));
-
-      document.getElementById('last-update-time').textContent =
-        dateObj.toLocaleTimeString('ja-JP');
-
-      const studentList = Object.values(studentMap);
-      sortAndRender(studentList, 'count7');
-
-      document.getElementById('loading-view').style.display = 'none';
-      document.getElementById('student-table').style.display = 'table';
-      dataSourceStatus.textContent =
-        "保存データを表示中・Firebaseの最新データを確認中...";
-      dataSourceStatus.className = 'data-source-status warning';
-
-    } catch (e) {
-      console.warn("キャッシュ読み込み失敗。Firebaseから再取得します。", e);
-
-      localStorage.removeItem('mystudy_cache_time');
-      localStorage.removeItem('mystudy_student_map');
-      localStorage.removeItem('mystudy_recent_records');
-    }
-  }
 
   document.getElementById('loading-view').textContent =
     "⏳ Firebaseから最新データを集計中...";
@@ -1163,6 +1092,8 @@ async function initDashboard(forceUpdate = false) {
 // ==========================================
 
 async function fetchFromFirebaseAndAggregate() {
+  if (!canReadDashboard()) return;
+  const run = assignedDashboard.revision;
   const updateButton = document.getElementById('force-update-btn');
   const dataSourceStatus = document.getElementById('data-source-status');
   const originalButtonText = updateButton.textContent;
@@ -1178,15 +1109,15 @@ async function fetchFromFirebaseAndAggregate() {
     const todayStart=Math.floor((now.getTime()+32400000)/86400000)*86400000-32400000;
     const thirtyDaysAgo=new Date(todayStart-29*86400000);
     const sevenDaysAgo=new Date(todayStart-6*86400000);
-    const q = query(
-      collection(db, "learning_records"),
-      where("timestamp", ">=", thirtyDaysAgo)
-    );
-
-    // 「最新」の場合はFirestore内部キャッシュに逃げず、サーバー取得を保証する
-    const querySnapshot = await getDocsFromServerWithRetry(q, "学習状況");
-
-
+    const allowed = [...assignedDashboard.ids];
+    const groups = [];
+    for (let offset=0;offset<allowed.length;offset+=30) groups.push(allowed.slice(offset,offset+30));
+    const snapshots = await Promise.all(groups.map(ids=>getDocsFromServerWithRetry(query(
+      collection(db,'learning_records'), where('studentId','in',ids), where('timestamp','>=',thirtyDaysAgo)
+    ),'学習状況')));
+    if (assignedDashboard.revision !== run || !canReadDashboard()) return;
+    const docs = snapshots.flatMap(snapshot=>snapshot.docs);
+    const querySnapshot = { forEach: visitor => docs.forEach(visitor), size: docs.length, empty: !docs.length };
     const records = [];
     const studentMap = {};
 
@@ -1195,7 +1126,7 @@ async function fetchFromFirebaseAndAggregate() {
     // 正式登録されている生徒だけを初期登録
     // ========================================
 
-    REGISTERED_STUDENTS.forEach(id => {
+    [...new Set(allowed.map(normalizeStudentId))].filter(id=>REGISTERED_STUDENTS.includes(id)).forEach(id => {
 
       studentMap[id] = {
         id: id,
@@ -1305,6 +1236,7 @@ async function fetchFromFirebaseAndAggregate() {
           data.duration,
 
         source: data.source,
+        attemptId: data.attemptId,
         worksheetDay: data.worksheetDay,
         questionId: data.questionId,
         action: data.action,
@@ -1379,11 +1311,7 @@ async function fetchFromFirebaseAndAggregate() {
 
     const nowMs = now.getTime();
     try {
-      localStorage.removeItem('mystudy_count_method');
-      localStorage.setItem('mystudy_cache_time', String(nowMs));
-      localStorage.setItem('mystudy_student_map', JSON.stringify(studentMap));
-      localStorage.setItem('mystudy_recent_records', JSON.stringify(allRecentRecords));
-      localStorage.setItem('mystudy_count_method','unit-v1');
+      // 学習履歴はログイン中のメモリにだけ保持する。
     } catch { /* Storage can be full. Keep showing the fresh, in-memory data. */ }
     const dateObj =
       new Date(nowMs);
@@ -1458,10 +1386,10 @@ function sortAndRender(
   asc = false
 ) {
 
-  // 念のため、ここでも登録生徒だけに限定
-  list = list.filter(student =>
-    REGISTERED_STUDENTS.includes(student.id)
-  );
+  if (!canReadDashboard()) return;
+  const assigned = new Set([...assignedDashboard.ids].map(normalizeStudentId));
+  list = list.filter(student => assigned.has(student.id) && REGISTERED_STUDENTS.includes(student.id));
+  dashboardStudents.clear();
 
 
   list.sort(
@@ -1671,6 +1599,7 @@ async function deleteRecordsOlderThanTwoMonths({
   protectedMessage,
   afterDelete
 }) {
+  if (!canReadDashboard() || authorizedPrintUid !== auth.currentUser?.uid) return;
   const deleteButton = document.getElementById(buttonId);
   if (!deleteButton) return;
 
@@ -1682,13 +1611,19 @@ async function deleteRecordsOlderThanTwoMonths({
   deleteButton.textContent = '確認中...';
 
   try {
-    const recordsQuery = query(
-      collection(db, collectionName),
-      where('timestamp', '<', keepFrom)
-    );
-
-    const recordsSnapshot = await getDocs(recordsQuery);
-    const deleteCount = recordsSnapshot.size;
+    const criteria = where('timestamp', '<', keepFrom);
+    const target = collection(db, collectionName);
+    const revision = assignedDashboard.revision;
+    const scopes = [];
+    const allowed = [...assignedDashboard.ids];
+    for (let offset=0; offset<allowed.length; offset+=30) scopes.push(allowed.slice(offset,offset+30));
+    const queries = collectionName === 'learning_records'
+      ? scopes.map(ids=>query(target,where('studentId','in',ids),criteria))
+      : [query(target,criteria)];
+    const snapshots = await Promise.all(queries.map(request=>getDocsFromServer(request)));
+    if (revision !== assignedDashboard.revision || !canReadDashboard()) return;
+    const targetDocuments = snapshots.flatMap(snapshot=>snapshot.docs);
+    const deleteCount = targetDocuments.length;
 
     if (deleteCount === 0) {
       alert(
@@ -1710,7 +1645,7 @@ async function deleteRecordsOlderThanTwoMonths({
 
     // Firestoreの一括書き込み上限に余裕を持たせ、400件ずつ削除する
     const batchSize = 400;
-    const targetDocuments = recordsSnapshot.docs;
+    if (revision !== assignedDashboard.revision || !canReadDashboard()) return;
 
     for (
       let startIndex = 0;
@@ -1781,6 +1716,7 @@ document.getElementById(
   window.onclick = (event) => { if (event.target == modal) modal.style.display = "none"; }
 
   function openStudentModal(student, studentName) {
+    if (!canReadDashboard() || ![...assignedDashboard.ids].some(id=>normalizeStudentId(id)===student.id)) return;
     currentModalStudentId = student.id; 
     selectPrintReply(null);
     document.getElementById('print-action-status').textContent = '';
@@ -1928,7 +1864,55 @@ document.getElementById(
 // 初回起動
 // ==========================================
 
-const initialDashboardLoad = initDashboard(false);
+const assignedDashboard = { ids: new Set(), uid: '', revision: 0 };
+const dashboardStatus = document.getElementById('data-source-status');
+function clearDashboard() {
+  for (const key of ['mystudy_cache_time','mystudy_student_map','mystudy_recent_records','mystudy_count_method']) localStorage.removeItem(key);
+  allRecentRecords = [];
+  dashboardStudents.clear();
+  document.getElementById('student-table').style.display = 'none';
+  const modal = document.getElementById('student-modal');
+  modal.style.display = 'none';
+  currentModalStudentId = '';
+  for (const id of ['student-list','modal-recent-list','count-breakdown','count-repeats','count-answers','modal-subjects-container','social-logs-tbody','social-summary-tbody']) document.getElementById(id)?.replaceChildren();
+  document.getElementById('loading-view').textContent = '講師アカウントでログインしてください。';
+}
+const dashboardLogin = document.createElement('p');
+const dashboardLogout = document.createElement('button');
+dashboardLogout.type = 'button';
+dashboardLogout.textContent = '管理画面からログアウト';
+dashboardLogout.hidden = true;
+dashboardLogout.addEventListener('click', () => void signOut(auth));
+const dashboardLoginLink = document.createElement('a');
+dashboardLoginLink.href = '#pdf-auth-panel';
+dashboardLoginLink.textContent = '講師ログインへ';
+dashboardLogin.append(dashboardLoginLink,' ',dashboardLogout);
+dashboardStatus.after(dashboardLogin);
+function canReadDashboard() {
+  return assignedDashboard.uid && assignedDashboard.uid === auth.currentUser?.uid;
+}
+onAuthStateChanged(auth, async user => {
+  const run = ++assignedDashboard.revision;
+  assignedDashboard.uid = '';
+  assignedDashboard.ids.clear();
+  clearDashboard();
+  dashboardLogout.hidden = !user;
+  if (!user) return;
+  dashboardStatus.textContent = '担当範囲を確認中…';
+  try {
+    const membership = await getDocFromServer(doc(db,'mysta_staff_access',user.uid));
+    if (assignedDashboard.revision !== run || auth.currentUser?.uid !== user.uid) return;
+    const scope = membership.data();
+    if (scope?.active !== true || !Array.isArray(scope.studentIds)) throw Error('Scope not assigned');
+    assignedDashboard.ids = new Set(scope.studentIds.filter(id=>typeof id==='string'));
+    assignedDashboard.uid = user.uid;
+    await initDashboard(true);
+    if (assignedDashboard.uid === authorizedPrintUid) void window.loadSocialQuestAdminData();
+  } catch {
+    if (assignedDashboard.revision === run) dashboardStatus.textContent = '講師の担当範囲を確認できません。';
+  }
+});
+
 
 // ==========================================
 // 社会クエスト管理用データ取得・描画・削除機能
@@ -1956,7 +1940,7 @@ function renderSocialStudent(rawId) {
     <span class="student-id-sub">${escapeText(displayId || 'ID不明')}</span>`;
 }
 
-async function loadSocialLogs() {
+async function loadSocialLogs(run) {
   const tbody = document.getElementById("social-logs-tbody");
   if (!tbody) return 0;
 
@@ -1968,6 +1952,8 @@ async function loadSocialLogs() {
     ),
     "社会クエスト解答ログ"
   );
+
+  if (run !== assignedDashboard.revision || !canReadDashboard()) return 0;
 
   if (snap.empty) {
     tbody.innerHTML = `<tr><td colspan="5" style="padding: 16px; text-align: center; color: #94A3B8;">該当する学習ログはありません。</td></tr>`;
@@ -2007,7 +1993,7 @@ async function loadSocialLogs() {
   return snap.size;
 }
 
-async function loadSocialSummary() {
+async function loadSocialSummary(run) {
   const tbody = document.getElementById("social-summary-tbody");
   if (!tbody) return 0;
 
@@ -2015,6 +2001,8 @@ async function loadSocialSummary() {
     liteCollection(socialReadDb, "quest_progress"),
     "社会クエスト進捗"
   );
+
+  if (run !== assignedDashboard.revision || !canReadDashboard()) return 0;
 
   if (snap.empty) {
     tbody.innerHTML = `<tr><td colspan="5" style="padding: 16px; text-align: center; color: #94A3B8;">進行データがありません。</td></tr>`;
@@ -2058,7 +2046,8 @@ function showInitialSocialLoadError(tbodyId, columns, message) {
 }
 
 window.loadSocialQuestAdminData = async function() {
-  if (socialRefreshInProgress) return;
+  if (socialRefreshInProgress || !canReadDashboard() || authorizedPrintUid !== auth.currentUser?.uid) return;
+  const run = assignedDashboard.revision;
 
   const button = document.getElementById("social-refresh-btn");
   const status = document.getElementById("social-refresh-status");
@@ -2089,7 +2078,7 @@ window.loadSocialQuestAdminData = async function() {
     // Safariで複数のlong polling接続が競合しないよう、1件ずつ順番に取得する。
     if (status) status.textContent = "解答ログを取得中...";
     try {
-      logsCount = await loadSocialLogs();
+      logsCount = await loadSocialLogs(run);
     } catch (error) {
       logsError = error;
       console.error("Social Quest logs load error:", error);
@@ -2106,7 +2095,7 @@ window.loadSocialQuestAdminData = async function() {
         : `解答ログ${logsCount}件を取得しました。進捗データを確認中...`;
     }
     try {
-      summaryCount = await loadSocialSummary();
+      summaryCount = await loadSocialSummary(run);
     } catch (error) {
       summaryError = error;
       console.error("Social Quest summary load error:", error);
@@ -2117,6 +2106,7 @@ window.loadSocialQuestAdminData = async function() {
       );
     }
 
+    if (run !== assignedDashboard.revision || !canReadDashboard()) return;
     const refreshedAt = new Date().toLocaleString("ja-JP", {
       timeZone: "Asia/Tokyo",
       month: "2-digit",
@@ -2199,13 +2189,6 @@ window.switchSocialTab = function(tab) {
   }
 };
 
-initialDashboardLoad.then(
-  () => window.loadSocialQuestAdminData(),
-  error => {
-    console.error("Initial dashboard load error:", error);
-    return window.loadSocialQuestAdminData();
-  }
-);
 
 setInterval(() => {
   window.loadSocialQuestAdminData();

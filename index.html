@@ -270,6 +270,63 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 .pdf-card .card-title, .pdf-card .card-desc { display: block; }
 .pdf-card .card-title { overflow-wrap: anywhere; }
 .pdf-card:disabled { cursor: progress; }
+.pdf-card.pending-card:disabled {
+  cursor: default;
+  opacity: 1;
+  background: var(--white);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: inset 3px 0 0 var(--subject-line), 0 2px 12px var(--card-shadow);
+}
+.pending-card .card-body { min-height: 3.2em; justify-content: center; }
+.pending-card .card-badge { background: #f2f4f6; border-color: #d4dbe1; color: #667583; }
+.card-choices { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.card-choice {
+  appearance: none; border: 1px solid #bfd8d4; border-radius: 999px; background: #f4fbfa;
+  color: #075e57; cursor: pointer; font: inherit; font-size: .73rem; font-weight: 700;
+  line-height: 1.25; padding: 6px 10px; text-decoration: none;
+}
+.card-choice:hover, .card-choice:focus-visible { background: #e1f4f1; outline: 2px solid #70bdb4; outline-offset: 2px; }
+#round-dialog {
+  width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px);
+  margin: auto; padding: 22px; border: 1px solid var(--border); border-radius: 16px;
+  color: var(--text); background: var(--white); box-shadow: 0 12px 36px var(--card-shadow);
+}
+#round-dialog::backdrop { background: rgba(26,46,74,.45); }
+#round-dialog h2 { margin: 0 0 14px; color: var(--navy); font-size: 1.2rem; }
+#round-dialog p { margin: 12px 0; }
+#round-dialog label { display: grid; gap: 6px; color: var(--sub); font-size: .86rem; font-weight: 700; }
+#round-dialog select {
+  width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #cedced;
+  border-radius: 8px; color: var(--text); background: var(--white); font: inherit;
+}
+#round-dialog form { margin-top: 14px; }
+#round-dialog { box-sizing: border-box; overflow-y: auto; }
+#round-status { color: var(--sub); font-size: .88rem; }
+#round-status:empty { display: none; }
+#round-bundle {
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+  display: grid; justify-items: start; gap: 5px;
+}
+#round-bundle[hidden], #round-bundle-actions[hidden] { display: none; }
+#round-dialog .round-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#round-dialog .round-options p { margin: 5px 0 0; min-width: 0; }
+#round-bundle-title { color: var(--navy); font-size: .93rem; }
+#round-bundle-actions { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+#round-bundle-open, #round-bundle-link {
+  display: inline-block; max-width: 100%; box-sizing: border-box;
+  border-radius: 8px; padding: 9px 13px; color: white; background: #225580;
+  font-size: .88rem; font-weight: 700; text-decoration: none; overflow-wrap: anywhere;
+}
+#round-bundle-open:hover { background: #174368; }
+#round-bundle-link { background: #ecf2f9; color: #19466c; border: 1px solid #c6d7e8; }
+#round-bundle-link:hover { background: #e0ebf7; }
+#round-bundle-open:focus-visible, #round-bundle-link:focus-visible { outline: 2px solid #225580; outline-offset: 3px; }
+#round-bundle-info, #round-english-note { color: var(--sub); font-size: .82rem; }
+@media (max-width: 440px) {
+  #round-dialog { padding: 15px; }
+  #round-bundle-actions { width: 100%; }
+}
 #entrance-math-dialog {
   width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px);
   margin: auto; padding: 20px; border: 1px solid var(--border); border-radius: 16px;
@@ -444,16 +501,19 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       <span class="card-badge badge-ready">● Ready</span>
       <div class="card-arrow">›</div>
     </a>
-    <a class="card" id="grammar-print-practice-link" href="./grammar-print-practice-student.html">
+    <div class="card" id="grammar-print-practice-link">
       <div class="card-icon" aria-hidden="true">📄</div>
       <div class="card-body">
         <div class="card-title"><span class="card-fragment">中学英文法</span> <span class="card-fragment">プリント演習</span></div>
         <div class="card-title-en"><span class="card-fragment" lang="en">Grammar Worksheets</span> <span class="card-grade">中1〜中3</span></div>
         <div class="card-desc"><span class="card-fragment">全84単元</span> <span class="card-fragment">問題プリント</span></div>
+        <div class="card-choices" aria-label="中学英文法プリント演習の種類">
+          <a class="card-choice" href="./grammar-print-practice-student.html">単元別（従来の84単元）</a>
+          <button class="card-choice" type="button" id="grammar-round-open">演習回別（252回）</button>
+        </div>
       </div>
       <span class="card-badge">PDF</span>
-      <div class="card-arrow" aria-hidden="true">›</div>
-    </a>
+    </div>
   </div>
 
   <div class="paired-subjects">
@@ -472,7 +532,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
         <span class="card-badge badge-ready">● Ready</span>
         <div class="card-arrow">›</div>
       </a>
-      <button type="button" class="card pdf-card" id="entrance-math-pdf" aria-haspopup="dialog" aria-controls="entrance-math-dialog">
+      <div class="card pdf-card" id="entrance-math-card">
         <span class="card-icon" aria-hidden="true">📄</span>
         <span class="card-body">
           <span class="card-title">
@@ -480,10 +540,13 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
             <span class="card-line">小問集合 完全攻略</span>
           </span>
           <span class="card-desc">中3・問題編 全340問</span>
+          <span class="card-choices" aria-label="高校入試数学 計算・小問集合の種類">
+            <button class="card-choice" type="button" id="entrance-math-pdf" aria-haspopup="dialog" aria-controls="entrance-math-dialog">従来版（全340問）</button>
+            <button class="card-choice" type="button" id="math-round-open">演習回別（22回）</button>
+          </span>
         </span>
         <span class="card-badge">PDF</span>
-        <span class="card-arrow" aria-hidden="true">›</span>
-      </button>
+      </div>
     </div>
 
     <!-- 社会（一問一答 ＋ 社会クエスト） -->
@@ -558,6 +621,31 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   </div>
 </div>
 
+<dialog id="round-dialog" aria-labelledby="round-heading">
+  <h2 id="round-heading">演習回別プリント</h2>
+  <div class="round-options">
+    <p><label>分野・学年 <select id="round-field"></select></label></p>
+    <p><label>問題数 <select id="round-count"><option value="">すべて</option></select></label></p>
+  </div>
+  <p><label>演習回 <select id="round-unit" style="max-width:100%"></select></label></p>
+  <div class="entrance-math-actions">
+    <button type="button" id="round-load">問題PDFを準備</button>
+    <a id="round-preview" hidden target="_blank" rel="noopener">PDFを開く</a>
+    <a id="round-save" hidden>PDFを保存</a>
+  </div>
+  <p id="round-status" role="status"></p>
+  <section id="round-bundle" aria-labelledby="round-bundle-title" hidden>
+    <strong id="round-bundle-title"></strong>
+    <button id="round-bundle-load" type="button">全回PDFを準備</button>
+    <div id="round-bundle-actions" hidden>
+      <a id="round-bundle-open" target="_blank" rel="noopener" aria-describedby="round-bundle-info">全回PDFを開く・印刷</a>
+      <a id="round-bundle-link" aria-describedby="round-bundle-info">全回PDFを保存</a>
+    </div>
+    <small id="round-bundle-info"></small>
+    <small id="round-bundle-status" role="status"></small>
+  </section>
+  <form method="dialog"><button>戻る</button></form>
+</dialog>
 <dialog id="entrance-math-dialog" aria-labelledby="entrance-math-title">
   <header class="entrance-math-heading">
     <h2 id="entrance-math-title">高校入試数学 計算・小問集合完全攻略</h2>
@@ -592,6 +680,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 <div id="entrance-math-print-pages" aria-hidden="true"></div>
 <style id="entrance-math-print-size"></style>
 
+<script src="./worksheet-rounds.js"></script>
 <script type="module">
   import { STUDENT_RECORDS } from "./student-roster.js";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -636,6 +725,207 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 
   let currentStudentId = "";
   const socialQuestLink = document.getElementById('social-quest-link');
+
+  const roundDialog = document.getElementById('round-dialog');
+  const roundField = document.getElementById('round-field');
+  const roundCount = document.getElementById('round-count');
+  const roundUnit = document.getElementById('round-unit');
+  const roundLoad = document.getElementById('round-load');
+  const roundStatus = document.getElementById('round-status');
+  const roundPreview = document.getElementById('round-preview');
+  const roundSave = document.getElementById('round-save');
+  let visibleRounds = [], roundUrl, roundVersion = 0;
+  let selectedRound;
+  const savedRoundActivity = new Set();
+  const pendingRoundActivity = new Set();
+  function clearRound() {
+    roundVersion++;
+    selectedRound = undefined;
+    if (roundUrl) URL.revokeObjectURL(roundUrl);
+    roundUrl = undefined;
+    for (const link of [roundPreview, roundSave]) {
+      link.hidden = true;
+      link.removeAttribute('href');
+    }
+    roundStatus.textContent = '';
+    roundLoad.disabled = false;
+  }
+  function filterRounds() {
+    clearRound();
+    roundUnit.replaceChildren(...visibleRounds.filter(item => item.field === roundField.value
+      && (!roundCount.value || item.count === Number(roundCount.value)))
+      .map(item => new Option(`${item.title}（${item.count}問${item.max && item.max !== item.count ? `・${item.max}点` : ''}）`, item.id)));
+  }
+  function refreshRoundCounts() {
+    const counts = [...new Set(visibleRounds.filter(row => row.field === roundField.value).map(row => row.count))];
+    counts.sort((a, b) => a - b);
+    roundCount.replaceChildren(new Option('すべて', ''), ...counts.map(count => new Option(count + '問', String(count))));
+    filterRounds();
+  }
+  roundField.onchange = refreshRoundCounts;
+  roundCount.onchange = filterRounds;
+  roundUnit.onchange = clearRound;
+  roundDialog.addEventListener('close', () => { clearRound(); clearBundle(); });
+  function worksheetUser() {
+    const user = auth.currentUser;
+    const email = user?.email?.trim().toLowerCase();
+    return email && Object.hasOwn(STUDENT_RECORDS, email) ? user : null;
+  }
+  const bundleLoad = document.getElementById('round-bundle-load');
+  const bundleActions = document.getElementById('round-bundle-actions');
+  const bundleOpen = document.getElementById('round-bundle-open');
+  const bundleSave = document.getElementById('round-bundle-link');
+  const bundleStatus = document.getElementById('round-bundle-status');
+  let bundleUrl;
+  let bundleVersion = 0;
+  function clearBundle() {
+    bundleVersion++;
+    if (bundleUrl) URL.revokeObjectURL(bundleUrl);
+    bundleUrl = undefined;
+    bundleLoad.disabled = false;
+    bundleLoad.hidden = false;
+    bundleActions.hidden = true;
+    bundleOpen.removeAttribute('href');
+    bundleSave.removeAttribute('href');
+    bundleStatus.textContent = '';
+  }
+  async function worksheetBlob(path) {
+    const pdf = await getBlob(ref(storage, path), 15 * 1024 * 1024);
+    if (await pdf.slice(0, 5).text() !== '%PDF-') throw Error('PDFを確認できません。');
+    return pdf.type === 'application/pdf' ? pdf : pdf.slice(0, pdf.size, 'application/pdf');
+  }
+  bundleLoad.addEventListener('click', async () => {
+    const user = worksheetUser();
+    const bundle = WORKSHEET_BUNDLES[roundDialog.dataset.subject];
+    if (!user || !bundle) return;
+    const version = ++bundleVersion;
+    bundleLoad.disabled = true;
+    bundleStatus.textContent = '全回PDFを読み込み中…';
+    try {
+      const pdf = await worksheetBlob(bundle.path);
+      if (version !== bundleVersion || worksheetUser()?.uid !== user.uid || !roundDialog.open) return;
+      bundleUrl = URL.createObjectURL(pdf);
+      bundleOpen.href = bundleSave.href = bundleUrl;
+      bundleSave.download = bundle.download;
+      bundleActions.hidden = false;
+      bundleLoad.hidden = true;
+      bundleStatus.textContent = '全回PDFを開くか、保存できます。';
+    } catch {
+      if (version === bundleVersion) bundleStatus.textContent = '全回PDFを取得できませんでした。';
+    } finally {
+      if (version === bundleVersion) bundleLoad.disabled = false;
+    }
+  });
+  roundLoad.addEventListener('click', async () => {
+    const user = worksheetUser();
+    const item = visibleRounds.find(row => row.id === roundUnit.value);
+    if (!user || !item) return;
+    clearRound();
+    const version = roundVersion;
+    roundLoad.disabled = true;
+    roundStatus.textContent = '問題PDFを読み込み中…';
+    try {
+      const pdf = await worksheetBlob(item.path);
+      if (version !== roundVersion || worksheetUser()?.uid !== user.uid || !roundDialog.open) return;
+      roundUrl = URL.createObjectURL(pdf);
+      selectedRound = item;
+      roundPreview.href = roundSave.href = roundUrl;
+      roundSave.download = item.title.replaceAll('/', '・') + '_問題.pdf';
+      roundPreview.hidden = roundSave.hidden = false;
+      roundStatus.textContent = '開いたPDFから印刷できます。';
+    } catch {
+      if (version === roundVersion) roundStatus.textContent = '問題PDFを取得できませんでした。';
+    } finally {
+      if (version === roundVersion) roundLoad.disabled = false;
+    }
+  });
+  async function recordRoundActivity(action) {
+    const user = worksheetUser();
+    const item = selectedRound;
+    if (!user || !item) return;
+    const worksheetDay = japanDay.format(new Date());
+    const id = 'worksheet_round_' + user.uid + '_' + worksheetDay + '_' + item.id + '_' + (action === 'PDFを開いた' ? 'open' : 'save');
+    if (savedRoundActivity.has(id) || pendingRoundActivity.has(id)) return;
+    pendingRoundActivity.add(id);
+    try {
+      await setDoc(doc(db, 'learning_records', id), {
+        uid: user.uid, studentId: user.email.trim().toLowerCase(),
+        subject: {英:'英語',数:'数学',社:'社会',理:'理科',国:'国語'}[item.subject],
+        unit: '【演習回別プリント】' + item.title, questionId: item.id, action,
+        correct: 0, total: 0, timestamp: serverTimestamp(),
+        source: 'shigaku-worksheet-round', worksheetDay,
+      });
+      savedRoundActivity.add(id);
+    } catch (error) {
+      console.warn('演習回別PDFの履歴を保存できませんでした。', error?.code || error?.name);
+    } finally {
+      pendingRoundActivity.delete(id);
+    }
+  }
+  roundPreview.addEventListener('click', () => { void recordRoundActivity('PDFを開いた'); });
+  roundSave.addEventListener('click', () => { void recordRoundActivity('PDF保存を選択'); });
+  const rounds = globalThis.WORKSHEET_ROUNDS || [];
+  const roundCardSpecs = [
+    {subject:'英',cardId:'grammar-print-practice-link',name:'中学英語長文プリント',pending:true},
+    {subject:'数',cardId:'entrance-math-card',name:'高校入試数学関数と図形プリント',pending:true},
+    {subject:'社',cardId:'social-quest-link',name:'高校入試社会',fields:'地理・歴史・公民・総合・模試'},
+    {subject:'理',name:'高校入試理科',fields:'物理・化学・生物・地学・総合'},
+    {subject:'国',name:'高校入試国語',fields:'読解・模擬テスト'},
+  ];
+  for (const {subject, cardId, name, fields, pending} of roundCardSpecs) {
+    const card = cardId ? document.getElementById(cardId) : null;
+    if (pending) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'card pdf-card pending-card';
+      button.disabled = true;
+      button.setAttribute('aria-disabled', 'true');
+      button.innerHTML = '<span class="card-body"><span class="card-title">'+name+'</span></span>'+
+        '<span class="card-badge">準備中</span>';
+      card.after(button);
+      continue;
+    }
+    if (!rounds.some(item => item.subject === subject)) continue;
+    const subjectRounds = rounds.filter(item => item.subject === subject);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'card pdf-card';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', 'round-dialog');
+    button.innerHTML = '<span class="card-icon" aria-hidden="true">📄</span>'+
+      '<span class="card-body"><span class="card-title">'+name+' 演習回別プリント</span>'+
+      '<span class="card-title-en" lang="en">Worksheet Rounds</span>'+
+      '<span class="card-desc"><span class="card-line">'+fields+'</span>'+
+      '<span class="card-line">全'+subjectRounds.length+'回・'+subjectRounds.reduce((sum,item)=>sum+item.count,0)+'問</span></span></span>'+
+      '<span class="card-badge">PDF</span><span class="card-arrow" aria-hidden="true">›</span>';
+    button.onclick = () => {
+      if (!worksheetUser()) return;
+      openRoundDialog(subject, name);
+    };
+    if(card) card.after(button);
+    else document.querySelector(subject==='理'?'[data-subject="science"]':'[data-subject="japanese"]').append(button);
+  }
+  function openRoundDialog(subject, name) {
+    if (!worksheetUser()) return;
+    clearBundle();
+    visibleRounds = rounds.filter(item => item.subject === subject);
+    if (!visibleRounds.length) return;
+    const bundle = globalThis.WORKSHEET_BUNDLES?.[subject];
+    const bundlePanel = document.getElementById('round-bundle');
+    bundlePanel.hidden = !bundle;
+    if (bundle) {
+      document.getElementById('round-bundle-title').textContent = `${bundle.label} 全${bundle.counts}回（PDF 1本）`;
+      document.getElementById('round-bundle-info').textContent =
+        `${bundle.pages}ページ・約${(bundle.size / 1000000).toFixed(1)} MB。PDFを開いたタブで ⌘P。`;
+    }
+    roundDialog.dataset.subject = subject;
+    roundDialog.querySelector('#round-heading').textContent = name + ' 演習回別プリント';
+    roundField.replaceChildren(...[...new Set(visibleRounds.map(item => item.field))].map(field => new Option(field, field)));
+    refreshRoundCounts();
+    roundDialog.showModal();
+  }
+  document.getElementById('grammar-round-open').onclick = () => openRoundDialog('英', '中学英文法');
+  document.getElementById('math-round-open').onclick = () => openRoundDialog('数', '高校入試数学 計算・小問集合');
 
   const entranceMathPdf = document.getElementById('entrance-math-pdf');
   const entranceMathDialog = document.getElementById('entrance-math-dialog');
@@ -1328,6 +1618,9 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     const loginWrapper = document.getElementById('login-wrapper');
     const portalContent = document.getElementById('portal-content');
     resetEntranceMathPdf();
+    clearRound();
+    clearBundle();
+    if (roundDialog.open) roundDialog.close();
 
     if (loadingWrapper) loadingWrapper.style.display = 'none'; 
     requestPanel.hidden = !user?.email || !user.email.endsWith('@shigaku.local')

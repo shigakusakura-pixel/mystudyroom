@@ -1,0 +1,15 @@
+.school-mark-filters {
+  position:absolute;
+  pointer-events:none;
+}
+.brand .schoolMark {
+  display:block;
+  flex:none;
+  object-fit:contain;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+}
+:is(.nav,.cap,.kiosk,.familyTop,.school-brand-on-blue) .brand .schoolMark {
+  filter:url(#school-mark-white-outline);
+}
