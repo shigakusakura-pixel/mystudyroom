@@ -169,6 +169,14 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   margin-top: 12px; display: flex; align-items: center; gap: 10px; min-width: 0;
 }
 .section[data-subject="video"] > .section-label { margin-top: 0; }
+.card-grid .section:not([data-subject="video"]) > .card {
+  min-block-size: var(--learning-card-height, auto);
+}
+@media (min-width: 768px) {
+  .card-grid :is(.paired-subjects > .section, [data-subject="science"], [data-subject="japanese"]) > .section-label {
+    min-block-size: var(--learning-heading-height, auto);
+  }
+}
 .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
 .card { width: 100%; display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: var(--text); box-shadow: 0 2px 12px var(--card-shadow); transition: transform 0.2s; flex: 1; }
 /* 同じ教科の教材には、共通の色で細い左ラインを付ける。 */
@@ -893,6 +901,44 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     if(card) card.after(button);
     else document.querySelector(subject==='理'?'[data-subject="science"]':'[data-subject="japanese"]').append(button);
   }
+  const learningMenu = document.getElementById('learning-menu');
+  const pairedHeadingSelector = ':is(.paired-subjects > .section, [data-subject="science"], [data-subject="japanese"]) > .section-label';
+  let sizingTimer = 0;
+  let observedMenuWidth = -1;
+  function sizeLearningMenu() {
+    sizingTimer = 0;
+    if (!learningMenu.getClientRects().length) return;
+
+    const cards = learningMenu.querySelectorAll('.section:not([data-subject="video"]) > .card');
+    const pairedHeadings = learningMenu.querySelectorAll(pairedHeadingSelector);
+    learningMenu.style.removeProperty('--learning-card-height');
+    learningMenu.style.removeProperty('--learning-heading-height');
+
+    // 先に全ての自然な高さを読み、最後に共通の寸法を適用する。
+    const tallest = elements => Math.ceil(Math.max(0, ...Array.from(elements, el => el.getBoundingClientRect().height)));
+    const cardHeight = tallest(cards);
+    const headingHeight = tallest(pairedHeadings);
+    learningMenu.style.setProperty('--learning-card-height', cardHeight + 'px');
+    learningMenu.style.setProperty('--learning-heading-height', headingHeight + 'px');
+  }
+
+  function scheduleLearningMenuSize() {
+    if (!sizingTimer) sizingTimer = setTimeout(sizeLearningMenu, 0);
+  }
+
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === observedMenuWidth) return;
+    observedMenuWidth = entry.contentRect.width;
+    scheduleLearningMenuSize();
+  }).observe(learningMenu);
+  new MutationObserver(scheduleLearningMenuSize).observe(learningMenu, {
+    childList: true, subtree: true, characterData: true,
+  });
+  window.addEventListener('resize', scheduleLearningMenuSize, { passive: true });
+  document.fonts?.ready.then(scheduleLearningMenuSize);
+  document.fonts?.addEventListener('loadingdone', scheduleLearningMenuSize);
+  scheduleLearningMenuSize();
+
   function openRoundDialog(subject, name) {
     if (!worksheetUser()) return;
     clearBundle();
@@ -1629,6 +1675,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 
       if (loginWrapper) loginWrapper.style.display = 'none';
       if (portalContent) portalContent.style.display = 'block';
+      scheduleLearningMenuSize();
       if (logoutBtn) logoutBtn.style.display = 'block'; 
       loadPersonalMessage(currentStudentId, user.uid);
     } else {
