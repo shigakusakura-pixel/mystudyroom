@@ -1,8 +1,8 @@
 export const STUDENT_RECORDS = {
   "student001@shigaku.local": { name: "後田 莉乃葉", grade: "grade_2" },
   "tuji@shigaku.local": { name: "辻 結香", grade: "grade_1" },
-  "student003@shigaku.local": { name: "辻 沙香", grade: "grade_3" },
-  "student004@shigaku.local": { name: "二ノ宮 愛彩", grade: "grade_3" },
+  "student003@shigaku.local": { name: "辻 紗香", grade: "grade_3" },
+  "student004@shigaku.local": { name: "二之宮 愛彩", grade: "grade_3" },
   "student005@shigaku.local": { name: "丸目 妃織", grade: "grade_3" },
   "student006@shigaku.local": { name: "久保 善光", grade: "grade_3" },
   "student007@shigaku.local": { name: "新留 らな", grade: "grade_3" },
