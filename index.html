@@ -619,6 +619,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 
 <dialog id="round-dialog" aria-labelledby="round-heading">
   <h2 id="round-heading">演習回別プリント</h2>
+  <p id="round-series-note" hidden style="font-size:.84rem;color:var(--sub)"></p>
   <div class="round-options">
     <p><label>分野・学年 <select id="round-field"></select></label></p>
     <p><label>問題数 <select id="round-count"><option value="">すべて</option></select></label></p>
@@ -792,7 +793,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   }
   bundleLoad.addEventListener('click', async () => {
     const user = worksheetUser();
-    const bundle = WORKSHEET_BUNDLES[roundDialog.dataset.subject];
+    const bundle = WORKSHEET_BUNDLES[roundDialog.dataset.bundleKey || roundDialog.dataset.subject];
     if (!user || !bundle) return;
     const version = ++bundleVersion;
     bundleLoad.disabled = true;
@@ -862,13 +863,13 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   roundSave.addEventListener('click', () => { void recordRoundActivity('PDF保存を選択'); });
   const rounds = globalThis.WORKSHEET_ROUNDS || [];
   const roundCardSpecs = [
-    {subject:'英',cardId:'grammar-print-practice-link',name:'中学英語長文プリント',pending:true},
-    {subject:'数',cardId:'entrance-math-card',name:'高校入試数学関数と図形プリント',pending:true},
+    {subject:'英',cardId:'grammar-print-practice-link',name:'高校入試英語 長文読解',fields:'物語文・説明文・会話文・資料付き',series:'engread'},
+    {subject:'数',cardId:'entrance-math-card',name:'高校入試数学 関数・図形',fields:'関数・平面図形・空間図形・規則性ほか',series:'math100'},
     {subject:'社',cardId:'social-quest-link',name:'高校入試社会',fields:'地理・歴史・公民・総合・模試'},
     {subject:'理',name:'高校入試理科',fields:'物理・化学・生物・地学・総合'},
     {subject:'国',name:'高校入試国語',fields:'読解・模擬テスト'},
   ];
-  for (const {subject, cardId, name, fields, pending} of roundCardSpecs) {
+  for (const {subject, cardId, name, fields, pending, series} of roundCardSpecs) {
     const card = cardId ? document.getElementById(cardId) : null;
     if (pending) {
       const button = document.createElement('button');
@@ -881,8 +882,8 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       card.after(button);
       continue;
     }
-    if (!rounds.some(item => item.subject === subject)) continue;
-    const subjectRounds = rounds.filter(item => item.subject === subject);
+    const subjectRounds = rounds.filter(item => item.subject === subject && (item.series || '') === (series || ''));
+    if (!subjectRounds.length) continue;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'card pdf-card';
@@ -896,7 +897,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       '<span class="card-badge">PDF</span><span class="card-arrow" aria-hidden="true">›</span>';
     button.onclick = () => {
       if (!worksheetUser()) return;
-      openRoundDialog(subject, name);
+      openRoundDialog(subject, name, series);
     };
     if(card) card.after(button);
     else document.querySelector(subject==='理'?'[data-subject="science"]':'[data-subject="japanese"]').append(button);
@@ -939,12 +940,13 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   document.fonts?.addEventListener('loadingdone', scheduleLearningMenuSize);
   scheduleLearningMenuSize();
 
-  function openRoundDialog(subject, name) {
+  function openRoundDialog(subject, name, series = '') {
     if (!worksheetUser()) return;
     clearBundle();
-    visibleRounds = rounds.filter(item => item.subject === subject);
+    visibleRounds = rounds.filter(item => item.subject === subject && (item.series || '') === series);
     if (!visibleRounds.length) return;
-    const bundle = globalThis.WORKSHEET_BUNDLES?.[subject];
+    const bundleKey = series || subject;
+    const bundle = globalThis.WORKSHEET_BUNDLES?.[bundleKey];
     const bundlePanel = document.getElementById('round-bundle');
     bundlePanel.hidden = !bundle;
     if (bundle) {
@@ -953,6 +955,12 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
         `${bundle.pages}ページ・約${(bundle.size / 1000000).toFixed(1)} MB。PDFを開いたタブで ⌘P。`;
     }
     roundDialog.dataset.subject = subject;
+    roundDialog.dataset.bundleKey = bundleKey;
+    const seriesNote = document.getElementById('round-series-note');
+    seriesNote.hidden = !series;
+    seriesNote.textContent = series === 'math100'
+      ? 'A4 1枚ごとに、そのページの小問数（3〜5問）で演習を記録します。模試も小問正解数で記録します。'
+      : series === 'engread' ? '長文1題（本文と設問を含む1〜2ページ）につき10問です。' : '';
     roundDialog.querySelector('#round-heading').textContent = name + ' 演習回別プリント';
     roundField.replaceChildren(...[...new Set(visibleRounds.map(item => item.field))].map(field => new Option(field, field)));
     refreshRoundCounts();
