@@ -300,7 +300,8 @@
 </div>
 
 <script type="module">
-  import { STUDENT_RECORDS } from "./student-roster.js";
+  import { STUDENT_RECORDS as LEGACY_STUDENT_RECORDS } from "./student-roster.js";
+  let STUDENT_RECORDS = {...LEGACY_STUDENT_RECORDS};
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import { 
     initializeFirestore,
@@ -446,7 +447,24 @@
     return `❌ ${stage}に失敗しました。${messages[code] || '接続やFirebaseの設定を確認してください。'}（${code}）`;
   }
 
-  const REGISTERED_STUDENTS = Object.keys(STUDENT_RECORDS);
+  let REGISTERED_STUDENTS = Object.keys(STUDENT_RECORDS);
+  async function refreshPrivateRoster(user) {
+    // The protected family directory is readable only by the authenticated teacher.
+    const snap=await getDocFromServer(doc(db,'shigaku_desk_v1','families'));
+    if(auth.currentUser?.uid!==user.uid)return false;
+    const directory=JSON.parse(snap.data()?.directory||'{}');
+    if(!directory||typeof directory!=='object'||Array.isArray(directory))throw Error('Directory malformed');
+    const merged=Object.assign(Object.create(null),LEGACY_STUDENT_RECORDS);
+    for(const [account,entry] of Object.entries(directory)){
+      if(!/^[a-z][a-z0-9_-]{0,63}$/.test(account)||!Array.isArray(entry)||typeof entry[1]!=='string'||typeof entry[2]!=='string')continue;
+      const email=account+'@shigaku.local';
+      if(entry[3]===false){delete merged[email];continue;}
+      merged[email]={name:entry[1],grade:({中1:"grade_1",中2:"grade_2",中3:"grade_3"})[entry[2]]||entry[2]};
+    }
+    STUDENT_RECORDS=merged;
+    REGISTERED_STUDENTS=Object.keys(merged);
+    return true;
+  }
 
   function normalizeStudentId(value) {
     if (value === null || value === undefined) return null;
@@ -1464,11 +1482,11 @@ function sortAndRender(
     tr.innerHTML = `
       <td>
         <span class="student-name-text">
-          ${studentName}
+          ${escapeText(studentName)}
         </span>
 
         <span class="student-id-sub">
-          ${student.id}
+          ${escapeText(student.id)}
         </span>
       </td>
 
@@ -1895,6 +1913,7 @@ onAuthStateChanged(auth, async user => {
   const run = ++assignedDashboard.revision;
   assignedDashboard.uid = '';
   assignedDashboard.ids.clear();
+  STUDENT_RECORDS={...LEGACY_STUDENT_RECORDS}; REGISTERED_STUDENTS=Object.keys(STUDENT_RECORDS);
   clearDashboard();
   dashboardLogout.hidden = !user;
   if (!user) return;
@@ -1904,6 +1923,7 @@ onAuthStateChanged(auth, async user => {
     if (assignedDashboard.revision !== run || auth.currentUser?.uid !== user.uid) return;
     const scope = membership.data();
     if (scope?.active !== true || !Array.isArray(scope.studentIds)) throw Error('Scope not assigned');
+    if(!await refreshPrivateRoster(user)||assignedDashboard.revision!==run)return;
     assignedDashboard.ids = new Set(scope.studentIds.filter(id=>typeof id==='string'));
     assignedDashboard.uid = user.uid;
     await initDashboard(true);

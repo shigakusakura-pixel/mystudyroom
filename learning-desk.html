@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; script-src 'self' 'sha256-4tEAWJEB9zG3EG77u0smru12jsk7JN/e4Bo1HfZcNJE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244f80"><title>志学ゼミナール 学習管理システム Ver.2.1.3</title><link rel="icon" type="image/png" href="./desk-icon.png"><link rel="apple-touch-icon" href="./desk-icon.png"><style>*{box-sizing:border-box} :root{--nav:#244f80;--ink:#152e48;--mut:#586e82;--edge:#dce5ee;--green:#067e76;--blue:#316dcb;--tint:#e3f6f2;--bg:#f3f6fa;--side:258px}body{margin:0;color:var(--ink);background:var(--bg);font:13pt/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #cfdae5;border-radius:9px;font-size:calc(.94rem + 1pt);font-weight:600;line-height:1.45;padding:10px 16px;white-space:nowrap;transition:background .15s}button:hover,.btn:hover{background:#edf3f7}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #95d7d4;outline-offset:1px}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#006961}.small{font-size:calc(.88rem + 1pt);padding:7px 12px}.icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.plain,.link{background:none;border:none;padding:6px;color:var(--mut)}.link{color:var(--green)}.danger,.bad{color:#b43d36}.good{color:#2266bb;font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:calc(1.72rem + 1pt);letter-spacing:.025em;line-height:1.35}h2{font-size:calc(1.15rem + 1pt);line-height:1.55}h3{font-size:calc(1rem + 1pt)}.muted,small{color:var(--mut);font-size:calc(.88rem + 1pt);font-weight:400}.row,.between,.tools,.brand,.head,.navitem,.stat,.title{display:flex;align-items:center;gap:12px}.between,.head,.title{justify-content:space-between}.wrap,.tools{flex-wrap:wrap}.tools{gap:10px}.stack{display:grid;gap:18px;min-width:0}.fill{flex:1;min-width:0}.right{text-align:right}.center{text-align:center}.loading{padding:18vh 24px;text-align:center}.nav{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--nav);color:white;padding:27px 16px 20px;z-index:6;overflow:auto}.brand{padding:0 6px 31px;gap:10px}.brand .schoolMark{width:54px;height:54px;display:block;flex:none;border-radius:13px;object-fit:contain;background:white}.brand>div{min-width:0}.brand b{line-height:1.45}.nav .brand{padding-left:4px;padding-right:3px}.nav .brand small{margin-top:3px}.nav .brand .schoolMark{box-shadow:none}.brand b{font-size:calc(1.02rem + 1pt);letter-spacing:.03em}.brand small{font-size:calc(.8rem + 1pt);color:#dfedff;display:block;letter-spacing:.06em}.navitem{width:100%;justify-content:start;background:none;color:#f2f7ff;border:0;font-size:calc(1rem + 1pt);padding:13px 15px;font-weight:500;gap:14px;margin-bottom:5px}.navitem:hover,.navitem.add:hover{background:#2d608f;color:white}.navitem.selected{background:#336897;color:white;font-weight:700;box-shadow:inset 4px 0 #7ce8d7}.selected .icon{color:#a6f4e7}.nav hr{margin:14px 9px 20px;border:0;border-top:1px solid #53769b}.navitem.add{margin:8px 0;border:1px dashed #99b7d7;color:#edf5fd;justify-content:center;font-size:calc(.92rem + 1pt)}.spacer{flex:1;min-height:20px}.version{padding:14px 12px 0;color:#d4e5fa;border-top:1px solid #53769b;font-size:calc(.8rem + 1pt);display:flex;justify-content:space-between;align-items:center}.main{margin-left:var(--side)}.top{height:64px;background:white;border-bottom:1px solid var(--edge);padding:0 3.1vw;display:flex;align-items:center;justify-content:space-between;color:#4d647b;font-size:calc(.92rem + 1pt)}.top .row{gap:8px}.status{color:#14776e;font-size:calc(.87rem + 1pt)}.mainbox{padding:30px 3.1vw 50px;max-width:1580px;margin:auto}.head{margin:0 0 24px;gap:14px;flex-wrap:wrap}.head p{padding-top:5px}.card,.stat,.paper{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 4px #15365704;min-width:0}.card{padding:22px 24px}.grid{display:grid;gap:20px;min-width:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}.stat{padding:20px 22px;gap:15px}.badgeIcon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:var(--tint);color:var(--green)}.badgeIcon .icon{width:25px;height:25px}.blue{background:#e7f0ff;color:#2f68bc}.orange{background:#fff1e0;color:#ad600e}.purple{background:#f2eafb;color:#7749a2}.stat label{font-size:calc(.9rem + 1pt);color:var(--mut);font-weight:500}.num{line-height:1.25;font-size:calc(2rem + 1pt);font-weight:700;letter-spacing:-.02em}.num span{font-size:calc(.96rem + 1pt);font-weight:500;margin-left:6px;letter-spacing:0}.title{margin-bottom:17px;gap:10px;flex-wrap:wrap}.title h2{display:flex;align-items:center;gap:8px}.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:calc(.84rem + 1pt);font-weight:600;white-space:nowrap}.teal{color:#09756e;background:#e2f6f2}.gray{color:#526b80;background:#eef3f8}.dist{height:142px;display:flex;align-items:stretch;gap:10px;margin:25px 0 9px;border-bottom:1px solid #dbe5ee;background:repeating-linear-gradient(to top,transparent,transparent 34px,#e5ecf3 34px,#e5ecf3 35px)}.bar{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px;flex:1}.bar i{width:64%;max-width:54px;border-radius:5px 5px 0 0;background:#5e90db}.bar b{font-size:calc(.875rem + 1pt)}.axis{display:flex;text-align:center;color:var(--mut);font-size:calc(.83rem + 1pt);gap:10px}.axis span{flex:1;white-space:nowrap}.ringbox{display:flex;align-items:center;justify-content:space-evenly;min-height:200px;gap:18px}.ring{width:47%;max-width:174px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.ring>div{border-radius:50%;background:white;width:74%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column}.legend{min-width:111px;display:grid;gap:12px}.dot{border-radius:3px;width:11px;height:11px;display:inline-block;margin-right:7px}.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:calc(.94rem + 1pt)}th,td{border-bottom:1px solid #e6ecf2;padding:13px 12px}th{background:#f4f7fa;color:#4c6176;font-weight:600;font-size:calc(.87rem + 1pt)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfd}td button{font-size:calc(.91rem + 1pt)}td .link{padding:1px 0}.seg{display:inline-flex;padding:4px;background:#e9eff5;border-radius:10px;gap:3px}.seg button{border:none;padding:6px 13px;background:none;color:#53697e;font-size:calc(.88rem + 1pt)}.seg button.on{background:white;color:var(--green);box-shadow:0 1px 3px #1232}.empty{padding:34px 12px;text-align:center;color:var(--mut)}.line{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}.field{display:grid;align-content:start;gap:5px;font-size:calc(.9rem + 1pt);font-weight:600;min-width:0}.field>small{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd8e3;min-height:43px;border-radius:8px;background:white;padding:8px 11px;font-size:calc(1rem + 1pt);font-weight:400}select{appearance:none;-webkit-appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23415970' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center}input[type=checkbox]{min-height:0;width:18px;height:18px;accent-color:var(--green);vertical-align:middle}textarea{resize:vertical}.tools>input,.tools>select{width:auto;max-width:100%}.tools>.field{flex:1;min-width:135px}.tools>.wide{flex:2;min-width:185px}.filter{align-items:end;gap:16px}.note{padding:13px 16px;font-size:calc(.92rem + 1pt);background:#eff6ff;color:#365678;border-radius:9px;white-space:normal}.pillrow{display:flex;gap:8px;flex-wrap:wrap}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.scoregrid label{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--edge);padding:7px 0;font-size:calc(.94rem + 1pt)}.scoregrid input{width:108px;min-height:41px;text-align:right;padding:5px 9px}.scoregrid span{overflow-wrap:anywhere}dialog{color:var(--ink);padding:0;border:0;border-radius:16px;width:min(730px,94vw);max-height:91dvh;box-shadow:0 16px 90px #1028473a}dialog::backdrop{background:#0b203c70}dialog form{display:flex;flex-direction:column;max-height:91dvh}.modalhead,.foot{padding:17px 24px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--edge)}.foot{justify-content:end;border:0;border-top:1px solid var(--edge);flex-wrap:wrap}.content{padding:22px 24px;overflow-y:auto;min-height:0}.warn{white-space:normal;color:#ad332e;font-size:calc(.92rem + 1pt);flex:1;min-width:100px}#toast{position:fixed;bottom:24px;z-index:11;left:50%;transform:translateX(-50%);background:#12334c;color:white;border-radius:10px;padding:12px 22px;box-shadow:0 4px 20px #1233;max-width:92vw}#toast:empty,.mobile,.hidden,[hidden]{display:none!important}.bookrow{background:#f5f8fb;border-radius:12px;padding:14px}.bookrow .grid{gap:10px}.kiosk{max-width:690px;padding:4vh 18px;margin:auto}.kiosk .brand{color:var(--ink);background:var(--nav);color:white;border-radius:12px;padding:14px}.kiosk .brand small{display:none}.progress{height:7px;background:#edf1f5;border-radius:8px;overflow:hidden;min-width:85px}.progress div{height:100%;background:#15978a}.reportwrap{overflow:auto}.paper{max-width:210mm;margin:auto;padding:11mm 12mm;font:11.5pt/1.52 "Hiragino Kaku Gothic ProN",sans-serif;color:#173454}.paper h2{font:600 19pt "Hiragino Mincho ProN",serif;letter-spacing:.3em;text-align:center;border-bottom:2px solid #244769;padding-bottom:8px;margin-bottom:10px}.paper h3{background:#e8f1fa;padding:4px 9px;font-size:12pt;margin:11px 0 5px}.paper table{font-size:10pt;white-space:normal;table-layout:fixed}.paper th,.paper td{padding:3px 5px;font-size:10pt;overflow-wrap:anywhere}.paper .comment{white-space:pre-wrap;overflow-wrap:anywhere;min-height:2em}.paper footer{text-align:center;font-size:11pt;margin-top:12px;padding-top:4px;border-top:1px solid #a6b7cb}.paper .mini{font-size:10pt}.paper .grid{gap:12px}.paper .summary{padding:7px 0;border-bottom:1px solid #d1dce8}.paper .miniChart{width:100%;height:122px}.paper .detail td:nth-child(2){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://asia-northeast1-mystudy-portal.cloudfunctions.net; script-src 'self' 'sha256-OpudLgWmuUmD9QEP1Vjnxan5lMdCBOlZ8o187fmS6a0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244f80"><title>志学ゼミナール 学習管理システム Ver.2.1.4</title><link rel="icon" type="image/png" href="./desk-icon.png"><link rel="apple-touch-icon" href="./desk-icon.png"><style>*{box-sizing:border-box} :root{--nav:#244f80;--ink:#152e48;--mut:#586e82;--edge:#dce5ee;--green:#067e76;--blue:#316dcb;--tint:#e3f6f2;--bg:#f3f6fa;--side:258px}body{margin:0;color:var(--ink);background:var(--bg);font:13pt/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #cfdae5;border-radius:9px;font-size:calc(.94rem + 1pt);font-weight:600;line-height:1.45;padding:10px 16px;white-space:nowrap;transition:background .15s}button:hover,.btn:hover{background:#edf3f7}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #95d7d4;outline-offset:1px}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#006961}.small{font-size:calc(.88rem + 1pt);padding:7px 12px}.icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.plain,.link{background:none;border:none;padding:6px;color:var(--mut)}.link{color:var(--green)}.danger,.bad{color:#b43d36}.good{color:#2266bb;font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:calc(1.72rem + 1pt);letter-spacing:.025em;line-height:1.35}h2{font-size:calc(1.15rem + 1pt);line-height:1.55}h3{font-size:calc(1rem + 1pt)}.muted,small{color:var(--mut);font-size:calc(.88rem + 1pt);font-weight:400}.row,.between,.tools,.brand,.head,.navitem,.stat,.title{display:flex;align-items:center;gap:12px}.between,.head,.title{justify-content:space-between}.wrap,.tools{flex-wrap:wrap}.tools{gap:10px}.stack{display:grid;gap:18px;min-width:0}.fill{flex:1;min-width:0}.right{text-align:right}.center{text-align:center}.loading{padding:18vh 24px;text-align:center}.nav{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;background:var(--nav);color:white;padding:27px 16px 20px;z-index:6;overflow:auto}.brand{padding:0 6px 31px;gap:10px}.brand .schoolMark{width:54px;height:54px;display:block;flex:none;border-radius:13px;object-fit:contain;background:white}.brand>div{min-width:0}.brand b{line-height:1.45}.nav .brand{padding-left:4px;padding-right:3px}.nav .brand small{margin-top:3px}.nav .brand .schoolMark{box-shadow:none}.brand b{font-size:calc(1.02rem + 1pt);letter-spacing:.03em}.brand small{font-size:calc(.8rem + 1pt);color:#dfedff;display:block;letter-spacing:.06em}.navitem{width:100%;justify-content:start;background:none;color:#f2f7ff;border:0;font-size:calc(1rem + 1pt);padding:13px 15px;font-weight:500;gap:14px;margin-bottom:5px}.navitem:hover,.navitem.add:hover{background:#2d608f;color:white}.navitem.selected{background:#336897;color:white;font-weight:700;box-shadow:inset 4px 0 #7ce8d7}.selected .icon{color:#a6f4e7}.nav hr{margin:14px 9px 20px;border:0;border-top:1px solid #53769b}.navitem.add{margin:8px 0;border:1px dashed #99b7d7;color:#edf5fd;justify-content:center;font-size:calc(.92rem + 1pt)}.spacer{flex:1;min-height:20px}.version{padding:14px 12px 0;color:#d4e5fa;border-top:1px solid #53769b;font-size:calc(.8rem + 1pt);display:flex;justify-content:space-between;align-items:center}.main{margin-left:var(--side)}.top{height:64px;background:white;border-bottom:1px solid var(--edge);padding:0 3.1vw;display:flex;align-items:center;justify-content:space-between;color:#4d647b;font-size:calc(.92rem + 1pt)}.top .row{gap:8px}.status{color:#14776e;font-size:calc(.87rem + 1pt)}.mainbox{padding:30px 3.1vw 50px;max-width:1580px;margin:auto}.head{margin:0 0 24px;gap:14px;flex-wrap:wrap}.head p{padding-top:5px}.card,.stat,.paper{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 2px 4px #15365704;min-width:0}.card{padding:22px 24px}.grid{display:grid;gap:20px;min-width:0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}.stat{padding:20px 22px;gap:15px}.badgeIcon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:var(--tint);color:var(--green)}.badgeIcon .icon{width:25px;height:25px}.blue{background:#e7f0ff;color:#2f68bc}.orange{background:#fff1e0;color:#ad600e}.purple{background:#f2eafb;color:#7749a2}.stat label{font-size:calc(.9rem + 1pt);color:var(--mut);font-weight:500}.num{line-height:1.25;font-size:calc(2rem + 1pt);font-weight:700;letter-spacing:-.02em}.num span{font-size:calc(.96rem + 1pt);font-weight:500;margin-left:6px;letter-spacing:0}.title{margin-bottom:17px;gap:10px;flex-wrap:wrap}.title h2{display:flex;align-items:center;gap:8px}.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:calc(.84rem + 1pt);font-weight:600;white-space:nowrap}.teal{color:#09756e;background:#e2f6f2}.gray{color:#526b80;background:#eef3f8}.dist{height:142px;display:flex;align-items:stretch;gap:10px;margin:25px 0 9px;border-bottom:1px solid #dbe5ee;background:repeating-linear-gradient(to top,transparent,transparent 34px,#e5ecf3 34px,#e5ecf3 35px)}.bar{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px;flex:1}.bar i{width:64%;max-width:54px;border-radius:5px 5px 0 0;background:#5e90db}.bar b{font-size:calc(.875rem + 1pt)}.axis{display:flex;text-align:center;color:var(--mut);font-size:calc(.83rem + 1pt);gap:10px}.axis span{flex:1;white-space:nowrap}.ringbox{display:flex;align-items:center;justify-content:space-evenly;min-height:200px;gap:18px}.ring{width:47%;max-width:174px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.ring>div{border-radius:50%;background:white;width:74%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column}.legend{min-width:111px;display:grid;gap:12px}.dot{border-radius:3px;width:11px;height:11px;display:inline-block;margin-right:7px}.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:calc(.94rem + 1pt)}th,td{border-bottom:1px solid #e6ecf2;padding:13px 12px}th{background:#f4f7fa;color:#4c6176;font-weight:600;font-size:calc(.87rem + 1pt)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfd}td button{font-size:calc(.91rem + 1pt)}td .link{padding:1px 0}.seg{display:inline-flex;padding:4px;background:#e9eff5;border-radius:10px;gap:3px}.seg button{border:none;padding:6px 13px;background:none;color:#53697e;font-size:calc(.88rem + 1pt)}.seg button.on{background:white;color:var(--green);box-shadow:0 1px 3px #1232}.empty{padding:34px 12px;text-align:center;color:var(--mut)}.line{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}.field{display:grid;align-content:start;gap:5px;font-size:calc(.9rem + 1pt);font-weight:600;min-width:0}.field>small{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd8e3;min-height:43px;border-radius:8px;background:white;padding:8px 11px;font-size:calc(1rem + 1pt);font-weight:400}select{appearance:none;-webkit-appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23415970' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 10px center}input[type=checkbox]{min-height:0;width:18px;height:18px;accent-color:var(--green);vertical-align:middle}textarea{resize:vertical}.tools>input,.tools>select{width:auto;max-width:100%}.tools>.field{flex:1;min-width:135px}.tools>.wide{flex:2;min-width:185px}.filter{align-items:end;gap:16px}.note{padding:13px 16px;font-size:calc(.92rem + 1pt);background:#eff6ff;color:#365678;border-radius:9px;white-space:normal}.pillrow{display:flex;gap:8px;flex-wrap:wrap}.scoregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.scoregrid label{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--edge);padding:7px 0;font-size:calc(.94rem + 1pt)}.scoregrid input{width:108px;min-height:41px;text-align:right;padding:5px 9px}.scoregrid span{overflow-wrap:anywhere}dialog{color:var(--ink);padding:0;border:0;border-radius:16px;width:min(730px,94vw);max-height:91dvh;box-shadow:0 16px 90px #1028473a}dialog::backdrop{background:#0b203c70}dialog form{display:flex;flex-direction:column;max-height:91dvh}.modalhead,.foot{padding:17px 24px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--edge)}.foot{justify-content:end;border:0;border-top:1px solid var(--edge);flex-wrap:wrap}.content{padding:22px 24px;overflow-y:auto;min-height:0}.warn{white-space:normal;color:#ad332e;font-size:calc(.92rem + 1pt);flex:1;min-width:100px}#toast{position:fixed;bottom:24px;z-index:11;left:50%;transform:translateX(-50%);background:#12334c;color:white;border-radius:10px;padding:12px 22px;box-shadow:0 4px 20px #1233;max-width:92vw}#toast:empty,.mobile,.hidden,[hidden]{display:none!important}.bookrow{background:#f5f8fb;border-radius:12px;padding:14px}.bookrow .grid{gap:10px}.kiosk{max-width:690px;padding:4vh 18px;margin:auto}.kiosk .brand{color:var(--ink);background:var(--nav);color:white;border-radius:12px;padding:14px}.kiosk .brand small{display:none}.progress{height:7px;background:#edf1f5;border-radius:8px;overflow:hidden;min-width:85px}.progress div{height:100%;background:#15978a}.reportwrap{overflow:auto}.paper{max-width:210mm;margin:auto;padding:11mm 12mm;font:11.5pt/1.52 "Hiragino Kaku Gothic ProN",sans-serif;color:#173454}.paper h2{font:600 19pt "Hiragino Mincho ProN",serif;letter-spacing:.3em;text-align:center;border-bottom:2px solid #244769;padding-bottom:8px;margin-bottom:10px}.paper h3{background:#e8f1fa;padding:4px 9px;font-size:12pt;margin:11px 0 5px}.paper table{font-size:10pt;white-space:normal;table-layout:fixed}.paper th,.paper td{padding:3px 5px;font-size:10pt;overflow-wrap:anywhere}.paper .comment{white-space:pre-wrap;overflow-wrap:anywhere;min-height:2em}.paper footer{text-align:center;font-size:11pt;margin-top:12px;padding-top:4px;border-top:1px solid #a6b7cb}.paper .mini{font-size:10pt}.paper .grid{gap:12px}.paper .summary{padding:7px 0;border-bottom:1px solid #d1dce8}.paper .miniChart{width:100%;height:122px}.paper .detail td:nth-child(2){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 @media(max-width:1190px){:root{--side:246px}.nav{padding-left:10px;padding-right:10px}.brand b{font-size:calc(.97rem + 1pt)}.mainbox{padding:24px}.grid{gap:14px}.card,.stat{padding:18px}.stat{gap:11px}.charts{grid-template-columns:1.16fr 1fr}.ringbox{gap:10px}.badgeIcon{width:41px;height:41px}.num{font-size:calc(1.8rem + 1pt)}}
 @media(max-width:1000px){.nav{display:none}.nav.open{display:flex}.shade{position:fixed;inset:0;z-index:5;background:#132c4c66}.main{margin:0}.mobile{display:inline-flex!important}.top{height:56px}.mainbox{padding:20px}.charts{grid-template-columns:1.22fr 1fr}}
 @media(max-width:760px){.charts,.two{grid-template-columns:1fr}.top{padding:0 12px}.mainbox{padding:20px 13px}.head{margin-bottom:18px}h1{font-size:calc(1.45rem + 1pt)}.grid,.stack{gap:12px}.stat{flex-direction:column;align-items:start;padding:12px;gap:6px}.stat label{font-size:calc(.8rem + 1pt)}.stat .badgeIcon{width:34px;height:34px;border-radius:10px}.badgeIcon .icon{width:20px;height:20px}.num{font-size:calc(1.5rem + 1pt)}.num span{font-size:calc(.81rem + 1pt);margin-left:3px}.three{gap:7px}.card{padding:16px 14px}.row,.tools{gap:8px}.top .status{font-size:0;gap:2px}.scoregrid{grid-template-columns:1fr}.paper{min-width:684px}.content,.modalhead,.foot{padding:14px}.seg button{padding:6px 10px}.tools>input,.tools>select{max-width:100%}.axis{font-size:calc(.76rem + 1pt)}.legend{min-width:105px}.stat .muted{font-size:calc(.79rem + 1pt)}.stat label{display:block}.head .tools>button{font-size:calc(.9rem + 1pt);padding:10px 11px}.ringbox{min-height:178px}}
@@ -540,7 +540,7 @@ function leave(){rosterReady=false;familyDirectory=[];clearStudy();reportData=nu
  closeDlg();root.replaceChildren();location.reload()
 }
 function gate(title,html,handle,label,exit=true){
- root.innerHTML='<div class="gate"><div class="entry"><div class="cap">'+brand+'<div class="between"><h1>学習管理システム</h1><span>Ver.2.1.3</span></div></div><form autocomplete="off" id="cloudForm" class="stack"><h2>'+title+'</h2>'+html+'<div role="alert" class="warn"></div><button type="submit" class="primary">'+label+'</button>'+(exit?btn('ログアウト','logout','lock','plain'):'')+'</form></div></div>'
+ root.innerHTML='<div class="gate"><div class="entry"><div class="cap">'+brand+'<div class="between"><h1>学習管理システム</h1><span>Ver.2.1.4</span></div></div><form autocomplete="off" id="cloudForm" class="stack"><h2>'+title+'</h2>'+html+'<div role="alert" class="warn"></div><button type="submit" class="primary">'+label+'</button>'+(exit?btn('ログアウト','logout','lock','plain'):'')+'</form></div></div>'
  const f=$('#cloudForm');f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const b=f.querySelector('button[type=submit]');b.disabled=true
  try{await handle(f)}catch(er){f.querySelector('.warn').textContent=er.message}
  finally{b.disabled=false;busy=false}}
@@ -612,7 +612,7 @@ async function commit(mut,msg='保存しました',after){
 function render(){
  if(K)return kiosk();orderDesk()
  let navHtml=nav.map(([k,l],i)=>(i===1||k==='sheet'?'<hr>':'')+(k==='year'?btn('シートを追加','newSheet','plus','navitem add')+'<div class="spacer"></div>':'')+btn(l,'go',k,'navitem '+(page===k?'selected':''),k)).join('')
- root.innerHTML=`<div id="shade" data-a="menu"></div><aside class="nav">${brand}<nav>${navHtml}</nav><div class="version">${ic('lock')} 塾長専用 <span>Ver.2.1.3</span></div></aside><main class="main"><div class="top"><div class="row">${btn('メニュー','menu','menu','mobile plain small')}${ic('cal')} ${jp(today())}</div><div class="row"><span class="row status" id="sync">${ic('cloud')}クラウド保存済み</span>${btn('更新','sync','refresh','plain small')+btn('ログアウト','logout','lock','plain small')}</div></div><div class="mainbox" id="view"></div></main>`
+ root.innerHTML=`<div id="shade" data-a="menu"></div><aside class="nav">${brand}<nav>${navHtml}</nav><div class="version">${ic('lock')} 塾長専用 <span>Ver.2.1.4</span></div></aside><main class="main"><div class="top"><div class="row">${btn('メニュー','menu','menu','mobile plain small')}${ic('cal')} ${jp(today())}</div><div class="row"><span class="row status" id="sync">${ic('cloud')}クラウド保存済み</span>${btn('更新','sync','refresh','plain small')+btn('ログアウト','logout','lock','plain small')}</div></div><div class="mainbox" id="view"></div></main>`
  view()
 }
 function view(){if(!D)return;studyDraft=null;studyUnmatched='';reportEpoch++;if(page==='chart'&&!stu(sid))sid=D.students[0]?.id||'';$('#view').innerHTML=({home,users,test:tests,book:prints,study:studyPage,chart:individual,doc:report,receipts:tracking,sheet:sheetPage,year:yearly,settings})[page]();if(page==='study')loadStudies();if(page==='doc')recentPlot();if(page==='doc'||page==='receipts')refreshReports()}
@@ -863,14 +863,18 @@ async function reviewYear(req){
  const [dirDoc,reports]=await Promise.all([familyRequest(box),reportQuery(null,null)])
  if(before!==serverTime||origin!==D)throw Error(conflict)
  const plan=planYear(origin,req,dirDoc,reports)
+ const myStaChanges=await myStaYearOps(origin,req,dirDoc,plan)
+ if(before!==serverTime||origin!==D)throw Error(conflict)
  const label=modes[req.kind]||({return:'再入塾',correct:'区分の変更'})[req.kind]
  const when=deleting?'':req.kind==='promote'?req.target+'年度へ':esc(fmt(req.date))
  let summary='<p><b>'+label+'　'+req.ids.length+'名　'+when+'</b></p>'+table(['生徒番号','氏名','My スタ ID','処理'],plan.rows)
  if(deleting)summary+='<div class="yerror"><b>削除する記録</b><ul>'+req.parts.map(k=>'<li>'+erasure[k]+'　'+plan.count[k]+(k==='profile'?'名':'件')+'</li>').join('')+'</ul><p>選んだ項目だけを削除します。削除済みの得点は今後の平均点に含まれません。</p></div>'
  if((closing||deleting)&&!req.parts.includes('reports'))summary+='<p>公開中の報告書 '+plan.affected+'件を取り下げ、開封・確認履歴を残します。</p>'
  if(plan.extra.length)summary+='<p class="danger">ID未照合 '+plan.extra.length+'名。該当する宛先名簿は変更しません。報告書は生徒番号で照合します。</p>'
- if(closing||deleting)summary+='<small>My スタのアカウント自体は停止・削除されません。保存済みのコピーは端末に残ります。</small>'
- if(req.kind==='promote'||req.kind==='return')summary+='<small>照合できた保護者用宛先の学年も更新します。My スタ本体の学年・過去の管理シート・公開済み報告書はそのままです。</small>'
+ if(closing)summary+='<p>照合できたMyスタアカウント '+myStaChanges.length+'名の教材利用・新規ログインを停止します。成績・学習履歴と認証IDは保持します。</p><small>未照合のアカウントは自動停止できません。既に保存・印刷した教材は回収されません。</small>'
+ if(deleting)summary+='<small>選択した学習管理データのみ削除します。Myスタの認証ID自体と別の学習サービスの記録は削除しません。</small>'
+ if(req.kind==='promote'||req.kind==='return')summary+='<small>照合済みのMyスタの学年・保護者宛先も更新します。過去の管理シート・公開済み報告書は保持します。</small>'
+ if(req.kind==='return')summary+='<p>照合できた既存Myスタ認証を有効に戻します。IDと過去の記録は引き継がれます。</p>'
  const snapshot=await encryptData({...origin,yearCopy:{at:new Date().toISOString(),reports:plan.matching,directory:dirDoc.fields.directory.stringValue}},old)
  snapshot.rev=old.rev
  yearBackup=JSON.stringify(snapshot)
@@ -885,11 +889,13 @@ async function reviewYear(req){
    await yCheckBackup(form.elements.checkbackup.files[0],v.auth,form.elements.keyfile.files[0],yearBackup,old)
   }
   await guardedWrite(plan.data,before,plan.ops)
+  const failed=await myStaSyncChanges(myStaChanges)
   closeDlg();reportData=null;outbox=[];familyDirectory=[];rosterReady=false;clearStudy();await fetchRoster();reportEpoch++;query=grade=filterKid='';archive=false
   if(!stu(sid)||!stu(sid).active)sid=active()[0]?.id||D.students[0]?.id||''
   yState=resetY(closing?'past':deleting?'erase':'promote')
   if(closing){yState.scope=req.kind==='graduate'?'卒業':req.kind==='leave'?'退塾':req.exit;yState.fy=String(schoolYear(req.date))}
-  page='year';render();toast(label+'を完了しました（'+req.ids.length+'名）')
+  page='year';render();toast(failed?'名簿は更新済み。Myスタ認証同期未確認 '+failed+'名（名簿のMyスタ認証状態から再試行）':label+'を完了しました（'+req.ids.length+'名）')
+  if(failed)modal('認証状態を確認してください','<p>名簿・在籍設定の更新は完了しましたが、Firebase認証の同期 '+failed+'名を確認できませんでした。生徒名簿から対象者の「Myスタ認証状態」を開き、同期してください。</p>',async()=>{closeDlg()},'閉じる')
  },deleting?'選択したデータを削除する':'変更を確定する')
  if(deleting)dlg.querySelector('[type=submit]').className='yearRed'
 }
@@ -926,11 +932,11 @@ function rosterView(){
  const rows=items.filter(({s,o})=>[s.name,s.id,s.note,o?.account||''].some(x=>rosterKey(x).toLowerCase().includes(rosterKey(query).toLowerCase())))
  const hint=ready&&!archive?'<div class="tools" style="margin:0 0 12px">'+tag('照合済み '+matched+'名','blue')+(active().length>matched?tag('未照合 '+(active().length-matched)+'名','orange')+'<small>未照合の生徒は末尾に表示します。報告書の公開は保留です。</small>':'')+'</div>':''
  const columns=archive?[]:['My スタ順','My スタ ID']
- return head('生徒名簿',btn('年度更新','go','cal','','year')+btn('生徒を追加','newStudent','plus','primary'),desc)+card('',
+ return head('生徒名簿',btn('年度更新','go','cal','','year')+btn('生徒を追加','newStudent','plus')+btn('Myスタ新規生徒登録','newMyStaStudent','plus','primary'),desc)+card('',
  '<div class="title"><div class="tools">'+inp('search',query,'placeholder="氏名・番号・IDで検索" style="width:220px"')+sel('grade',gradeOpts(grade))+'</div>'+tabs([['active','在籍 '+active().length+'名'],['old','卒業・退塾']],archive?'old':'active','archive')+'</div>'+hint+
  table([...columns,'氏名','学年','生徒番号','備考','確認テスト','演習','操作'],rows.map(({s,o})=>[
  ...(archive?[]:[o?String(familyDirectory.indexOf(o)+1):'—',o?esc(o.account):ready?tag('未照合','orange'):'—']),
- btn(s.name,'kid','','link',s.id)+(s.active?'':' '+tag(yKind(s),'gray')),tag(s.grade,'blue'),esc(s.id),esc(s.note.slice(0,80)),summary(D.tests,s.id).n+'回',flat(D.logs.filter(l=>l.sid===s.id)).length+'枚',btn('編集','student','edit','small',s.id)
+ btn(s.name,'kid','','link',s.id)+(s.active?'':' '+tag(yKind(s),'gray')),tag(s.grade,'blue'),esc(s.id),esc(s.note.slice(0,80)),summary(D.tests,s.id).n+'回',flat(D.logs.filter(l=>l.sid===s.id)).length+'枚',btn('編集','student','edit','small',s.id)+(yDirectoryMatch(D,s,familyDirectory)?' '+btn('Myスタ認証状態','myStaAccount','lock','small',s.id):'')
  ]),'rosterTable'))
 }
 
@@ -938,6 +944,151 @@ function users(){return rosterView()}
 function studentForm(id){
  let s=stu(id)||{id:'S'+String(nextNumber(D)+1).padStart(3,'0'),grade:grade||'中3',active:true}
  modal(id?'生徒情報の編集':'生徒を追加',`<p>生徒番号　${esc(s.id)}</p><div class="grid two">${field('氏名',inp('name',s.name,'required maxlength="60"'))}${field('学年',sel('grade',opts(grades,s.grade)))}</div>${field('備考',inp('note',s.note,'maxlength="500"'))}<small>在籍区分　${esc(yKind(s))}　卒業・退塾・再入塾や進級は「年度更新」から行ってください。</small>`,v=>{if(!v.name.trim())throw Error('氏名を入力してください。');if(D.students.some(a=>a.id!==id&&a.name.replace(/\s/g,'')===v.name.replace(/\s/g,''))&&!confirm('同じ氏名が登録済みです。別の生徒として登録しますか？'))return;return commit(d=>{let r={...s,id:s.id,name:v.name.trim(),note:v.note.trim(),grade:v.grade};if(id)d.students[d.students.findIndex(t=>t.id===id)]=r;else d.students.push(r)},'名簿を保存しました',()=>{grade=query='';archive=!s.active;if(!sid)sid=s.id})})
+}
+// Myスタ新規登録。パスワードは管理用HTTPS関数にだけ送信し、保存・ログ出力しない。
+const myStaEndpoint='https://asia-northeast1-mystudy-portal.cloudfunctions.net/manageMyStaStudent'
+const myStaNewId=s=>/^student[0-9]{1,12}$/.test(s)
+const myStaUid=s=>/^[A-Za-z0-9_-]{20,128}$/.test(s)
+const myStaEmail=a=>a+'@shigaku.local'
+const myStaMemberPath=u=>familyRoot+'/mysta_students/'+u
+const myStaStaffPath=()=>familyRoot+'/mysta_staff_access/'+session.id
+const myStaFields=(email,active,ids,name,grade)=>({email:stringField(email),active:{booleanValue:active},studentIds:{arrayValue:{values:ids.map(stringField)}},name:stringField(name),grade:stringField(grade)})
+async function myStaCall(action,params){
+ const who=session;if(!who||modeLock||!D)throw Error(noAccess)
+ const ans=await request(myStaEndpoint,{method:'POST',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({action,...params})})
+ if(who!==session)throw Error(noAccess)
+ if(!ans.ok){
+  const messages={ACCOUNT_EXISTS:'同じログインIDの既存認証があります。上書きしません。名簿を更新し、未登録の場合は管理者がFirebase認証の状態を確認してください。',REGISTERED:'このログインIDは登録済みです。一覧を更新してください。',INPUT:'ログインID・パスワードを確認してください。',RETRY:'認証状態が変わりました。名簿を更新し、状態を確認してください。',AUTH:'ログインし直してください。',MEMBERSHIP:'在籍情報を確認できません。',DIRECTORY:'照合済みの宛先名簿を確認してください。',ACCOUNT_MISMATCH:'認証IDと名簿が一致しません。',TEACHER_ONLY:noAccess}
+  throw Error(messages[ans.body?.code]||'Myスタ認証サービスを確認できません。登録・停止の状態を確認して再試行してください。')
+ }
+ if(!ans.body||!myStaUid(ans.body.uid)||ans.body.email!==myStaEmail(params.account))throw Error('認証サービスの応答を確認できません。')
+ return ans.body
+}
+function myStaNextLogin(){
+ const taken=new Set(familyDirectory.map(x=>x.account))
+ let n=Math.max(1,nextNumber(D)+1)
+ while(taken.has('student'+String(n).padStart(3,'0')))n++
+ return 'student'+String(n).padStart(3,'0')
+}
+function myStaStudentForm(){
+ if(!session||!master||!D||modeLock)throw Error(noAccess)
+ modal('Myスタ新規生徒登録','<p>氏名・学年とMyスタのログインIDを入力します。教材・学習履歴・保護者報告書の登録をまとめて行います。</p>'+
+  '<div class="grid two">'+field('氏名',inp('name','','required maxlength="60"'))+field('学年',sel('grade',opts(grades,grade||'中3')))+
+  field('ログインID（student＋数字）',inp('account',myStaNextLogin(),'required maxlength="19" autocapitalize="none" spellcheck="false"'))+
+  field('初期パスワード（10文字以上）',inp('password','','required minlength="10" maxlength="128" autocomplete="new-password"','password'))+'</div>'+
+  field('初期パスワードを再入力',inp('repeat','','required minlength="10" maxlength="128" autocomplete="new-password"','password'))+
+  '<small>パスワードは保存しません。登録前に本人に渡す方法を確認してください。新規IDはstudent001形式です。既存IDを上書きしません。</small><label><input required type="checkbox"> 入塾した生徒本人の情報を確認しました。</label>',
+  async(v,form)=>{
+   const name=v.name.trim(),g=v.grade,account=v.account.trim().toLowerCase(),password=v.password
+   if(!name||name.length>60||!grades.includes(g)||!myStaNewId(account))throw Error('氏名・学年・ログインIDをご確認ください。')
+   if(password!==v.repeat||password.length<10||password.length>128||password!==password.trim())throw Error('パスワードは10文字以上で、同じ内容を2回入力してください。')
+   const origin=D,before=serverTime,who=session
+   const [dirDoc,staffDoc,current]=await Promise.all([familyRequest(box),familyRequest(myStaStaffPath()),getRemote()])
+   if(!current||current.time!==before||D!==origin||session!==who||!staffDoc.updateTime||staffDoc.fields?.active?.booleanValue!==true)throw Error(conflict)
+   const mapping=JSON.parse(dirDoc.fields.directory.stringValue),dir=readDirectory(dirDoc)
+   if(Object.hasOwn(mapping,account))throw Error('そのログインIDはすでに使用されています。')
+   if(D.students.some(x=>rosterKey(x.name)===rosterKey(name)&&x.grade===g)||dir.some(x=>rosterKey(x.name)===rosterKey(name)&&x.grade===g))throw Error('同じ氏名・学年の名簿があります。重複作成を中止しました。既存の生徒一覧を確認してください。')
+   const ids=(staffDoc.fields.studentIds?.arrayValue?.values||[]).map(x=>x.stringValue)
+   if(ids.some(x=>typeof x!=='string')||ids.length>499)throw Error('講師の担当範囲をご確認ください。')
+   const email=myStaEmail(account)
+   const prepared=await myStaCall('prepare',{account,password})
+   if(prepared.disabled!==true||D!==origin||session!==who||serverTime!==before)throw Error('認証作成後に他の端末から更新されました。名簿と認証状態を確認してください。')
+   // Authentication is disabled. No student can use the new credentials until the atomic enrollment completes.
+   const data=structuredClone(D),number=nextNumber(data)+1,newId='S'+String(number).padStart(3,'0')
+   data.students.push({id:newId,name,grade:g,note:'',active:true});data.lastStudentNo=number
+   mapping[account]=[prepared.uid,name,g,true]
+   const scope=[...new Set([...ids,email])]
+   const ops=[
+    {update:{name:box,fields:{directory:stringField(JSON.stringify(mapping))}},updateMask:{fieldPaths:['directory']},currentDocument:{updateTime:dirDoc.updateTime}},
+    {update:{name:myStaMemberPath(prepared.uid),fields:myStaFields(email,true,[email],name,g)},currentDocument:{exists:false}},
+    {update:{name:myStaStaffPath(),fields:{active:{booleanValue:true},studentIds:{arrayValue:{values:scope.map(stringField)}}}},currentDocument:{updateTime:staffDoc.updateTime}}
+   ]
+   try{await guardedWrite(data,before,ops)}catch(e){throw Error('名簿保存を確認できません。名簿を更新し、認証状態を確認してください。既存のログインIDやパスワードは上書きしません。')}
+   form.elements.password.value='';form.elements.repeat.value=''
+   let ready=false
+   try{const authState=await myStaCall('sync',{account,uid:prepared.uid});ready=authState.active===true&&authState.disabled===false}catch{}
+   await fetchRoster();clearStudy();page='users';archive=false;grade=query='';closeDlg();render()
+   modal(ready?'Myスタ登録完了':'名簿登録済み・認証同期が必要','<div class="note">'+esc(name)+'（'+esc(g)+'）<br>生徒番号 '+esc(newId)+'<br>ログインID '+esc(account)+'</div>'+
+      (ready?'<p>すべて登録しました。控えた初期パスワードでログインできます。</p>':'<p class="danger">名簿の登録は完了しましたが、認証の有効化を確認できません。生徒名簿の「Myスタ認証状態」から同期を再試行してください。再登録は不要です。</p>'),async()=>{closeDlg()},'閉じる')
+  },'新規登録する')
+}
+async function myStaAccountForm(id){
+ const person=stu(id),owner=person&&yDirectoryMatch(D,person,familyDirectory)
+ if(!owner)throw Error('Myスタの宛先を照合できません。')
+ const uid=owner.to.split(':')[0],account=owner.account
+ const status=await myStaCall('status',{account,uid})
+ const desired=person.active
+ if(status.active!==desired)throw Error('在籍情報と認証設定が一致していません。年度更新から対象者を確認してください。')
+ modal('Myスタ認証状態','<p><b>'+esc(person.name)+'（'+esc(person.grade)+'）</b><br>ログインID '+esc(account)+'</p>'+
+   '<p>在籍設定　'+(desired?'利用可':'利用停止')+'<br>Firebase認証　'+(status.disabled?'停止中':'有効')+'</p>'+
+   '<small>認証を在籍設定に合わせます。学習履歴や成績は消えません。</small><label><input type="checkbox" required> 対象と在籍設定を確認しました。</label>',async()=>{
+     const result=await myStaCall('sync',{account,uid})
+     if(result.active!==desired||result.disabled===desired)throw Error('処理の結果が一致しません。再確認してください。')
+     closeDlg();render();toast(desired?'Myスタ認証を有効にしました。':'Myスタ認証を停止しました。')
+   },desired?'利用を有効にする':'利用を停止する')
+}
+async function myStaYearOps(origin,req,dirDoc,plan){
+ const deleting=req.kind==='erase',closing=['graduate','leave','correct'].includes(req.kind)
+ // No account deletion in the routine workflow. Deactivate before removing the identity directory.
+ if(deleting&&req.parts.includes('profile')){
+   for(const id of req.ids){
+     const person=origin.students.find(s=>s.id===id)
+     if(person?.active)throw Error('先に年度更新で卒業・退塾とし、Myスタ認証を停止してから名簿を削除してください。')
+     const owner=yDirectoryMatch(origin,person,readDirectory(dirDoc))
+     if(owner){
+       const state=await myStaCall('status',{account:owner.account,uid:owner.to.split(':')[0]})
+       if(!state.disabled||state.active)throw Error('Myスタ認証の停止を確認してからデータを削除してください。')
+     }
+   }
+ }
+ if(!closing&&!['return','promote'].includes(req.kind))return []
+ const changes=[],returnIds=[]
+ const directory=readDirectory(dirDoc),mapping=JSON.parse(dirDoc.fields.directory.stringValue)
+ // planYear may already produce an edited directory (e.g. grade changes).
+ const directoryOp=plan.ops.find(op=>op.update?.name===box)
+ const updated=directoryOp?JSON.parse(directoryOp.update.fields.directory.stringValue):mapping
+ for(const id of req.ids){
+   const person=origin.students.find(s=>s.id===id),next=plan.data.students.find(s=>s.id===id),owner=person&&yDirectoryMatch(origin,person,directory)
+   if(!owner||!next)continue
+   const uid=owner.to.split(':')[0],account=owner.account,email=myStaEmail(account)
+   const r=await request(familyAPI+myStaMemberPath(uid),{headers:{Authorization:'Bearer '+await token()}})
+   const present=r.ok?r.body:null
+   if(!r.ok&&r.status!==404)throw Error('Myスタの在籍照合ができません。変更を中止しました。')
+   if(present&&present.fields?.email?.stringValue!==email)throw Error('Myスタの認証IDと宛先が一致しません。')
+   const ids=present?.fields?.studentIds?.arrayValue?.values?.map(v=>v.stringValue)||[email]
+   if(!ids.includes(email)||ids.some(x=>typeof x!=='string'))throw Error('学習履歴の照合IDをご確認ください。')
+   // Avoid granting new access to an unverified legacy user during a routine grade promotion.
+   if(!present&&req.kind==='promote')continue
+   // Explicit re-entry uses the existing linked Authentication UID.
+   const candidate=updated[account]
+   const activeState=req.kind==='promote'?present.fields?.active?.booleanValue:next.active
+   if(typeof activeState!=='boolean')throw Error('在籍情報を確認できません。')
+   if(candidate)candidate[3]=activeState
+   plan.ops.push({update:{name:myStaMemberPath(uid),fields:myStaFields(email,activeState,ids,next.name,next.grade)},currentDocument:present?{updateTime:present.updateTime}:{exists:false}})
+   if(req.kind==='return')returnIds.push(...ids)
+   if(req.kind!=='promote')changes.push({account,uid,active:next.active})
+ }
+ if(JSON.stringify(updated)!==dirDoc.fields.directory.stringValue){
+   if(directoryOp)directoryOp.update.fields.directory=stringField(JSON.stringify(updated))
+   else plan.ops.push({update:{name:box,fields:{directory:stringField(JSON.stringify(updated))}},updateMask:{fieldPaths:['directory']},currentDocument:{updateTime:dirDoc.updateTime}})
+ }
+ if(returnIds.length){
+   const staff=await familyRequest(myStaStaffPath())
+   if(!staff.updateTime||staff.fields?.active?.booleanValue!==true)throw Error('講師の担当範囲を確認できません。')
+   const assigned=(staff.fields.studentIds?.arrayValue?.values||[]).map(v=>v.stringValue)
+   const combined=[...new Set([...assigned,...returnIds])]
+   if(combined.length>500||combined.some(x=>typeof x!=='string'))throw Error('講師の担当範囲をご確認ください。')
+   if(combined.length!==assigned.length)plan.ops.push({update:{name:myStaStaffPath(),fields:{active:{booleanValue:true},studentIds:{arrayValue:{values:combined.map(stringField)}}}},currentDocument:{updateTime:staff.updateTime}})
+ }
+ if(plan.ops.length>499)throw Error('対象が多いため、分けて実行してください。')
+ return changes
+}
+async function myStaSyncChanges(changes){
+ let failed=0
+ for(const c of changes){
+   try{const r=await myStaCall('sync',{account:c.account,uid:c.uid});if(r.disabled===c.active||r.active!==c.active)failed++}catch{failed++}
+ }
+ return failed
 }
 function testTable(a){return table(['実施日','教科','テスト名','満点 / 全問','受験','平均','最高','最低','操作'],a.map(t=>{let n=values(t);return[fmt(t.date),subTag(t.subject),btn(t.name,'editTest','','link',t.id),t.max+unit(t)+(!countMode(t)&&t.questions?'・'+t.questions+'問':''),n.length+'名',round(mean(n))+unit(t),n.length?Math.max(...n):'—',n.length?Math.min(...n):'—',btn(countMode(t)?'正解数入力':'得点入力','editTest','edit','small',t.id)]}))}
 const sheetPick=(kind,id)=>sel(kind+'Id',sheets(kind,id),'style="max-width:100%"')
@@ -1828,9 +1979,9 @@ function renderReports(){
 }
 function readDirectory(doc){
  const list=JSON.parse(doc.fields.directory.stringValue)
- const dir=Object.entries(list).map(([account,[uid,name,grade]])=>{
+ const dir=Object.entries(list).map(([account,[uid,name,grade,enrolled]])=>{
   if(!pupilLogin(account)||!/^[a-zA-Z0-9_-]{20,128}$/.test(uid)||!name||typeof name!=='string'||!grade)throw Error('宛先名簿を確認してください。')
-  return {account,name,grade,to:uid+':'+account+'@shigaku.local'}
+  return {account,name,grade,enrolled:enrolled!==false,to:uid+':'+account+'@shigaku.local'}
  })
  if(new Set(dir.map(x=>x.to.split(':')[0])).size!==dir.length)throw Error('宛先名簿に重複があります。')
  return dir
@@ -1883,7 +2034,7 @@ function comment(){
  modal('コメントを編集',`<b>${esc(stu(sid).name)} さん　${fmt(start)} 〜 ${fmt(end)}</b>${field('講師より',`<textarea name="teacher" rows="4" maxlength="180">${esc(n.teacher)}</textarea>`)}${field('保護者様へ',`<textarea name="parent" rows="4" maxlength="180">${esc(n.parent)}</textarea>`)}<small>生徒と期間の組み合わせごとに保存します。各180字以内です。</small>`,v=>commit(d=>{d.notes=d.notes.filter(x=>x.id!==n.id);d.notes.push({...n,...v})}))
 }
 
-function settings(){return head('設定・バックアップ')+`<div class="stack">${pinCard()}${card('データの保存',`<p>最終保存　${new Date(changed).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})}　${tag('Ver.2.1.3')}</p><p class="muted">非公開のクラウドに保存します。別のMacでは、同じ塾長アカウントとデータ用のキーで開きます。単体版との自動同期はありません。元のExcelとGoogleスプレッドシートへの自動反映はありません。</p><div class="line tools">${btn('暗号化バックアップを保存','backup','save','primary')+btn('データ用パスワードを変更','pass','lock')}<label class="btn">バックアップから復元<input type="file" hidden id="restore" accept=".json"></label></div><p class="muted">バックアップには生徒名・成績・コメントが含まれます。保管場所にご注意ください。</p>`)}${card('集計の見方',`<div class="stack"><p><b>全問が同じ配点</b><br>全問題数を一度だけ登録し、生徒ごとに正解数を入力します。空欄は欠席・未入力として平均から除き、０問正解は集計します。</p><p><b>配点が異なる場合</b><br>満点と得点で換算点を計算します。正答率を求めるには、さらに全問題数と正解数を入力してください。</p><p><b>換算平均と通算正答率</b><br>10問中９問と20問中12問なら、換算平均は（90＋60）÷２＝75点、通算正答率は21÷30＝70％です。クラス平均は本人が受験した回のクラス平均を100点換算して平均します。</p><p><b>管理シートの追加</b><br>「シートを追加」で得点管理またはプリント進捗を選び、学年と報告書への掲載を指定します。新しい学年に切り替える前にバックアップを保存してください。</p></div>`)}</div>`}
+function settings(){return head('設定・バックアップ')+`<div class="stack">${pinCard()}${card('データの保存',`<p>最終保存　${new Date(changed).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})}　${tag('Ver.2.1.4')}</p><p class="muted">非公開のクラウドに保存します。別のMacでは、同じ塾長アカウントとデータ用のキーで開きます。単体版との自動同期はありません。元のExcelとGoogleスプレッドシートへの自動反映はありません。</p><div class="line tools">${btn('暗号化バックアップを保存','backup','save','primary')+btn('データ用パスワードを変更','pass','lock')}<label class="btn">バックアップから復元<input type="file" hidden id="restore" accept=".json"></label></div><p class="muted">バックアップには生徒名・成績・コメントが含まれます。保管場所にご注意ください。</p>`)}${card('集計の見方',`<div class="stack"><p><b>全問が同じ配点</b><br>全問題数を一度だけ登録し、生徒ごとに正解数を入力します。空欄は欠席・未入力として平均から除き、０問正解は集計します。</p><p><b>配点が異なる場合</b><br>満点と得点で換算点を計算します。正答率を求めるには、さらに全問題数と正解数を入力してください。</p><p><b>換算平均と通算正答率</b><br>10問中９問と20問中12問なら、換算平均は（90＋60）÷２＝75点、通算正答率は21÷30＝70％です。クラス平均は本人が受験した回のクラス平均を100点換算して平均します。</p><p><b>管理シートの追加</b><br>「シートを追加」で得点管理またはプリント進捗を選び、学年と報告書への掲載を指定します。新しい学年に切り替える前にバックアップを保存してください。</p></div>`)}</div>`}
 function changePass(){
  modal('パスワードを変更',field('現在のキー・パスワード',inp('old','','required autocomplete="current-password"','password'))+field('新しいパスワード（10文字以上）',inp('pw','','required minlength="10" autocomplete="new-password"','password'))+field('もう一度入力',inp('repeat','','required autocomplete="new-password"','password'))+'<small>クラウドのデータ用パスワードだけを変更します。ほかの端末は再ログインが必要です。変更前のバックアップは以前のキーで開けます。</small>',async v=>{
  if(v.pw!==v.repeat||v.pw.trim().length<10)throw Error('新しいパスワードを確認してください。')
@@ -2164,6 +2315,8 @@ document.addEventListener('click',async e=>{
  case 'archive':archive=id==='old';view();break
  case 'logTab':logTab=id;view();break
  case 'newStudent':case 'student':studentForm(id);break
+ case 'newMyStaStudent':myStaStudentForm();break
+ case 'myStaAccount':await myStaAccountForm(id);break
  case 'kid':sid=id;allDates();go('chart');break
  case 'newTest':case 'editTest':testForm(id);break
  case 'newLog':case 'editLog':logForm(id);break

@@ -691,6 +691,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     getFirestore, 
     collection, 
     getDocs,
+    getDocFromServer,
     doc,
     setDoc,
     Timestamp,
@@ -721,6 +722,16 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   };
 
   let currentStudentId = "";
+  let enrolledProfile = null, authRevision = 0, stopEnrollmentWatch;
+  const specialPortalAccount = email => /^(teacher|sky|guest)@shigaku[.]local$/.test(email);
+  function studentProfile(email) {
+    if (enrolledProfile?.email === email && enrolledProfile.active === true) return enrolledProfile;
+    return STUDENT_RECORDS[email];
+  }
+  function currentPortalStudent() {
+    const user=auth.currentUser, email=user?.email?.trim().toLowerCase();
+    return email && currentStudentId===email && (studentProfile(email) || specialPortalAccount(email)) ? user : null;
+  }
   const socialQuestLink = document.getElementById('social-quest-link');
 
   const roundDialog = document.getElementById('round-dialog');
@@ -764,9 +775,11 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   roundUnit.onchange = clearRound;
   roundDialog.addEventListener('close', () => { clearRound(); clearBundle(); });
   function worksheetUser() {
-    const user = auth.currentUser;
+    const user = currentPortalStudent();
     const email = user?.email?.trim().toLowerCase();
-    return email && Object.hasOwn(STUDENT_RECORDS, email) ? user : null;
+    // Legacy portals retain their old behavior, but newly registered students
+    // obtain membership from their own protected Firestore document.
+    return email && (enrolledProfile?.active === true || Object.hasOwn(STUDENT_RECORDS,email)) ? user : null;
   }
   const bundleLoad = document.getElementById('round-bundle-load');
   const bundleActions = document.getElementById('round-bundle-actions');
@@ -1024,7 +1037,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     const user = auth.currentUser;
     const studentId = user?.email?.trim().toLowerCase();
     if (!studentId?.endsWith('@shigaku.local') || /^(guest|sky)@/.test(studentId) ||
-        !Object.hasOwn(STUDENT_RECORDS, studentId)) return;
+        !currentPortalStudent()) return;
 
     const worksheetDay = japanDay.format(new Date());
     const documentId = `entrance_math_${user.uid}_${worksheetDay}_${action}`;
@@ -1529,7 +1542,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     const msgArea = document.getElementById('personal-message-area') || document.getElementById('message-area');
     if (!msgArea) return;
 
-    const student = STUDENT_RECORDS[studentEmail];
+    const student = studentProfile(studentEmail);
     const displayName = student?.name || LEGACY_STUDENT_NAMES[studentEmail] || studentEmail.split('@')[0];
     const colorMap = {
       navy: "#004098",
@@ -1659,16 +1672,56 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   }
 
   // 4. ログイン監視＆教材リンクへのID埋め込み
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(auth, async (user) => {
     const loadingWrapper = document.getElementById('loading-wrapper');
     const loginWrapper = document.getElementById('login-wrapper');
     const portalContent = document.getElementById('portal-content');
+    const run=++authRevision;
+    stopEnrollmentWatch?.(); stopEnrollmentWatch=undefined;
+    enrolledProfile=null; currentStudentId='';
+    if (portalContent) portalContent.style.display='none';
+    if (loginWrapper) loginWrapper.style.display='none';
+    if (loadingWrapper) loadingWrapper.style.display='block';
     resetEntranceMathPdf();
     clearRound();
     clearBundle();
     if (roundDialog.open) roundDialog.close();
 
-    if (loadingWrapper) loadingWrapper.style.display = 'none'; 
+    if(user){
+      const email=user.email?.trim().toLowerCase()||'';
+      if(!specialPortalAccount(email)){
+        let membership;
+        try{
+          const snap=await getDocFromServer(doc(db,'mysta_students',user.uid));
+          if(run!==authRevision||auth.currentUser?.uid!==user.uid)return;
+          membership=snap.exists()?snap.data():null;
+        }catch{
+          if(run!==authRevision||auth.currentUser?.uid!==user.uid)return;
+          await signOut(auth);alert('在籍確認ができません。通信状態を確認してログインし直してください。');return;
+        }
+        if((membership&&(membership.active!==true||membership.email!==email))||
+           (!membership&&!Object.hasOwn(STUDENT_RECORDS,email))){
+          await signOut(auth);alert('Myスタを利用できる在籍登録が確認できません。塾にお問い合わせください。');return;
+        }
+        if(membership){
+          const legacy=STUDENT_RECORDS[email];
+          enrolledProfile={email,active:true,name:membership.name||legacy?.name,grade:({中1:"grade_1",中2:"grade_2",中3:"grade_3"})[membership.grade]||membership.grade||legacy?.grade};
+        }
+        stopEnrollmentWatch=onSnapshot(doc(db,'mysta_students',user.uid),{includeMetadataChanges:true},snap=>{
+          if(run!==authRevision||auth.currentUser?.uid!==user.uid||snap.metadata.fromCache)return;
+          if(!snap.exists()){
+            if(membership||!Object.hasOwn(STUDENT_RECORDS,email))void signOut(auth);
+            return;
+          }
+          const data=snap.data();
+          if(data.active!==true||data.email!==email){void signOut(auth);return;}
+          const legacy=STUDENT_RECORDS[email];
+          enrolledProfile={email,active:true,name:data.name||legacy?.name,grade:({中1:"grade_1",中2:"grade_2",中3:"grade_3"})[data.grade]||data.grade||legacy?.grade};
+        },()=>{/* permissions are enforced on protected PDF requests */});
+      }
+    }
+    if (run!==authRevision) return;
+    if (loadingWrapper) loadingWrapper.style.display = 'none';
     requestPanel.hidden = !user?.email || !user.email.endsWith('@shigaku.local')
       || /^(teacher|guest|sky)@/i.test(user.email);
     requestPanel.open = false;
