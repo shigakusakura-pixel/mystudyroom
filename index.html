@@ -890,7 +890,11 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', 'round-dialog');
     button.innerHTML = '<span class="card-icon" aria-hidden="true">📄</span>'+
-      '<span class="card-body"><span class="card-title">'+name+' 演習回別プリント</span>'+
+      '<span class="card-body"><span class="card-title">'+(series === 'engread'
+        ? '<span class="card-line">高校入試英語</span><span class="card-line">長文読解 演習解説プリント</span>'
+        : series === 'math100'
+          ? '<span class="card-line">高校入試数学</span><span class="card-line">関数・図形 演習解説プリント</span>'
+          : name+' 演習回別プリント')+'</span>'+
       '<span class="card-title-en" lang="en">Worksheet Rounds</span>'+
       '<span class="card-desc"><span class="card-line">'+fields+'</span>'+
       '<span class="card-line">全'+subjectRounds.length+'回・'+subjectRounds.reduce((sum,item)=>sum+item.count,0)+'問</span></span></span>'+
