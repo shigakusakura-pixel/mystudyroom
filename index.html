@@ -300,6 +300,18 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
 #round-dialog { box-sizing: border-box; overflow-y: auto; }
 #round-status { color: var(--sub); font-size: .88rem; }
 #round-status:empty { display: none; }
+#round-result { margin-top:14px; padding:13px; background:#edf7f5; border:1px solid #c8e3df; border-radius:11px; display:grid; gap:9px; }
+#round-result[hidden] { display:none; }
+#round-result h3 { margin:0; color:#16675f; font-size:1rem; }
+#round-result .result-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; align-items:center; }
+#round-result .result-metrics div { min-width:0; color:#335a65; font-size:.85rem; }
+#round-result .result-metrics strong { display:block; font-size:1.12rem; color:#174d66; }
+#round-result-button { width:100%; border:0; border-radius:8px; padding:10px; font:inherit; font-weight:700; color:white; background:#247e72; cursor:pointer; }
+#round-result-button:disabled { opacity:.5; cursor:default; }
+#round-result-status { color:#16675f; font-size:.88rem; overflow-wrap:anywhere; }
+#round-result-status:empty { display:none; }
+#round-result small { color:#45616b; font-size:.79rem; line-height:1.5; }
+@media(max-width:440px){#round-result .result-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #round-bundle {
   margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
   display: grid; justify-items: start; gap: 5px;
@@ -631,6 +643,18 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     <a id="round-save" hidden>PDFを保存</a>
   </div>
   <p id="round-status" role="status"></p>
+  <section id="round-result" aria-labelledby="round-result-heading" hidden>
+    <h3 id="round-result-heading">演習結果を記録</h3>
+    <small>問題を解いて採点した後、正解数を選んでください（全回PDFで解いた場合も可）。</small>
+    <div class="result-metrics">
+      <div>問題数<strong id="round-result-total">—</strong></div>
+      <label>正解数<select id="round-result-correct"></select></label>
+      <div>正答率<strong id="round-result-rate">—</strong></div>
+    </div>
+    <button type="button" id="round-result-button" disabled>演習完了を記録する</button>
+    <small>同じ日・同じ演習回は1件です。登録後は上書きできないため、正解数を確認してください。</small>
+    <div id="round-result-status" role="status" aria-live="polite"></div>
+  </section>
   <section id="round-bundle" aria-labelledby="round-bundle-title" hidden>
     <strong id="round-bundle-title"></strong>
     <button id="round-bundle-load" type="button">全回PDFを準備</button>
@@ -746,6 +770,89 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   let selectedRound;
   const savedRoundActivity = new Set();
   const pendingRoundActivity = new Set();
+  const scorePanel = document.getElementById('round-result');
+  const scoreTotal = document.getElementById('round-result-total');
+  const scoreCorrect = document.getElementById('round-result-correct');
+  const scoreRate = document.getElementById('round-result-rate');
+  const scoreButton = document.getElementById('round-result-button');
+  const scoreStatus = document.getElementById('round-result-status');
+  const savedScores = new Map(), pendingScores = new Set();
+  let scoreVersion = 0;
+  const worksheetSubject = item => ({英:'英語',数:'数学',社:'社会',理:'理科',国:'国語'}[item.subject]);
+  const scoreItem = () => visibleRounds.find(row => row.id === roundUnit.value);
+  const scoreDay = () => japanDay.format(new Date());
+  const scoreDocumentId = (user,day,item) => 'worksheet_score_'+user.uid+'_'+day+'_'+item.id;
+  function validRoundScore(item,correct) {
+    return !!item && typeof item.id==='string' && /^print-[a-zA-Z0-9_-]+$/.test(item.id)
+      && !!worksheetSubject(item) && Number.isSafeInteger(item.count) && item.count>0 && item.count<=200
+      && Number.isSafeInteger(correct) && correct>=0 && correct<=item.count;
+  }
+  function scoreStudent() {
+    const user=worksheetUser(), email=user?.email?.trim().toLowerCase();
+    return email && enrolledProfile?.active===true && enrolledProfile.email===email ? user : null;
+  }
+  function refreshScorePanel() {
+    scoreVersion++;
+    const item=scoreItem();
+    scorePanel.hidden=!validRoundScore(item,0);
+    scoreCorrect.replaceChildren();scoreCorrect.disabled=false;scoreButton.disabled=true;scoreRate.textContent='—';scoreStatus.textContent='';
+    if(scorePanel.hidden)return;
+    scoreTotal.textContent=item.count+'問';
+    scoreCorrect.replaceChildren(new Option('選択',''),...Array.from({length:item.count+1},(_,i)=>new Option(i+'問',String(i))));
+    const user=scoreStudent();
+    if(!user){scoreCorrect.disabled=true;scoreStatus.textContent='在籍生徒のログインで記録できます。';return;}
+    const id=scoreDocumentId(user,scoreDay(),item), previous=savedScores.get(id);
+    if(previous!==undefined){showSavedScore(previous,item.count);}
+  }
+  function showSavedScore(value,total) {
+    scoreCorrect.value=String(value);scoreCorrect.disabled=true;scoreButton.disabled=true;
+    scoreRate.textContent=Math.round(value/total*100)+'%';
+    scoreStatus.textContent='本日の演習結果を登録済み：'+value+' / '+total+'問';
+  }
+  scoreCorrect.addEventListener('change',()=>{
+    const item=scoreItem(),value=scoreCorrect.value;
+    const valid=value!==''&&validRoundScore(item,Number(value));
+    scoreRate.textContent=valid?Math.round(Number(value)/item.count*100)+'%':'—';
+    scoreButton.disabled=!valid||!scoreStudent();
+  });
+  async function writeRoundScore(user,item,correct,day) {
+    const id=scoreDocumentId(user,day,item);
+    const email=user.email.trim().toLowerCase();
+    const target=doc(db,'learning_records',id);
+    try{
+      // Current rules allow only a student's own create; this new source is not updateable.
+      await setDoc(target,{uid:user.uid,studentId:email,subject:worksheetSubject(item),
+        unit:'【演習回別プリント】'+item.title,questionId:item.id,action:'PDF演習完了',
+        correct,total:item.count,timestamp:serverTimestamp(),source:'shigaku-worksheet-score',worksheetDay:day});
+      return correct;
+    }catch(error){
+      // Retry following an interrupted response or a duplicate from another device:
+      // do not overwrite the first score, read it from the server instead.
+      try{
+        const snap=await getDocFromServer(target),old=snap.exists()?snap.data():null;
+        if(old?.uid===user.uid&&old.studentId===email&&old.questionId===item.id&&old.worksheetDay===day
+          &&old.source==='shigaku-worksheet-score'&&old.action==='PDF演習完了'&&old.total===item.count
+          &&validRoundScore(item,old.correct))return old.correct;
+      }catch{}
+      throw error;
+    }
+  }
+  scoreButton.addEventListener('click',async()=>{
+    const user=scoreStudent(),item=scoreItem(),value=scoreCorrect.value,correct=Number(value);
+    if(!user||value===''||!validRoundScore(item,correct))return;
+    const day=scoreDay(),id=scoreDocumentId(user,day,item),version=scoreVersion;
+    if(savedScores.has(id)||pendingScores.has(id))return;
+    if(!window.confirm(item.title+'：'+correct+' / '+item.count+'問で記録しますか？'))return;
+    pendingScores.add(id);scoreCorrect.disabled=true;scoreButton.disabled=true;scoreStatus.textContent='記録中…';
+    const sameView=()=>version===scoreVersion&&roundDialog.open&&scoreStudent()?.uid===user.uid&&scoreItem()?.id===item.id;
+    try{
+      const result=await writeRoundScore(user,item,correct,day);
+      if(scoreStudent()?.uid===user.uid)savedScores.set(id,result);
+      if(sameView())showSavedScore(result,item.count);
+    }catch{
+      if(sameView()){scoreCorrect.disabled=false;scoreButton.disabled=false;scoreStatus.textContent='保存を確認できませんでした。通信状態を確認し、もう一度お試しください。';}
+    }finally{pendingScores.delete(id);}
+  });
   function clearRound() {
     roundVersion++;
     selectedRound = undefined;
@@ -757,12 +864,14 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     }
     roundStatus.textContent = '';
     roundLoad.disabled = false;
+    scoreVersion++;scorePanel.hidden=true;scoreStatus.textContent='';
   }
   function filterRounds() {
     clearRound();
     roundUnit.replaceChildren(...visibleRounds.filter(item => item.field === roundField.value
       && (!roundCount.value || item.count === Number(roundCount.value)))
       .map(item => new Option(`${item.title}（${item.count}問${item.max && item.max !== item.count ? `・${item.max}点` : ''}）`, item.id)));
+    refreshScorePanel();
   }
   function refreshRoundCounts() {
     const counts = [...new Set(visibleRounds.filter(row => row.field === roundField.value).map(row => row.count))];
@@ -772,7 +881,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   }
   roundField.onchange = refreshRoundCounts;
   roundCount.onchange = filterRounds;
-  roundUnit.onchange = clearRound;
+  roundUnit.onchange = () => { clearRound(); refreshScorePanel(); };
   roundDialog.addEventListener('close', () => { clearRound(); clearBundle(); });
   function worksheetUser() {
     const user = currentPortalStudent();
@@ -786,12 +895,12 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   const bundleOpen = document.getElementById('round-bundle-open');
   const bundleSave = document.getElementById('round-bundle-link');
   const bundleStatus = document.getElementById('round-bundle-status');
-  let bundleUrl;
+  let bundleUrl, selectedBundle;
   let bundleVersion = 0;
   function clearBundle() {
     bundleVersion++;
     if (bundleUrl) URL.revokeObjectURL(bundleUrl);
-    bundleUrl = undefined;
+    bundleUrl = undefined;selectedBundle=undefined;
     bundleLoad.disabled = false;
     bundleLoad.hidden = false;
     bundleActions.hidden = true;
@@ -815,6 +924,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       const pdf = await worksheetBlob(bundle.path);
       if (version !== bundleVersion || worksheetUser()?.uid !== user.uid || !roundDialog.open) return;
       bundleUrl = URL.createObjectURL(pdf);
+      selectedBundle={id:'bundle-'+roundDialog.dataset.bundleKey,subject:roundDialog.dataset.subject,title:bundle.label+' 全回PDF'};
       bundleOpen.href = bundleSave.href = bundleUrl;
       bundleSave.download = bundle.download;
       bundleActions.hidden = false;
@@ -831,6 +941,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     const item = visibleRounds.find(row => row.id === roundUnit.value);
     if (!user || !item) return;
     clearRound();
+    refreshScorePanel();
     const version = roundVersion;
     roundLoad.disabled = true;
     roundStatus.textContent = '問題PDFを読み込み中…';
@@ -849,9 +960,8 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
       if (version === roundVersion) roundLoad.disabled = false;
     }
   });
-  async function recordRoundActivity(action) {
+  async function recordRoundActivity(action,item=selectedRound) {
     const user = worksheetUser();
-    const item = selectedRound;
     if (!user || !item) return;
     const worksheetDay = japanDay.format(new Date());
     const id = 'worksheet_round_' + user.uid + '_' + worksheetDay + '_' + item.id + '_' + (action === 'PDFを開いた' ? 'open' : 'save');
@@ -860,7 +970,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     try {
       await setDoc(doc(db, 'learning_records', id), {
         uid: user.uid, studentId: user.email.trim().toLowerCase(),
-        subject: {英:'英語',数:'数学',社:'社会',理:'理科',国:'国語'}[item.subject],
+        subject: worksheetSubject(item),
         unit: '【演習回別プリント】' + item.title, questionId: item.id, action,
         correct: 0, total: 0, timestamp: serverTimestamp(),
         source: 'shigaku-worksheet-round', worksheetDay,
@@ -874,6 +984,8 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
   }
   roundPreview.addEventListener('click', () => { void recordRoundActivity('PDFを開いた'); });
   roundSave.addEventListener('click', () => { void recordRoundActivity('PDF保存を選択'); });
+  bundleOpen.addEventListener('click', () => { if(selectedBundle)void recordRoundActivity('PDFを開いた',selectedBundle); });
+  bundleSave.addEventListener('click', () => { if(selectedBundle)void recordRoundActivity('PDF保存を選択',selectedBundle); });
   const rounds = globalThis.WORKSHEET_ROUNDS || [];
   const roundCardSpecs = [
     {subject:'英',cardId:'grammar-print-practice-link',name:'高校入試英語 長文読解',fields:'物語文・説明文・会話文・資料付き',series:'engread'},
@@ -1683,6 +1795,7 @@ body::before { content: ''; position: fixed; inset: 0; background: radial-gradie
     if (loginWrapper) loginWrapper.style.display='none';
     if (loadingWrapper) loadingWrapper.style.display='block';
     resetEntranceMathPdf();
+    savedScores.clear();pendingScores.clear();
     clearRound();
     clearBundle();
     if (roundDialog.open) roundDialog.close();

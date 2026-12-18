@@ -97,6 +97,11 @@
 .studyTable td:nth-child(4){color:#086f69}
 .reportSet .paper .studyNumbers{font-size:14px;color:#305776;line-height:1.5;text-align:center;margin-top:7px}
 @media print{.reportSet .paper .studyNumbers{font-size:9.5pt;margin:3px 0}}
+.worksheet-results { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 15px; }
+.worksheet-results div { background:#edf7f5;border:1px solid #d2e6e1;border-radius:9px;padding:9px 12px;color:#31565c;min-width:0; }
+.worksheet-results span { font-size:.82rem;display:block; }
+.worksheet-results b { font-size:1.25rem;color:#16675f;display:block;overflow-wrap:anywhere; }
+.worksheet-results small { grid-column:1/-1;color:#52677c;line-height:1.5;font-size:.78rem; }
 </style>
 </head>
 <body>
@@ -139,7 +144,7 @@
       <div id="print-inbox-sent-list"></div>
     </details>
   </details>
-  <p style="font-size: 0.9em; color: #666;">学習回数は単元完了・動画視聴・PDF利用の合計です。1問ごとの解答は含みません。<br>生徒の行をクリックすると、再学習の内訳と解答履歴を確認できます。期間は本日を含む日本時間の日付で集計します。</p>
+  <p style="font-size: 0.9em; color: #666;">学習回数は単元完了・動画視聴・PDF利用またはPDF演習完了です。同じ日・同じ演習回のPDF利用と演習完了は1回です。1問ごとの解答は含みません。<br>生徒の行をクリックすると、再学習の内訳と解答履歴を確認できます。期間は本日を含む日本時間の日付で集計します。</p>
   
   <div id="loading-view" class="loading">⏳ データを集計中...</div>
   
@@ -236,7 +241,7 @@
     </div>
     
     <h4 style="margin: 15px 0 10px 0; font-size: 1em; color: #333;">📊 教科別バランス（過去30日間）</h4>
-    <div class="studyDetail" id="count-breakdown"></div><div id="modal-subjects-container" style="margin-bottom: 20px;"></div>
+    <div class="studyDetail" id="count-breakdown"></div><div id="count-pdf-results" class="worksheet-results"></div><div id="modal-subjects-container" style="margin-bottom: 20px;"></div>
 
     <details class="studyRepeat" id="count-repeats"></details><details class="studyRepeat" id="count-answers"></details><h4>最近の学習履歴（集計対象・最新10件）</h4>
     <div id="modal-history-loading" style="font-size: 0.8em; color: #888; display: none;">履歴を読み込み中...</div>
@@ -483,7 +488,15 @@ function activitySubject(value){
  if(s.startsWith("英単語&文法演習システム"))return "英語"
  return new Map([['英','英語'],['英語','英語'],['英文法','英語'],['英単語','英語'],['数','数学'],['数学','数学'],['算数','算数'],['理','理科'],['理科','理科'],['社','社会'],['社会','社会'],['国','国語'],['国語','国語']]).get(s)||'その他'
 }
+function validWorksheetScore(r){
+ return r.source==='shigaku-worksheet-score'&&r.action==='PDF演習完了'
+  && typeof r.questionId==='string'&&/^print-[a-zA-Z0-9_-]+$/.test(r.questionId)
+  && typeof r.worksheetDay==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.worksheetDay)
+  && ['英語','数学','社会','理科','国語'].includes(activitySubject(r.subject))
+  && Number.isSafeInteger(r.correct)&&Number.isSafeInteger(r.total)&&r.total>0&&r.total<=200&&r.correct>=0&&r.correct<=r.total
+}
 function activityKind(r){
+ if(r.source==='shigaku-worksheet-score')return validWorksheetScore(r)?'worksheet':'other' 
  const act=String(r.action??'').normalize('NFKC').trim()
  if(r.questionId==='アクセス'||act==='学習開始')return 'start'
  if(activitySubject(r.subject)==='数学'&&/^(?:一次関数|放物線と直線)\s*[-－]\s*.*類題/.test(String(r.unit||'')))return 'answer'
@@ -497,9 +510,9 @@ function countedActivities(records){
  const counted=[],worksheets=new Map(),completedAttempts=new Set()
  for(const r of records){
   const kind=activityKind(r)
-  if(!['complete','pdf','video'].includes(kind))continue
+  if(!['complete','pdf','video','worksheet'].includes(kind))continue
   const row={...r,kind,subject:activitySubject(r.subject)}
-  if(kind!=='pdf'){
+  if(kind!=='pdf'&&kind!=='worksheet'){
    if(kind==='complete'&&typeof r.attemptId==='string'&&r.attemptId){
     const key=JSON.stringify([r.studentId,r.source,r.subject,r.unit,r.attemptId])
     if(completedAttempts.has(key))continue
@@ -507,19 +520,31 @@ function countedActivities(records){
    }
    counted.push(row);continue
   }
-  const key=JSON.stringify([r.studentId,r.source,r.worksheetDay,r.questionId])
+  // An individual worksheet opened/saved/scored on the same Japan date is one
+  // activity. Bundle PDFs have distinct IDs and can never have a score.
+  const key=JSON.stringify([r.studentId,kind==='worksheet'?'shigaku-worksheet-round':r.source,r.worksheetDay,r.questionId])
   const old=worksheets.get(key)
   const latest=(!old||old.timestampMs<r.timestampMs)?row:old
-  latest.pdfActions=['PDFを開いた','PDF保存を選択'].filter(x=>x===r.action||old?.pdfActions.includes(x))
-  worksheets.set(key,latest)
+  const pdfAccess=kind==='pdf'||old?.pdfAccess===true
+  const pdfActions=['PDFを開いた','PDF保存を選択'].filter(x=>(kind==='pdf'&&x===r.action)||old?.pdfActions.includes(x))
+  let worksheetResult=old?.worksheetResult||null
+  if(kind==='worksheet'&&(!worksheetResult||r.timestampMs<worksheetResult.timestampMs)){
+   worksheetResult={correct:r.correct,total:r.total,timestampMs:r.timestampMs}
+  }
+  worksheets.set(key,{...latest,kind:pdfAccess?'pdf':'worksheet',pdfAccess,pdfActions,worksheetResult})
  }
  return counted.concat([...worksheets.values()])
 }
 function activityBreakdown(counted){
  const units=new Map()
  let completed=0,pdf=0,video=0,unnamed=0
+ const pdfResults={completed:0,correct:0,total:0}
  for(const r of counted){
+  if(r.worksheetResult){
+   pdfResults.completed++;pdfResults.correct+=r.worksheetResult.correct;pdfResults.total+=r.worksheetResult.total
+  }
   if(r.kind==='pdf'){pdf++;continue}
+  if(r.kind==='worksheet')continue
   if(r.kind==='video'){video++;continue}
   completed++
   const label=String(r.unit||'').trim()
@@ -529,13 +554,13 @@ function activityBreakdown(counted){
   entry.count++;entry.last=Math.max(entry.last,r.timestampMs);units.set(key,entry)
  }
  const repeats=[...units.values()].filter(x=>x.count>1).sort((a,b)=>b.count-a.count||b.last-a.last)
- return {summary:{completed,pdf,video,distinct:units.size,unnamed,repeat:completed-unnamed-units.size},repeats}
+ return {summary:{completed,pdf,video,pdfResults,distinct:units.size,unnamed,repeat:completed-unnamed-units.size},repeats}
 }
 function studyText(s){
  const parts=['単元完了 '+s.completed+'回']
  if(s.completed&&!s.unnamed)parts[0]+='（'+s.distinct+'単元・うち再学習 '+s.repeat+'回）'
  if(s.video)parts.push('動画 '+s.video+'回')
- if(s.pdf)parts.push('PDF '+s.pdf+'件')
+ if(s.pdf)parts.push('PDF利用 '+s.pdf+'件')
  return parts.join(' ／ ')
 }
 function repeatList(items,encode){
@@ -552,6 +577,11 @@ function renderActivities(student){
  const answers=raw.filter(r=>activityKind(r)==='answer').sort((a,b)=>b.timestampMs-a.timestampMs)
  const summaryBox=document.getElementById('count-breakdown')
  summaryBox.innerHTML='<b>'+escapeText(studyText(summary))+'</b><small>再学習は同じ単元の2回目以降の完了です。解答ややり直しは学習回数に含みません。</small>'
+ const p=summary.pdfResults,rate=p.total?Math.round(p.correct/p.total*100)+'%':'—'
+ document.getElementById('count-pdf-results').innerHTML=
+ [['PDF教材利用',summary.pdf+'件'],['PDF演習完了',p.completed+'回'],['正解数／問題数',p.correct+' / '+p.total+'問'],['正答率',rate]]
+ .map(([label,value])=>'<div><span>'+escapeText(label)+'</span><b>'+escapeText(value)+'</b></div>').join('')
+ +'<small>紙の演習結果は生徒の自己申告です。同日・同じ演習回のPDF利用と演習完了は学習回数に重複計上しません。</small>'
  const repeatsBox=document.getElementById('count-repeats')
  repeatsBox.innerHTML='<summary>繰り返し完了した単元（'+repeats.length+'単元）</summary>'+repeatList(repeats,escapeText)
  repeatsBox.open=false
@@ -565,7 +595,7 @@ function renderActivities(student){
   ul.innerHTML=answers.map(r=>'<li>'+activityDate(r.timestampMs)+'　'+escapeText(activitySubject(r.subject))+'　<b>'+escapeText(r.action==='単元完了'?'類題の解答':r.action)+(r.questionId&&r.action==='答えを確認'?'　'+escapeText(r.questionId):'')+'</b><br>'+escapeText(r.unit||'単元名なし')+'</li>').join('')||'<li>解答の記録はありません。</li>'
  }
  document.getElementById('modal-recent-list').innerHTML=counted.slice(0,10).map(r=>{
-  const type=r.kind==='pdf'?(r.pdfActions.join('・')||'PDF利用'):r.kind==='video'?'動画視聴':r.action
+  const type=r.worksheetResult?'PDF演習完了 '+r.worksheetResult.correct+' / '+r.worksheetResult.total+'問'+(r.pdfAccess?'（PDF利用あり）':''):r.kind==='pdf'?(r.pdfActions.join('・')||'PDF利用'):r.kind==='video'?'動画視聴':r.action
   return '<li><span style="color:#52677c;font-size:0.9em">'+activityDate(r.timestampMs)+'</span>　<strong>'+escapeText(r.subject)+'</strong>　'+escapeText(type)+'<br>'+escapeText(r.unit||'単元名なし')+'</li>'
  }).join('')||'<li>集計対象の学習記録はありません。</li>'
 }
