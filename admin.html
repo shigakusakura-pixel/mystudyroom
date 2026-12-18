@@ -449,6 +449,8 @@
 
   let REGISTERED_STUDENTS = Object.keys(STUDENT_RECORDS);
   async function refreshPrivateRoster(user) {
+    // Preserve legacy scoped dashboard access for other staff without exposing the private directory.
+    if(user.email?.trim().toLowerCase()!=='teacher@shigaku.local')return auth.currentUser?.uid===user.uid;
     // The protected family directory is readable only by the authenticated teacher.
     const snap=await getDocFromServer(doc(db,'shigaku_desk_v1','families'));
     if(auth.currentUser?.uid!==user.uid)return false;
